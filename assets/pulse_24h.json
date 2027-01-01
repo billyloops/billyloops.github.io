@@ -1,40 +1,46 @@
 {
-  "updated_at": "2027-01-01T18:01:49Z",
-  "last_checked_at": "2027-01-01T18:01:49Z",
+  "updated_at": "2027-01-01T18:27:47Z",
+  "last_checked_at": "2027-01-01T18:27:47Z",
   "next_scan_at": "2027-01-01T19:00:00Z",
-  "distinct_domains": 5,
-  "edition_theme": "Latest model releases and data handling disclosures mark the turn of the year.",
+  "distinct_domains": 4,
+  "edition_theme": "Latest developments span new engineering models, math discoveries, data privacy slips, and action-conditioned world models.",
   "stories": [
     {
       "rank": 1,
-      "category": "AI Industry",
-      "headline": "Grok 5 and River-1-Base",
-      "what_happened": "It's the last day of 2026 and two separate labs are rushing out one last model.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 81,
-      "lab_prompt": "As teams respond to Grok 5 and River-1-Base, developers watch",
-      "accent": "amber",
+      "headline": "SpaceX announces Grok 5 with internal engineering benchmark gains",
+      "what_happened": "SpaceX Super Intelligence announced Grok 5, scoring 25 points higher than its previous model on internal benchmarks. Artificial Analysis scored it equal to Gemini 4 Neon.",
+      "why_it_matters": "Watch how specialized engineering benchmarks correlate with real-world developer utility compared to general leaderboards.",
+      "category": "AI Models",
+      "impact_score": 85,
+      "lab_prompt": "The newly announced Grok 5 model from SpaceX Super Intelligence achieves high scores by",
+      "accent": "cobalt",
       "status": "new",
-      "update_state": "New",
+      "update_state": "Updated",
       "source_name": "Simon Willison",
       "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
       "source_type": "reporting",
       "editorial_slot": "biggest_change",
       "editorial_slot_label": "Biggest change",
       "reader_question": "Does this affect me?",
-      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
-      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX announces Grok 5 with internal engineering benchmark.",
+      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "published_at": "2026-12-31T23:33:36Z",
-      "age_hours": 18.4702,
+      "age_hours": 18.903,
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "It's the last day of 2026 and two separate labs are rushing out one last model.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "shipped": "SpaceX Super Intelligence announced Grok 5, scoring 25 points higher than its previous model on internal benchmarks. Artificial Analysis scored it equal to Gemini 4 Neon.",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "It's the last day of 2026 and two separate labs are rushing out one last model. Why care: I'm watching for what changes for people paying for, building with, or relying on these tools. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
-        "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "curious": "SpaceX Super Intelligence announced Grok 5, scoring 25 points higher than its previous model on internal benchmarks. Artificial Analysis scored it equal to Gemini 4 Neon. Why care: Watch how specialized engineering benchmarks correlate with real-world developer utility compared to general leaderboards.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+        "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "material_revision": true,
+      "previous_revision": {
+        "headline": "Grok 5 and River-1-Base",
+        "published_at": "2026-12-31T23:33:36Z",
+        "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
       },
       "media": {
         "page": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
@@ -49,15 +55,49 @@
     },
     {
       "rank": 2,
-      "headline": "Anthropic discloses unintended data sharing",
-      "what_happened": "Anthropic stated it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform, Sift, for over two years.",
-      "why_it_matters": "Review third-party data integrations in application architectures to ensure telemetry matches privacy disclosures.",
-      "category": "AI Industry",
-      "impact_score": 75,
-      "lab_prompt": "Identify potential data privacy risks when transmitting user chat titles and location data to",
-      "accent": "amber",
+      "category": "AI Agents",
+      "headline": "Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\"…",
+      "what_happened": "Reported by Techmeme: Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\", which OpenAI's agents used to solve the Riemann hypothesis and other…",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 66,
+      "lab_prompt": "When an AI agent works on Many longtime skeptics now say AI can create new ideas, like \"tensor, it still needs",
+      "accent": "cyan",
       "status": "new",
       "update_state": "New",
+      "source_name": "Techmeme",
+      "source_url": "https://www.techmeme.com/270101/p4#a270101p4",
+      "source_type": "reporting",
+      "editorial_slot": "level_up",
+      "editorial_slot_label": "Level up",
+      "reader_question": "Can I improve my routine?",
+      "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by Many longtime skeptics now say AI can create new ideas, like, marking which step requires a human check before sending any message.",
+      "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
+      "published_at": "2027-01-01T07:30:01Z",
+      "age_hours": 10.9627,
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "Reported by Techmeme: Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\", which OpenAI's agents used to solve the Riemann hypothesis and other…",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "Reported by Techmeme: Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\", which OpenAI's agents used to solve the Riemann hypothesis and other…. Why care: I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
+        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "cover_image": "assets/pulse-thumbs/447a923c50c9-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
+      "headline": "Anthropic reports unintentional sharing of user data",
+      "what_happened": "Anthropic reported it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform for over two years.",
+      "why_it_matters": "Audit all third-party SDKs and data-sharing pipelines in your application architecture to catch unintended telemetry leaks.",
+      "category": "AI Industry",
+      "impact_score": 78,
+      "lab_prompt": "Claude chat titles and user location data were unintentionally sent to",
+      "accent": "amber",
+      "status": "holding",
+      "update_state": "Still developing",
       "source_name": "The Verge",
       "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
       "source_type": "reporting",
@@ -67,14 +107,14 @@
       "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
       "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
       "published_at": "2027-01-01T16:56:47Z",
-      "age_hours": 1.0838,
+      "age_hours": 1.5166,
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "Anthropic stated it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform, Sift, for over two years.",
+        "shipped": "Anthropic reported it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform for over two years.",
         "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "Anthropic stated it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform, Sift, for over two years. Why care: Review third-party data integrations in application architectures to ensure telemetry matches privacy disclosures.",
+        "curious": "Anthropic reported it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform for over two years. Why care: Audit all third-party SDKs and data-sharing pipelines in your application architecture to catch unintended telemetry leaks.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
         "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
@@ -90,177 +130,166 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 3,
-      "headline": "Community developer shares anniversary video",
-      "what_happened": "A developer in Switzerland published an AI-generated 8K video to celebrate 20 years in IT and thanked OpenAI for plugin directory inclusion.",
-      "why_it_matters": "Watch for community-led media projects utilizing high-resolution generation tools for milestone celebrations.",
+      "rank": 4,
+      "headline": "Plaud discloses unauthorized access to customer audio records",
+      "what_happened": "AI notetaking startup Plaud reported that an unauthorized actor accessed customer recordings, transcriptions, and AI summaries in a December breach.",
+      "why_it_matters": "Watch for tighter encryption and stricter access controls around stored voice transcripts and generated summaries.",
       "category": "AI Tools",
-      "impact_score": 62,
-      "lab_prompt": "Generate a celebratory message for an IT milestone using high-resolution video generation tools by",
+      "impact_score": 74,
+      "lab_prompt": "The AI notetaking company Plaud notified affected customers after discovering that",
       "accent": "emerald",
       "status": "new",
       "update_state": "New",
-      "source_name": "OpenAI Community ChatGPT",
-      "source_url": "https://community.openai.com/t/happy-new-year-2027-from-switzerland-thank-you-openai-celebrating-20-years-in-it-with-an-ai-generated-8k-video/1452774",
-      "source_type": "discussion",
+      "source_name": "Techmeme",
+      "source_url": "https://www.techmeme.com/270101/p11#a270101p11",
+      "source_type": "reporting",
       "editorial_slot": "trending_or_asked",
       "editorial_slot_label": "Trending or asked",
       "reader_question": "What are people asking?",
       "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
       "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
-      "published_at": "2027-01-01T17:01:02Z",
-      "age_hours": 1.013,
+      "published_at": "2027-01-01T18:01:42Z",
+      "age_hours": 0.4347,
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "A developer in Switzerland published an AI-generated 8K video to celebrate 20 years in IT and thanked OpenAI for plugin directory inclusion.",
+        "shipped": "AI notetaking startup Plaud reported that an unauthorized actor accessed customer recordings, transcriptions, and AI summaries in a December breach.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "A developer in Switzerland published an AI-generated 8K video to celebrate 20 years in IT and thanked OpenAI for plugin directory inclusion. Why care: Watch for community-led media projects utilizing high-resolution generation tools for milestone celebrations.",
+        "curious": "AI notetaking startup Plaud reported that an unauthorized actor accessed customer recordings, transcriptions, and AI summaries in a December breach. Why care: Watch for tighter encryption and stricter access controls around stored voice transcripts and generated summaries.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
-        "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
-      "cover_image": "assets/pulse-thumbs/ea8c6baec06d-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
-      "headline": "Hacker News showcases TokenCap utility",
-      "what_happened": "A developer published TokenCap on Hacker News to provide budget caps and caching for managing AI API costs.",
-      "why_it_matters": "Integrate cost management and caching layers into application pipelines to prevent unexpected API spending.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "Implement budget caps and caching mechanisms for API requests by configuring a middleware that",
-      "accent": "emerald",
-      "status": "new",
-      "update_state": "New",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51148127",
-      "source_type": "discussion",
-      "editorial_slot": "level_up",
-      "editorial_slot_label": "Level up",
-      "reader_question": "Can I improve my routine?",
-      "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
-      "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
-      "published_at": "2027-01-01T16:02:55Z",
-      "age_hours": 1.9816,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer published TokenCap on Hacker News to provide budget caps and caching for managing AI API costs.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "A developer published TokenCap on Hacker News to provide budget caps and caching for managing AI API costs. Why care: Integrate cost management and caching layers into application pipelines to prevent unexpected API spending. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
-        "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "cover_image": "assets/pulse-thumbs/3bf37659f772-ai.webp",
+      "cover_image": "assets/pulse-thumbs/cbb174350c41-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "Artificial Analysis ranks Grok 5 fourth",
-      "what_happened": "Artificial Analysis reported that Grok 5 ranks fourth on its Intelligence Index behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra.",
-      "why_it_matters": "Track benchmark index updates to compare relative positioning across competing foundation models.",
-      "category": "AI Models",
-      "impact_score": 82,
-      "lab_prompt": "Compare the intelligence index ranking of Grok 5 against Claude Opus 5.6 and GPT-6.3 Astra by",
-      "accent": "cobalt",
-      "status": "holding",
-      "update_state": "Still developing",
-      "source_name": "Techmeme",
-      "source_url": "https://www.techmeme.com/261231/p22#a261231p22",
-      "source_type": "reporting",
+      "category": "AI Research",
+      "headline": "Label-Free Pretraining for Action-Conditioned JEPA World Models",
+      "what_happened": "World models that plan from images usually need an action label for every step of every episode.",
+      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+      "impact_score": 66,
+      "lab_prompt": "Before trusting a study on Label-Free Pretraining for Action-Conditioned JEPA World Models, a builder checks",
+      "accent": "violet",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "arXiv",
+      "source_url": "https://arxiv.org/abs/2612.51122v1",
+      "source_type": "test",
       "editorial_slot": "wild_card",
       "editorial_slot_label": "Wild card",
       "reader_question": "What surprised me?",
-      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Artificial Analysis ranks Grok 5 fourth.",
-      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
-      "published_at": "2026-12-31T21:40:01Z",
-      "age_hours": 20.3633,
+      "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+      "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+      "published_at": "2026-12-31T18:42:34Z",
+      "age_hours": 23.7536,
       "zero_hype": {
-        "evidence_tag": "Dated Report",
-        "shipped": "Artificial Analysis reported that Grok 5 ranks fourth on its Intelligence Index behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra.",
-        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
+        "evidence_tag": "Research Preprint",
+        "shipped": "World models that plan from images usually need an action label for every step of every episode.",
+        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "Artificial Analysis reported that Grok 5 ranks fourth on its Intelligence Index behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra. Why care: Track benchmark index updates to compare relative positioning across competing foundation models. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
-        "builder": "Primary source: Techmeme (reporting; Claude Opus 5.6; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Claude Opus 5.6 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+        "curious": "World models that plan from images usually need an action label for every step of every episode. Why care: I'd start with what the team actually tested before trying the idea on a different problem. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+        "builder": "Primary source: arXiv (test; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
-      "cover_image": "assets/pulse-thumbs/9398e149cf47-ai.webp",
+      "media": {
+        "page": "https://arxiv.org/abs/2612.51122v1",
+        "slides": [
+          {
+            "url": "https://arxiv.org/html/2612.51122v1/photo_teaser.png"
+          },
+          {
+            "url": "https://arxiv.org/html/2612.51122v1/method_overview.png"
+          },
+          {
+            "url": "https://arxiv.org/html/2612.51122v1/env_overview.png"
+          },
+          {
+            "url": "https://arxiv.org/html/2612.51122v1/swap_test.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/0edf6e829671-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "category": "AI Industry",
-      "headline": "Grok 5 and River-1-Base",
-      "what_happened": "It's the last day of 2026 and two separate labs are rushing out one last model.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 81,
-      "lab_prompt": "As teams respond to Grok 5 and River-1-Base, developers watch",
-      "accent": "amber",
+      "headline": "SpaceX announces Grok 5 with internal engineering benchmark gains",
+      "what_happened": "SpaceX Super Intelligence announced Grok 5, scoring 25 points higher than its previous model on internal benchmarks. Artificial Analysis scored it equal to Gemini 4 Neon.",
+      "why_it_matters": "Watch how specialized engineering benchmarks correlate with real-world developer utility compared to general leaderboards.",
+      "category": "AI Models",
+      "impact_score": 85,
+      "lab_prompt": "The newly announced Grok 5 model from SpaceX Super Intelligence achieves high scores by",
+      "accent": "cobalt",
       "status": "new",
-      "update_state": "New",
+      "update_state": "Updated",
       "source_name": "Simon Willison",
       "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
       "source_type": "reporting",
       "published_at": "2026-12-31T23:33:36Z",
-      "age_hours": 18.4702,
+      "age_hours": 18.903,
       "is_buzz": true,
-      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
-      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX announces Grok 5 with internal engineering benchmark.",
+      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "buzz_meta": {
         "confidence_badge": "Dated Report",
         "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does Grok 5 and River-1-Base change in everyday ai industry practice once independent checks arrive?",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "excitement_angle": "Today's big question: What does SpaceX announces Grok 5 with internal engineering benchmark gains change in everyday ai models practice once independent checks arrive?",
+        "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "It's the last day of 2026 and two separate labs are rushing out one last model.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "shipped": "SpaceX Super Intelligence announced Grok 5, scoring 25 points higher than its previous model on internal benchmarks. Artificial Analysis scored it equal to Gemini 4 Neon.",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "It's the last day of 2026 and two separate labs are rushing out one last model. Why care: I'm watching for what changes for people paying for, building with, or relying on these tools. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
-        "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "curious": "SpaceX Super Intelligence announced Grok 5, scoring 25 points higher than its previous model on internal benchmarks. Artificial Analysis scored it equal to Gemini 4 Neon. Why care: Watch how specialized engineering benchmarks correlate with real-world developer utility compared to general leaderboards.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+        "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "material_revision": true,
+      "previous_revision": {
+        "headline": "Grok 5 and River-1-Base",
+        "published_at": "2026-12-31T23:33:36Z",
+        "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
       }
     },
     {
       "rank": 2,
-      "headline": "Anthropic discloses unintended data sharing",
-      "what_happened": "Anthropic stated it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform, Sift, for over two years.",
-      "why_it_matters": "Review third-party data integrations in application architectures to ensure telemetry matches privacy disclosures.",
+      "headline": "Anthropic reports unintentional sharing of user data",
+      "what_happened": "Anthropic reported it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform for over two years.",
+      "why_it_matters": "Audit all third-party SDKs and data-sharing pipelines in your application architecture to catch unintended telemetry leaks.",
       "category": "AI Industry",
-      "impact_score": 75,
-      "lab_prompt": "Identify potential data privacy risks when transmitting user chat titles and location data to",
+      "impact_score": 78,
+      "lab_prompt": "Claude chat titles and user location data were unintentionally sent to",
       "accent": "amber",
-      "status": "new",
-      "update_state": "New",
+      "status": "holding",
+      "update_state": "Still developing",
       "source_name": "The Verge",
       "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
       "source_type": "reporting",
       "published_at": "2027-01-01T16:56:47Z",
-      "age_hours": 1.0838,
+      "age_hours": 1.5166,
       "is_buzz": true,
       "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
       "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
       "buzz_meta": {
         "confidence_badge": "Dated Report",
         "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does Anthropic discloses unintended data sharing change in everyday ai industry practice once independent checks arrive?",
+        "excitement_angle": "Today's big question: What does Anthropic reports unintentional sharing of user data change in everyday ai industry practice once independent checks arrive?",
         "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "Anthropic stated it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform, Sift, for over two years.",
+        "shipped": "Anthropic reported it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform for over two years.",
         "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "Anthropic stated it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform, Sift, for over two years. Why care: Review third-party data integrations in application architectures to ensure telemetry matches privacy disclosures.",
+        "curious": "Anthropic reported it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform for over two years. Why care: Audit all third-party SDKs and data-sharing pipelines in your application architecture to catch unintended telemetry leaks.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
         "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       }
@@ -268,71 +297,71 @@
     {
       "rank": 3,
       "category": "AI Research",
-      "headline": "Peacodec: Automatic Compressor Discovery with AI",
-      "what_happened": "Scalable learning for AI and sensing poses new challenges for efficient storage and transfer that existing approaches fail to fully address.",
+      "headline": "Label-Free Pretraining for Action-Conditioned JEPA World Models",
+      "what_happened": "World models that plan from images usually need an action label for every step of every episode.",
       "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
       "impact_score": 70,
-      "lab_prompt": "Before trusting a study on Peacodec: Automatic Compressor Discovery with AI, a builder checks",
+      "lab_prompt": "Before trusting a study on Label-Free Pretraining for Action-Conditioned JEPA World Models, a builder checks",
       "accent": "violet",
       "status": "new",
       "update_state": "New",
       "source_name": "arXiv",
-      "source_url": "https://arxiv.org/abs/2612.51042v1",
+      "source_url": "https://arxiv.org/abs/2612.51122v1",
       "source_type": "test",
-      "published_at": "2026-12-31T18:08:57Z",
-      "age_hours": 23.8811,
+      "published_at": "2026-12-31T18:42:34Z",
+      "age_hours": 23.7536,
       "is_buzz": true,
       "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
       "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
       "buzz_meta": {
         "confidence_badge": "Research Preprint",
         "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does Peacodec: Automatic Compressor Discovery with AI change in everyday ai research practice once independent checks arrive?",
+        "excitement_angle": "Today's big question: What does Label-Free Pretraining for Action-Conditioned JEPA World Models change in everyday ai research practice once independent checks arrive?",
         "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "zero_hype": {
         "evidence_tag": "Research Preprint",
-        "shipped": "Scalable learning for AI and sensing poses new challenges for efficient storage and transfer that existing approaches fail to fully address.",
+        "shipped": "World models that plan from images usually need an action label for every step of every episode.",
         "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "Scalable learning for AI and sensing poses new challenges for efficient storage and transfer that existing approaches fail to fully address. Why care: I'd start with what the team actually tested before trying the idea on a different problem. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Access: open-source; Pricing: $10. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
-        "builder": "Primary source: arXiv (test; Unversioned update; open-source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+        "curious": "World models that plan from images usually need an action label for every step of every episode. Why care: I'd start with what the team actually tested before trying the idea on a different problem. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+        "builder": "Primary source: arXiv (test; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       }
     },
     {
       "rank": 4,
       "category": "AI Industry",
-      "headline": "Keep Basic Text Conversations Available Without Daily Usage Limits",
-      "what_happened": "Reported by OpenAI Community ChatGPT: Keep Basic Text Conversations Available Without Daily Usage Limits.",
+      "headline": "let Dots access the original voice-to-text recording as an opt-in audio attachment",
+      "what_happened": "I use a Dot as a personal assistant, including forwarding authorized messages and attachments through a custom WhatsApp MCP integration.",
       "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
       "impact_score": 68,
-      "lab_prompt": "As teams respond to Keep Basic Text Conversations Available Without Daily Usage Limits, developers watch",
+      "lab_prompt": "As teams respond to let Dots access the original voice-to-text recording as an opt-in, developers watch",
       "accent": "amber",
       "status": "new",
       "update_state": "New",
       "source_name": "OpenAI Community ChatGPT",
-      "source_url": "https://community.openai.com/t/keep-basic-text-conversations-available-without-daily-usage-limits/1452719",
+      "source_url": "https://community.openai.com/t/feature-request-let-dots-access-the-original-voice-to-text-recording-as-an-opt-in-audio-attachment/1452814",
       "source_type": "discussion",
-      "published_at": "2027-01-01T14:57:42Z",
-      "age_hours": 3.0686,
+      "published_at": "2027-01-01T17:56:58Z",
+      "age_hours": 0.5136,
       "is_buzz": true,
       "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
       "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
       "buzz_meta": {
         "confidence_badge": "Dated Report",
         "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does Keep Basic Text Conversations Available Without Daily Usage Limits change in everyday ai industry practice once independent checks arrive?",
+        "excitement_angle": "Today's big question: What does let Dots access the original voice-to-text recording as an opt-in audio attachment change in everyday ai industry practice once independent checks a",
         "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "Reported by OpenAI Community ChatGPT: Keep Basic Text Conversations Available Without Daily Usage Limits.",
+        "shipped": "I use a Dot as a personal assistant, including forwarding authorized messages and attachments through a custom WhatsApp MCP integration.",
         "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "Reported by OpenAI Community ChatGPT: Keep Basic Text Conversations Available Without Daily Usage Limits. Why care: I'm watching for what changes for people paying for, building with, or relying on these tools. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "curious": "I use a Dot as a personal assistant, including forwarding authorized messages and attachments through a custom WhatsApp MCP integration. Why care: I'm watching for what changes for people paying for, building with, or relying on these tools. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
         "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       }
@@ -352,7 +381,7 @@
       "source_url": "https://news.ycombinator.com/item?id=51141318",
       "source_type": "discussion",
       "published_at": "2027-01-01T01:20:18Z",
-      "age_hours": 16.6919,
+      "age_hours": 17.1247,
       "is_buzz": true,
       "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
       "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
@@ -375,6 +404,6 @@
     }
   ],
   "meta": {
-    "source_hash": "79f661e0ca368bf67ea0a68f0685bb52e725a6c8c6935b8d5a3fa1a6b63103df"
+    "source_hash": "14b7789ffc7e63b235a9e3b2e7d341ba531016af6cd066ea3630af34f6d3b58e"
   }
 }

@@ -1,6 +1,136 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-01T18:27:47Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "SpaceX announces Grok 5 with internal engineering benchmark gains",
+          "what_happened": "SpaceX Super Intelligence announced Grok 5, scoring 25 points higher than its previous model on internal benchmarks. Artificial Analysis scored it equal to Gemini 4 Neon.",
+          "why_it_matters": "Watch how specialized engineering benchmarks correlate with real-world developer utility compared to general leaderboards.",
+          "source_name": "Simon Willison",
+          "lab_prompt": "The newly announced Grok 5 model from SpaceX Super Intelligence achieves high scores by",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX announces Grok 5 with internal engineering benchmark.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Updated",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "SpaceX Super Intelligence announced Grok 5, scoring 25 points higher than its previous model on internal benchmarks. Artificial Analysis scored it equal to Gemini 4 Neon. Why care: Watch how specialized engineering benchmarks correlate with real-world developer utility compared to general leaderboards.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+            "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "previous_revision": {
+            "headline": "Grok 5 and River-1-Base",
+            "published_at": "2026-12-31T23:33:36Z",
+            "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "published_at": "2026-12-31T23:33:36Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\"…",
+          "what_happened": "Reported by Techmeme: Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\", which OpenAI's agents used to solve the Riemann hypothesis and other…",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Techmeme",
+          "lab_prompt": "When an AI agent works on Many longtime skeptics now say AI can create new ideas, like \"tensor, it still needs",
+          "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by Many longtime skeptics now say AI can create new ideas, like, marking which step requires a human check before sending any message.",
+          "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "level_up",
+          "editorial_slot_label": "Level up",
+          "depth_notes": {
+            "curious": "Reported by Techmeme: Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\", which OpenAI's agents used to solve the Riemann hypothesis and other…. Why care: I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+          },
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://www.techmeme.com/270101/p4#a270101p4",
+          "published_at": "2027-01-01T07:30:01Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Anthropic reports unintentional sharing of user data",
+          "what_happened": "Anthropic reported it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform for over two years.",
+          "why_it_matters": "Audit all third-party SDKs and data-sharing pipelines in your application architecture to catch unintended telemetry leaks.",
+          "source_name": "The Verge",
+          "lab_prompt": "Claude chat titles and user location data were unintentionally sent to",
+          "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+          "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "Anthropic reported it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform for over two years. Why care: Audit all third-party SDKs and data-sharing pipelines in your application architecture to catch unintended telemetry leaks.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+            "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 78,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+          "published_at": "2027-01-01T16:56:47Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Plaud discloses unauthorized access to customer audio records",
+          "what_happened": "AI notetaking startup Plaud reported that an unauthorized actor accessed customer recordings, transcriptions, and AI summaries in a December breach.",
+          "why_it_matters": "Watch for tighter encryption and stricter access controls around stored voice transcripts and generated summaries.",
+          "source_name": "Techmeme",
+          "lab_prompt": "The AI notetaking company Plaud notified affected customers after discovering that",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "AI notetaking startup Plaud reported that an unauthorized actor accessed customer recordings, transcriptions, and AI summaries in a December breach. Why care: Watch for tighter encryption and stricter access controls around stored voice transcripts and generated summaries.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 74,
+          "source_url": "https://www.techmeme.com/270101/p11#a270101p11",
+          "published_at": "2027-01-01T18:01:42Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Label-Free Pretraining for Action-Conditioned JEPA World Models",
+          "what_happened": "World models that plan from images usually need an action label for every step of every episode.",
+          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+          "source_name": "arXiv",
+          "lab_prompt": "Before trusting a study on Label-Free Pretraining for Action-Conditioned JEPA World Models, a builder checks",
+          "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+          "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+          "source_type": "test",
+          "update_state": "New",
+          "editorial_slot": "wild_card",
+          "editorial_slot_label": "Wild card",
+          "depth_notes": {
+            "curious": "World models that plan from images usually need an action label for every step of every episode. Why care: I'd start with what the team actually tested before trying the idea on a different problem. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+            "builder": "Primary source: arXiv (test; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+          },
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 66,
+          "source_url": "https://arxiv.org/abs/2612.51122v1",
+          "published_at": "2026-12-31T18:42:34Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-01T18:01:49Z",
       "stories": [
         {
@@ -20,6 +150,14 @@
             "curious": "It's the last day of 2026 and two separate labs are rushing out one last model. Why care: I'm watching for what changes for people paying for, building with, or relying on these tools. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
             "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "media": {
+            "page": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+            "slides": [
+              {
+                "url": "https://static.simonwillison.net/static/2026/grok-5-pelican.webp"
+              }
+            ]
           },
           "category": "AI Industry",
           "accent": "amber",
@@ -44,6 +182,14 @@
             "curious": "Anthropic stated it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform, Sift, for over two years. Why care: Review third-party data integrations in application architectures to ensure telemetry matches privacy disclosures.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
             "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STK269_ANTHROPIC_2_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
           },
           "category": "AI Industry",
           "accent": "amber",
@@ -10912,124 +11058,6 @@
           "impact_score": 67,
           "source_url": "https://news.ycombinator.com/item?id=51047293",
           "published_at": "2026-12-25T08:06:54Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T13:43:43Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Mobaide – Use coding agents on all your computers without SSH",
-          "what_happened": "Mobaide is a free, open source app for running ai coding agents (Claude Code, Codex and six more) on your own computers from your phone or a desktop browser.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Mobaide – Use coding agents on all your computers without SSH, it still needs",
-          "media": {
-            "page": "https://github.com/syrax90/mobaide",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/og.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/google-play-badge.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-chat.webp"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-sessions.webp"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51048820",
-          "published_at": "2026-12-25T12:30:32Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Ravens - Start a task in one AI, pick it up in another",
-          "what_happened": "I built ravens.run because I kept switching between Claude Code, Codex, Antigravity, and sometimes Muse.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Ravens - Start a task in one AI, pick it up in another, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51047293",
-          "published_at": "2026-12-25T08:06:54Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Ohmywired helps coding agents talk to each other",
-          "what_happened": "Who said that?",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Ohmywired helps coding agents talk to each other, it still needs",
-          "media": {
-            "page": "https://github.com/ohmywired/omw",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/demo.webp"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/typing.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/hero.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51045916",
-          "published_at": "2026-12-25T03:48:09Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Lightkeeper – a server monitoring and management tool, with MCP support",
-          "what_happened": "I've been working on Lightkeeper for quite some time now, and I finally feel like it has most of the features that I was personally looking for in this kind of tool.",
-          "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
-          "source_name": "Show HN",
-          "lab_prompt": "To put an AI tool to work on a server monitoring and management tool, with MCP support, a developer checks",
-          "media": {
-            "page": "https://github.com/kalaksi/lightkeeper/",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-overview.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-file-browser.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-charts.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-log-viewer.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51048980",
-          "published_at": "2026-12-25T12:50:20Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Orochi – Python 3.15 in pure Go, with a sandbox and an AOT compiler",
-          "what_happened": "I wanted to run Python inside Go programs, to sandbox LLM-written code and to extend Go apps, without cgo or a separate Python install.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to python 3.15 in pure Go, with a sandbox and an AOT compiler, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51048380",
-          "published_at": "2026-12-25T11:23:02Z"
         }
       ]
     }
