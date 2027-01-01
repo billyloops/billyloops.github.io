@@ -523,7 +523,7 @@ function startStage(stageId, demo = false) {
     $('brainBadge').classList.remove('warn');
     $('brainMeterLabel').textContent = 'Samples';
     updateStagePills('teach');
-    setRadio('Fly through the glowing rings—your Wingman is recording every steering move!');
+    setRadio('Fly through the rings. Wingman copies your turns!');
     audio.playComms('teach_start');
   } else if (stageId === 'solo') {
     soloWindCommsPlayed = false;
@@ -534,7 +534,7 @@ function startStage(stageId, demo = false) {
     $('brainBadge').classList.remove('warn');
     $('brainMeterLabel').textContent = 'AI Familiarity';
     updateStagePills('solo');
-    setRadio('Hands off! Watching your Wingman fly solo—uh oh, strong crosswinds ahead…');
+    setRadio('Hands off! Wingman faces strong crosswinds.');
   } else if (stageId === 'coach') {
     coachSamples = [];
     player = createDrone(0, 4.8, 0);
@@ -544,7 +544,7 @@ function startStage(stageId, demo = false) {
     $('brainBadge').classList.remove('warn');
     $('brainMeterLabel').textContent = 'Coach Samples';
     updateStagePills('coach');
-    setRadio('Steer INTO the orange crosswind gusts to teach your Wingman how to recover!');
+    setRadio('Steer into the gusts to coach Wingman!');
     audio.playComms('coach_start');
   } else if (stageId === 'race') {
     player = createDrone(-3.2, 4.8, 0);
@@ -553,10 +553,10 @@ function startStage(stageId, demo = false) {
     $('brainBadge').textContent = coached ? 'Coached AI' : 'Uncoached AI';
     $('brainBadge').classList.remove('warn');
     $('brainMeterLabel').textContent = 'AI Familiarity';
-    $('hudGates').textContent = `0 / ${course.gates.length}`;
+    $('hudGates').textContent = `0/${course.gates.length}`;
     $('hudTime').textContent = '0.0s';
     updateStagePills('race');
-    setRadio('Race Wingman! Each gate earns 100 points. Each second costs 4.');
+    setRadio('Race Wingman! +100 per gate, −4 per second.');
     audio.playComms('race_start');
   }
 }
@@ -926,7 +926,7 @@ function tick(ts) {
       }
 
       const sampleCount = mode === 'coach' ? coachSamples.length : teachSamples.length;
-      $('hudGates').textContent = `${player.gatesHit} / ${course.gates.length}`;
+      $('hudGates').textContent = `${player.gatesHit}/${course.gates.length}`;
       $('hudTime').textContent = `${elapsed.toFixed(1)}s`;
       $('brainMeterVal').textContent = `${sampleCount}`;
       $('brainConfFill').style.width = `${Math.min(100, (sampleCount / 220) * 100)}%`;
@@ -976,7 +976,7 @@ function tick(ts) {
 
       const confPct = Math.round(pred.confidence * 100);
       const isLow = confPct < 65;
-      $('hudGates').textContent = `${ai.gatesHit} / ${course.gates.length}`;
+      $('hudGates').textContent = `${ai.gatesHit}/${course.gates.length}`;
       $('hudTime').textContent = `${elapsed.toFixed(1)}s`;
       $('brainMeterVal').textContent = `${confPct}%`;
       $('brainConfFill').style.width = `${confPct}%`;
@@ -985,7 +985,7 @@ function tick(ts) {
       $('brainBadge').classList.toggle('warn', isLow);
       if (isLow && Math.abs(windForce) > 3) {
         if (!soloWindCommsPlayed) {
-          setRadio('Wingman saw weaker winds in training. Watch its familiarity meter and gate count.');
+          setRadio('Stronger winds! Check AI familiarity and gates.');
           soloWindCommsPlayed = true;
           audio.playComms('solo_wind_dip');
         }
@@ -1027,7 +1027,7 @@ function tick(ts) {
           if (!$('controlsLayer').hidden) {
             $('controlsLayer').hidden = true;
             releaseBoost();
-            setRadio('You finished! Watching Wingman finish its run.');
+            setRadio('You finished! Watch Wingman finish.');
           }
         }
       }
@@ -1044,7 +1044,7 @@ function tick(ts) {
       }
 
       const confPct = Math.round(ai.lastConfidence * 100);
-      $('hudGates').textContent = `${player.gatesHit} / ${course.gates.length}`;
+      $('hudGates').textContent = `${player.gatesHit}/${course.gates.length}`;
       $('hudTime').textContent = `${(player.finished ? player.finishTime : elapsed).toFixed(1)}s`;
       $('brainBadge').textContent = `${ai.gatesHit}/${course.gates.length} gates`;
       $('brainMeterVal').textContent = `${confPct}%`;
