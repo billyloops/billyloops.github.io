@@ -1,6 +1,131 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-01T18:01:49Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Grok 5 and River-1-Base",
+          "what_happened": "It's the last day of 2026 and two separate labs are rushing out one last model.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Simon Willison",
+          "lab_prompt": "As teams respond to Grok 5 and River-1-Base, developers watch",
+          "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+          "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "It's the last day of 2026 and two separate labs are rushing out one last model. Why care: I'm watching for what changes for people paying for, building with, or relying on these tools. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+            "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 81,
+          "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "published_at": "2026-12-31T23:33:36Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Anthropic discloses unintended data sharing",
+          "what_happened": "Anthropic stated it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform, Sift, for over two years.",
+          "why_it_matters": "Review third-party data integrations in application architectures to ensure telemetry matches privacy disclosures.",
+          "source_name": "The Verge",
+          "lab_prompt": "Identify potential data privacy risks when transmitting user chat titles and location data to",
+          "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+          "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "Anthropic stated it unintentionally sent Claude chat titles and location data to a third-party fraud prevention platform, Sift, for over two years. Why care: Review third-party data integrations in application architectures to ensure telemetry matches privacy disclosures.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+            "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+          "published_at": "2027-01-01T16:56:47Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Community developer shares anniversary video",
+          "what_happened": "A developer in Switzerland published an AI-generated 8K video to celebrate 20 years in IT and thanked OpenAI for plugin directory inclusion.",
+          "why_it_matters": "Watch for community-led media projects utilizing high-resolution generation tools for milestone celebrations.",
+          "source_name": "OpenAI Community ChatGPT",
+          "lab_prompt": "Generate a celebratory message for an IT milestone using high-resolution video generation tools by",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "A developer in Switzerland published an AI-generated 8K video to celebrate 20 years in IT and thanked OpenAI for plugin directory inclusion. Why care: Watch for community-led media projects utilizing high-resolution generation tools for milestone celebrations.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://community.openai.com/t/happy-new-year-2027-from-switzerland-thank-you-openai-celebrating-20-years-in-it-with-an-ai-generated-8k-video/1452774",
+          "published_at": "2027-01-01T17:01:02Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Hacker News showcases TokenCap utility",
+          "what_happened": "A developer published TokenCap on Hacker News to provide budget caps and caching for managing AI API costs.",
+          "why_it_matters": "Integrate cost management and caching layers into application pipelines to prevent unexpected API spending.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement budget caps and caching mechanisms for API requests by configuring a middleware that",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "level_up",
+          "editorial_slot_label": "Level up",
+          "depth_notes": {
+            "curious": "A developer published TokenCap on Hacker News to provide budget caps and caching for managing AI API costs. Why care: Integrate cost management and caching layers into application pipelines to prevent unexpected API spending. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51148127",
+          "published_at": "2027-01-01T16:02:55Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Artificial Analysis ranks Grok 5 fourth",
+          "what_happened": "Artificial Analysis reported that Grok 5 ranks fourth on its Intelligence Index behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra.",
+          "why_it_matters": "Track benchmark index updates to compare relative positioning across competing foundation models.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Compare the intelligence index ranking of Grok 5 against Claude Opus 5.6 and GPT-6.3 Astra by",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Artificial Analysis ranks Grok 5 fourth.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "wild_card",
+          "editorial_slot_label": "Wild card",
+          "depth_notes": {
+            "curious": "Artificial Analysis reported that Grok 5 ranks fourth on its Intelligence Index behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra. Why care: Track benchmark index updates to compare relative positioning across competing foundation models. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+            "builder": "Primary source: Techmeme (reporting; Claude Opus 5.6; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Claude Opus 5.6 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 82,
+          "source_url": "https://www.techmeme.com/261231/p22#a261231p22",
+          "published_at": "2026-12-31T21:40:01Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-01T17:29:25Z",
       "stories": [
         {
@@ -10905,92 +11030,6 @@
           "impact_score": 67,
           "source_url": "https://news.ycombinator.com/item?id=51048380",
           "published_at": "2026-12-25T11:23:02Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T12:30:57Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Rabbit releases OS3 software overhaul for R1 device",
-          "what_happened": "Rabbit updated the R1 with OS3, an agentic operating system that previously launched on desktop platforms in September.",
-          "why_it_matters": "Watch for how users adopt this updated agentic software on dedicated hardware.",
-          "source_name": "The Verge",
-          "lab_prompt": "The new agentic operating system running on the handheld device includes features that",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25429570/Rabbit_R1_top.JPG?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-          "published_at": "2026-12-24T18:00:00Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Things app integrates with ChatGPT and Claude assistants",
-          "what_happened": "The to-do app Things now integrates with ChatGPT and Claude, letting users manage schedules and create tasks via chat.",
-          "why_it_matters": "Productivity workflows change as users manage tasks directly inside preferred chat assistants.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "To create a new task and organize project schedules using the assistant, you simply",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/mcp-hero-io80.jpg?resize=1200,749"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-          "published_at": "2026-12-24T15:00:00Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Researchers scale reinforcement learning across heterogeneous simulators",
-          "what_happened": "A paper introduced RUA-R1, a generalist robot-use agent trained via online reinforcement learning across thirteen thousand scenarios.",
-          "why_it_matters": "Training across diverse simulators helps robot agents improve generalization without costly teacher demonstrations.",
-          "source_name": "arXiv",
-          "lab_prompt": "When training robot agents across multiple different simulators and physics engines, the model must handle",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 85,
-          "source_url": "https://arxiv.org/abs/2612.41437v1",
-          "published_at": "2026-12-24T18:58:11Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Ramulus multi-agent system supports sustained scientific research",
-          "what_happened": "Researchers introduced Ramulus, a multi-agent system that maintains claims in a tree structure to sustain long-term research.",
-          "why_it_matters": "This approach changes how multi-agent systems maintain continuity across multiple sessions and campaigns.",
-          "source_name": "arXiv",
-          "lab_prompt": "To keep long-term research active across multiple sessions and prevent agent degradation, the system uses",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 80,
-          "source_url": "https://arxiv.org/abs/2612.41435v1",
-          "published_at": "2026-12-24T18:57:07Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Framework combines deterministic and agentic safety signal detection",
-          "what_happened": "A paper presented a framework combining deterministic detection with agentic investigation to process millions of safety reports.",
-          "why_it_matters": "Watch for how automated frameworks handle large-scale pharmacovigilance safety signals.",
-          "source_name": "arXiv",
-          "lab_prompt": "By combining deterministic signal detection with agentic investigation of external scientific evidence, the framework processes",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 78,
-          "source_url": "https://arxiv.org/abs/2612.41316v1",
-          "published_at": "2026-12-24T17:42:26Z"
         }
       ]
     }
