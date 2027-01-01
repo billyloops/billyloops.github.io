@@ -1106,6 +1106,15 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
+/* On short phones keep the launch button and title together without reducing type or tap targets. */
+@media (max-width: 600px) and (max-height: 700px) {
+  .wm-overlay.title-mode .wm-modal { padding: 14px 16px; }
+  .wm-overlay.title-mode .wm-desc { margin: 9px 0 10px; }
+  .wm-overlay.title-mode .wm-depth-box { margin-bottom: 9px; }
+  .wm-overlay.title-mode .wm-tips { padding: 8px 10px; margin-bottom: 9px; }
+  .wm-overlay.title-mode .wm-depth-card { padding: 8px 10px; }
+}
+
 /* Give the flight path priority on phones. Keep the strongest signal in view. */
 @media (max-width: 520px), (max-height: 600px) {
   .wm-brain-hud.xray-open #brainCanvas,

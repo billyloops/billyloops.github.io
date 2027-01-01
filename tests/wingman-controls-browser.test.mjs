@@ -39,6 +39,9 @@ test('Mobile navigation stays on the Games hub and clear of Wingman launch and f
   await page.goto(origin+'/games/');
   await page.locator('#df-bottom-nav').waitFor({state:'visible'});
   await page.goto(origin+'/games/wingman/');
+  const title = await page.locator('.wm-modal').boundingBox();
+  const launch = await page.locator('#primaryBtn').boundingBox();
+  assert.ok(title.y >= 0 && launch.y + launch.height <= 640, 'Show the title and full Launch button together');
   for (const selector of ['.wm-back-btn','#musicBtn','#sfxBtn']) {
     await page.locator(selector).tap({trial:true});
   }
