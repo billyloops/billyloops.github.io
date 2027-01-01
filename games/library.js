@@ -1,7 +1,7 @@
 import { LAB_PATHS, MISSION_PATHS } from '../assets/routes.js';
 import { picks } from '../assets/picks.js?v=3';
 import { SHOWCASE_ITEMS } from '../showcase/catalog.js?v=sync1';
-import { activityGoals, objectives } from './objectives.js?v=plays4';
+import { activityGoals, objectives } from './objectives.js?v=plays5';
 import { mountGuidedTracks } from '../assets/learning-tracks.js?v=1';
 
 const tracks = mountGuidedTracks(document.querySelector('#guidedTracks'));
@@ -21,7 +21,7 @@ const types = {
   Lab: 'AI labs',
   Guide: 'Guides',
 };
-const normalize = (s) => s.toLowerCase().replace(/['’]s\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const normalize = (s) => s.toLowerCase().replace(/\bi['’]m\b/g, 'im').replace(/['’]s\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const items = new Map(Object.entries(picks));
 
 // Keep the short editorial titles on the shelf. Index longer names from the
@@ -32,7 +32,7 @@ const aliases = new Map([
   [MISSION_PATHS.playground, 'train a classifier examples'],
   [MISSION_PATHS.racing, 'race tutorial'],
   [MISSION_PATHS.loophole, 'predict collecting flag points payout'],
-  [MISSION_PATHS.sculptor, 'denoise image from noise'],
+  [MISSION_PATHS.sculptor, 'denoise image from noise remove noise'],
   [MISSION_PATHS.hand, 'sorting robot recycling'],
   [MISSION_PATHS.pixel, 'pixels handwritten digit classifier adversarial attack trick'],
   [MISSION_PATHS.compass, 'word puzzle directions cities capitals Tokyo Paris Rome Cairo'],
@@ -95,6 +95,7 @@ const searchDetails = new Map([
 const linkingWords = new Set([
   'a', 'an', 'the', 'my', 'your', 'i', 'what', 'how', 'do', 'can', 'is', 'to', 'for',
   'at', 'by', 'in', 'into', 'from', 'on', 'which', 'with', 'and', 'or', 'of', 'through', 'game', 'games',
+  'about', 'im', 'you', 'we', 'they', 'him', 'her', 'them',
 ]);
 
 function taskWords(text) {
@@ -162,7 +163,15 @@ function search(query) {
   if (!terms.length || terms.every(term => term.length < 2)) return hits;
   const seen = new Set(hits.map(([href]) => href));
   // A playable goal should beat a supporting lesson or teacher resource.
-  const covers = words => terms.every(term => words.some(word => word.startsWith(term)));
+  // Accept inflected actions such as building/build and driving/drive.
+  // A one-letter clue such as the S in S-bends must match a whole word.
+  const covers = words => terms.every(term => {
+    if (term.length === 1) return words.includes(term);
+    if (words.some(word => word.startsWith(term))) return true;
+    if (term.length < 6 || !term.endsWith('ing')) return false;
+    const base = term.slice(0, -3);
+    return words.includes(base) || words.includes(base + 'e');
+  });
   const related = [];
   for (const task of studioTasks) {
     if (terms.some(term => task.cues.includes(term)) && covers(task.words)) hits.push(task.item);
@@ -211,7 +220,9 @@ function offerRetry(query, hiddenByFilter) {
   if (words.length < 2 || words.length > 6) return;
   for (const omit of words) {
     if (modeWords.has(omit)) continue;
-    const shorter = words.filter(word => word !== omit).join(' ');
+    const rest = words.filter(word => word !== omit);
+    if (rest.some(word => /^[a-z]$/.test(word))) continue;
+    const shorter = rest.join(' ');
     if (shorter.length < 3 || modeWords.has(shorter)) continue;
     if (!search(shorter).some(([, card]) => matchesType(card[1]))) continue;
     offer('Try “' + shorter + '”', () => { field.value = shorter; });

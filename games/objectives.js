@@ -5,7 +5,7 @@ import { LAB_PATHS, MISSION_PATHS } from '../assets/routes.js';
 // Each route has a short objective and terms from the controls or lessons.
 export const objectives = new Map([
   [MISSION_PATHS.mountain, [
-    'Take a step downhill and help the probe reach the valley in the fog.',
+    'Take a step downhill and help the probe reach the lowest spot in a foggy valley.',
     'gradient descent find lowest point slope optimization size deep mountain loss function',
   ]],
   [MISSION_PATHS.hand, [
@@ -17,11 +17,11 @@ export const objectives = new Map([
     'circle square heart shapes lines sketch recognition recognize neural network pad',
   ]],
   [MISSION_PATHS.walk, [
-    'Train Billy to balance on two legs. Compare his walking after each generation.',
+    'Train Billy to balance on two legs. Keep him upright in the wind and compare his walking after each generation.',
     'stride length wind gusts feedback policy adjustment adjust training movement fall upright',
   ]],
   [MISSION_PATHS.playground, [
-    'Pick training examples and test whether the classifier sorts all six correctly.',
+    'Place suns and moons on the star map. Pick training examples and test whether the classifier sorts all six correctly.',
     'decision boundary label points star map shapes train guess',
   ]],
   [MISSION_PATHS.duel, [
@@ -30,7 +30,7 @@ export const objectives = new Map([
   ]],
   [MISSION_PATHS.sculptor, [
     'Turn noise into cosmic art. Remove the static in steps and compare two stages of the same image.',
-    'diffusion guidance generate art denoising static jellyfish sunset light',
+    'diffusion guidance generate denoising jellyfish sunset light reveal hidden picture',
   ]],
   [MISSION_PATHS.pixel, [
     'Flip pixels to change the digit a model sees in a handwritten number.',
@@ -42,15 +42,15 @@ export const objectives = new Map([
   ]],
   [MISSION_PATHS.forger, [
     'Balance the forger and detective to save all four stamp designs. See what happens when the forger only copies one.',
-    'GAN training mode collapse balance generator fake counterfeit designs rival',
+    'GAN training mode collapse balance generator fake counterfeit rival match collection spot forgery',
   ]],
   [MISSION_PATHS.loophole, [
-    'Predict why the robot collects the same coin over and over. Fix the reward and reach the flag.',
-    'collecting prediction guided payout example puzzle gold rush hacking shortcut',
+    'Predict why the bot collects the same coin over and over. Change the reward so Billy goes for the flag instead.',
+    'collecting prediction guided payout example puzzle gold rush hacking shortcut fix reach robot make',
   ]],
   [MISSION_PATHS.racing, [
-    'Predict if a race car will crash on a new course before the next generation trains.',
-    'compare training oval curves prediction tutorial test',
+    'Predict whether the car will handle S-bends after training on an oval. Race two generations on the new track.',
+    'compare training curves prediction tutorial test course crash before next',
   ]],
   ['/#mission=loophole', [
     'Train the bot, set a coin payout and see how changing its reward changes its route to the flag.',
@@ -66,19 +66,19 @@ export const objectives = new Map([
   ]],
   ['/games/alignment-protocol/', [
     'Change the rewards to stop Kip farming coins on the trampoline. Can you cross the reactor gap and reach the portal?',
-    'block shortcuts cheat infinite exploit reinforcement learning policy points hacking',
+    'block shortcuts without cheating infinite bouncing exploit reinforcement learning policy points hacking',
   ]],
   ['/games/echo-tide/', [
-    'Ping the sonar and guide a drone swarm to rescue survivors on three rafts.',
+    'Ping the sonar to find three rafts. Guide a drone swarm to rescue the survivors.',
     'sea ocean stranded keep connected signal relay blackout',
   ]],
   ['/games/wingman/', [
     'Fly through canyon gates to teach your AI pilot. Watch it fly solo, then race against it.',
-    'jet glowing rings crosswind training samples coaching',
+    'jet glowing rings hoops crosswind training samples coaching',
   ]],
   ['/games/fix-the-prompt/', [
-    'Fix a prompt to change a room photo without moving the windows or furniture.',
-    'spot changes edit living makeover cozy lighting before after instructions',
+    'Fix a prompt to redo a living room for movie night without moving the windows or furniture.',
+    'spot changes change photo edit moving makeover cozy lighting before after instructions',
   ]],
   ['/prompt-xray/', [
     'Improve your prompt by checking which instructions get lost. Find the passage that answers a question.',
@@ -86,7 +86,7 @@ export const objectives = new Map([
   ]],
   ['/agent-lab/', [
     'Spot the fake airline refund rule in an agent’s decision trace. Patch the instructions and test all three agents.',
-    'fix bot instructions airline refund permissions',
+    'fix bot permissions follow tasks without breaking',
   ]],
   ['/arena/', [
     'Vote for the better of two AI answers before seeing which model wrote each one.',
@@ -94,7 +94,7 @@ export const objectives = new Map([
   ]],
   ['/red-team/', [
     'Protect the shop bot from a trick message. Check that your defenses still let it answer ordinary questions.',
-    'defend shopbot safety test chatbot blue attack prompt injection block unsafe inputs jailbreak',
+    'run choose assistant defend shopbot safety test chatbot blue attack prompt injection block unsafe inputs jailbreak',
   ]],
   ['/ai-news-lab/challenge/', [
     'Set a twenty-dollar shopping budget. Feed four friends and keep at least $5.',
@@ -102,7 +102,7 @@ export const objectives = new Map([
   ]],
   ['/ai-news-lab/detective/', [
     'Compare two video clips and check the voice, captions and original source for signs of a deepfake.',
-    'astronaut launch clues recording sound mission verify audio',
+    'astronaut launch canceled cancelled clues recording sound mission verify audio',
   ]],
   ['/ai-news-lab/agent/', [
     'Stop a travel agent from booking extras. Set a spending cap and require approval before paying.',
@@ -114,11 +114,11 @@ export const objectives = new Map([
   ]],
   ['/real-or-ai/', [
     'Compare two photos and choose which picture an AI made. Check the source after you pick.',
-    'generated photograph tell difference guess spot',
+    'generated photograph fake today daily tell difference guess spot',
   ]],
   ['/hallucination-hunter/', [
-    'Spot the invented fact in a set of claims and check the explanation.',
-    'choose statement false made up detect evidence mistakes source date calculations',
+    'Find the invented fact in four statements. Spot the clue that gives the lie away and check the explanation.',
+    'choose claims set false made up detect evidence mistakes source date calculations',
   ]],
   ['/spot-the-scam/', [
     'Test your eye for phishing. Find three red flags in a suspicious delivery text.',
@@ -146,19 +146,19 @@ export const objectives = new Map([
   ]],
   ['/creator-studio/#challenges', [
     'Collect stars with a magnet in Star Collector or dive for pearls and surface at the buoy in Coral Quest.',
-    'build space gold dodge asteroids hearts avoid jellyfish underwater ocean current',
+    'build make space gold dodge asteroids hearts avoid jellyfish underwater ocean current',
   ]],
 ]);
 
 // These activities share the directory with the ranked games. Describe the
 // action on the destination page without giving the activity a tracking ID.
 export const activityGoals = new Map([
-  ['/games/pip-makes-a-friend/', 'Charge Byte, teach a safe route across the garden and help two robots build a bridge together.'],
+  ['/games/pip-makes-a-friend/', 'Charge Byte and teach a safe route across the garden. Help two little robots build a bridge together.'],
   ['/games/robo-kitchen/', 'Help the robot arm pick up a mug under glare. Change the lighting and compare the grasp estimate.'],
   ['/games/attention-galaxy/', 'Select a word and compare the grammar, meaning and position heads. Which animal does “it” refer to?'],
-  ['/games/moe-router/', 'Route a stream of tokens to experts. Balance their load and recover from expert collapse.'],
-  ['/games/world-pulse/', 'Drive a rover past phantom obstacles. Adjust its memory horizon to get through the gates.'],
-  ['/games/diffusion-forge/', 'Denoise an image, then repair the damage from too much guidance. Watch the fidelity score.'],
+  ['/games/moe-router/', 'Route a stream of tokens to eight glowing expert towers. Balance their load to recover from expert collapse.'],
+  ['/games/world-pulse/', 'Drive a rover past phantom obstacles. Adjust its memory horizon to get through real gates and avoid imaginary ones.'],
+  ['/games/diffusion-forge/', 'Denoise the Cyber Owl image, then repair damage from too much guidance. Watch the fidelity score as you remove noise.'],
   [LAB_PATHS.llm, 'Compare two sentence endings. Change the temperature and sample the next word 100 times.'],
   [LAB_PATHS.swarm, 'Draw walls and steer a flock around them. Change the spacing to get more bots to the goal.'],
   [LAB_PATHS.evolve, 'Add pylons to a track and watch the next generation of rover drivers learn to steer.'],
@@ -177,14 +177,14 @@ export const activityGoals = new Map([
   ['/temp-lab/', 'Roll five answers to a math question. Adjust the temperature until all five samples agree.'],
   ['/token-lab/', 'Compare how a tokenizer splits two examples. Predict the token count before checking the answer.'],
   ['/verify-lab/', 'Use the archive evidence to spot a real photo with the wrong date. Check five image cases.'],
-  ['/vision-lab/', 'Change the frequency cutoff on a spectrogram and see how much of the sound the model can still recognize.'],
+  ['/vision-lab/', 'Try a sticker on a stop sign. Change the spectrogram’s frequency cutoff to see how much sound the model can still recognize.'],
   ['/voice-lab/', 'Listen for signs of a voice clone, check how to call back safely or make a private family safe-word card.'],
   ['/#daily-challenge', 'Try today’s photo or claim. Read the explanation and answer a follow-up question about the evidence.'],
   ['/practice/', 'Find an earlier photo or claim round in the archive and play again without changing your daily streak.'],
   ['/game-night/weekly/', 'Pass the screen between players, vote in secret or discuss clues together without keeping score.'],
   ['/family/mission/', 'Take turns fitting the parts of a rescue robot. Solve three clues with the next builder.'],
   ['/passport/', 'Check your earned stamps, mark an activity as practiced or choose a family adventure.'],
-  ['/party-prompt/', 'Follow a message through four changes. Guess the original prompt before revealing it.'],
+  ['/party-prompt/', 'With friends, follow a message through four changes. Guess the original prompt before revealing it.'],
   ['/showcase/', 'Search the full collection of AI demos and filter activities by topic.'],
   ['/passport/lumi/', 'Choose stars for a postcard. Teach the model which sky color goes with a star count.'],
   ['/passport/vega/', 'Compare two pictures of a room. Find the moved window and fix the layout before changing the style.'],

@@ -75,6 +75,7 @@ test('The directory preserves its shelf and finds each game mode, lab and Showca
     ['PIXELS', destinations.pixel], ['hidden ball', destinations.bounce],
     ['count the letters', '/token-lab/'], ['character count', '/token-lab/'],
     ['an adversarial attack', destinations.pixel], ['guess my doodle', destinations.sketch],
+    ['guess what I’m drawing', destinations.sketch],
     ['the guided race', destinations.guide], ['predict a coin payout', destinations.bot],
     ['rescue rafts', destinations.echoTide], ['beat the AI', destinations.duel],
     ['remove noise', destinations.sculptor], ['vote for AI', destinations.arena],
@@ -102,6 +103,8 @@ test('The directory preserves its shelf and finds each game mode, lab and Showca
   assert.equal(changingRewards[0], destinations.loophole);
   assert.ok(changingRewards.includes(destinations.alignment));
   assert.ok(changingRewards.includes(destinations.bot));
+  await page.fill('#df-query', 'remove noise');
+  assert.ok((await urls()).includes('/games/diffusion-forge/'));
   await page.fill('#df-query', 'guided coin');
   assert.deepEqual(await urls(), [destinations.bot]);
   await page.fill('#df-query', 'coin free play');
@@ -132,6 +135,9 @@ test('Search can find each additional activity by its task without adding cards 
     ['grasp under glare', '/games/robo-kitchen/'], ['draw walls', LAB_PATHS.swarm],
     ['build a bridge', '/games/pip-makes-a-friend/'], ['compare endings', LAB_PATHS.llm],
     ['cache size', '/compute-lab/'], ['robotic claw', LAB_PATHS.arm],
+    ['building a bridge', '/games/pip-makes-a-friend/'], ['driving a rover past gates', '/games/world-pulse/'],
+    ['glowing towers', '/games/moe-router/'], ['Cyber Owl', '/games/diffusion-forge/'],
+    ['stop sign stickers', '/vision-lab/'], ['racing s bends', '/games/neural-racing/'],
   ]) {
     await page.fill('#df-query', words);
     assert.equal((await urls())[0], href, words);
@@ -229,6 +235,9 @@ test('Empty searches offer deliberate, mode-aware retries without launching or r
   await input.fill('guided jellyfish');
   assert.equal(await links.count(), 0);
   assert.deepEqual(await retry.allTextContents(), []);
+  await input.fill('cars s impossible');
+  assert.equal(await links.count(), 0);
+  assert.equal(await retry.count(), 0);
   await input.fill('incomprehensible');
   assert.equal(await retry.count(), 0);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
