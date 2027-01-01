@@ -1,0 +1,117 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { games } from '../assets/engagement-schema.js';
+import { gamePaths } from '../assets/game-coverage.js';
+import { picks } from '../assets/picks.js';
+import { SHOWCASE_ITEMS } from '../showcase/catalog.js';
+import { LAB_PATHS } from '../assets/routes.js';
+
+let chromium;
+try { ({ chromium } = createRequire(import.meta.url)('playwright')); }
+catch (error) {
+  if (error.code !== 'MODULE_NOT_FOUND' || process.env.REQUIRE_LAYOUT_BROWSER) throw error;
+}
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const origin = 'https://library.invalid';
+const options = { timeout: 90000, skip: !chromium && 'Install Playwright to exercise the games directory' };
+
+async function open(t, width, javaScriptEnabled = true) {
+  const browser = await chromium.launch({ channel: process.env.LAYOUT_CHANNEL || undefined });
+  const errors = [];
+  t.after(async () => { await browser.close(); assert.deepEqual(errors, []); });
+  const page = await browser.newPage({
+    javaScriptEnabled, viewport: { width, height: 800 }, hasTouch: width < 600,
+    reducedMotion: 'reduce', offline: true, serviceWorkers: 'block',
+  });
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/*', route => {
+    const request = route.request(), url = new URL(request.url());
+    const file = resolve(root, '.' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : ''));
+    if (request.method() !== 'GET' || url.origin !== origin || request.headers().referer?.includes('q=')) {
+      errors.push(request.method() + ' ' + url.pathname);
+      return route.abort();
+    }
+    if (!file.startsWith(root) || !existsSync(file)) return route.abort();
+    return route.fulfill({ path: file });
+  });
+  await page.goto(origin + '/games/');
+  if (javaScriptEnabled) await page.waitForSelector('#df-library');
+  return page;
+}
+
+test('The directory preserves its shelf and finds each game mode, lab and Showcase title once', options, async t => {
+  const page = await open(t, 1200);
+  const cards = page.locator('#df-results a');
+  const urls = () => cards.evaluateAll(nodes => nodes.map(a => a.getAttribute('href')));
+  const fallback = await page.locator('#df-original a[href]').evaluateAll(nodes => nodes.map(a => a.getAttribute('href')));
+  const shelf = [...new Set([...Object.keys(picks), ...SHOWCASE_ITEMS.map(i => i.url), ...fallback])];
+  assert.deepEqual(await urls(), shelf);
+
+  const destinations = {
+    ...gamePaths, racing: '/#mission=racing', loophole: '/#mission=loophole',
+    bounce: '/#bounce', trail: '/#trust-trail', rooftop: '/creator-studio/run/?guide',
+    studioStar: '/creator-studio/#challenges', studioReef: '/creator-studio/#challenges',
+    studioPizza: '/creator-studio/pizza/?mode=creator&challenge=pizza',
+  };
+  const queries = [
+    ...Object.entries(games).map(([id, name]) => [name, destinations[id]]),
+    ...SHOWCASE_ITEMS.map(item => [item.title, item.url]),
+    ['Daily Challenge', '/#daily-challenge'], ['robot arm', LAB_PATHS.arm],
+    ['How LLMs Think', LAB_PATHS.llm], ['swarm', LAB_PATHS.swarm],
+    ['room mapping', LAB_PATHS.slam], ['neuroevolution', LAB_PATHS.evolve],
+    ['2D pizza', destinations.studioPizza], ['3D pizza', destinations.rooftop],
+    ['star collector', destinations.studioStar], ['reef', destinations.studioReef],
+    ['PIXELS', destinations.pixel], ['hidden ball', destinations.bounce],
+  ];
+  for (const [query, target] of queries) {
+    await page.fill('#df-query', query);
+    const hits = await urls();
+    assert.equal(hits[0], target, query);
+    assert.equal(hits.length, new Set(hits).size, query);
+  }
+  await page.click('#df-clear');
+  assert.deepEqual(await urls(), shelf);
+});
+
+test('Phone search jumps to the field, keeps type and query on Back and clears without launching', options, async t => {
+  const page = await open(t, 320);
+  const jump = page.locator('#df-find'), field = page.locator('#df-query');
+  const { y, height } = await jump.boundingBox();
+  assert.ok(y >= 0 && y + height <= 800 && height >= 44);
+  const before = await page.evaluate(() => history.length);
+  await jump.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'df-query');
+  assert.ok((await field.boundingBox()).y < 120);
+  await field.fill('pizza');
+  assert.deepEqual(await page.locator('#df-results strong').allTextContents(),
+    ['Rooftop Pizza Run · 3D', 'Rooftop Pizza Run · 2D']);
+  await page.click('#df-types [data-kind="Lab"]');
+  assert.match(await page.innerText('#df-count'), /No matches/);
+  await field.fill('robot arm');
+  assert.equal(await page.evaluate(() => history.length), before);
+  await field.press('ArrowDown');
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), LAB_PATHS.arm);
+  await page.keyboard.press('Enter');
+  await page.waitForURL(origin + LAB_PATHS.arm);
+  await page.goBack();
+  await field.waitFor();
+  assert.equal(await field.inputValue(), 'robot arm');
+  assert.equal(await page.locator('#df-types [aria-pressed=true]').getAttribute('data-kind'), 'Lab');
+  assert.equal(await page.locator('#df-results a').first().getAttribute('href'), LAB_PATHS.arm);
+  await page.click('#df-clear');
+  assert.equal(page.url(), origin + '/games/');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'df-query');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+});
+
+test('With scripting disabled the shortcut still reaches the original game links', options, async t => {
+  const page = await open(t, 390, false);
+  await page.click('#df-find');
+  assert.equal(new URL(page.url()).hash, '#df-original');
+  assert.ok(await page.locator('#df-original a[href="/missions/vector-compass/"]').isVisible());
+});

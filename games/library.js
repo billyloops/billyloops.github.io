@@ -1,3 +1,4 @@
+import { LAB_PATHS, MISSION_PATHS } from '../assets/routes.js';
 import { picks } from '../assets/picks.js?v=3';
 import { SHOWCASE_ITEMS } from '../showcase/catalog.js?v=sync1';
 import { mountGuidedTracks } from '../assets/learning-tracks.js?v=1';
@@ -21,33 +22,102 @@ const types = {
 };
 const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const items = new Map(Object.entries(picks));
+
+// Keep the short editorial titles on the shelf. Index longer names from the
+// Showcase and the no-script directory even when their links are duplicates.
+const aliases = new Map([
+  [MISSION_PATHS.sketch, 'drawing doodle sketching'],
+  [MISSION_PATHS.walk, 'learn balance stride training'],
+  [MISSION_PATHS.playground, 'train a classifier examples'],
+  [MISSION_PATHS.racing, 'race tutorial'],
+  [MISSION_PATHS.sculptor, 'denoise image from noise'],
+  [MISSION_PATHS.hand, 'sorting robot recycling'],
+  [MISSION_PATHS.pixel, 'pixels handwritten digit classifier adversarial trick'],
+  [MISSION_PATHS.compass, 'word puzzle directions cities capitals Tokyo Paris Rome Cairo'],
+  ['/ai-news-lab/agent/', 'vacation travel budget spending limits'],
+  ['/creator-studio/#challenges', 'reef'],
+]);
+function addAlias(href, text) {
+  aliases.set(href, [aliases.get(href), text].join(' '));
+}
 for (const item of SHOWCASE_ITEMS) {
-  if (!items.has(item.url)) {
+  if (items.has(item.url)) {
+    addAlias(item.url, [item.title, ...item.tags].join(' '));
+  } else {
     items.set(item.url, [item.title, 'Lab', item.teaches, '', item.tags.join(' ')]);
   }
 }
 for (const a of original.querySelectorAll('a[href]')) {
   const href = a.getAttribute('href');
-  if (items.has(href)) continue;
-  const label = (a.querySelector('h3') || a).textContent.replace('→', '').trim();
+  const label = (a.querySelector('h3, strong') || a).textContent.replace('→', '').trim();
+  if (items.has(href)) {
+    addAlias(href, label);
+    continue;
+  }
   const desc = a.querySelector('p')?.textContent || a.closest('p')?.textContent.replace(label, '').trim() || '';
   items.set(href, [label, href.includes('-lab/') ? 'Lab' : 'Guide', desc]);
 }
+
+// Searching reaches activities outside the curated shelf. Keep the guided
+// routes intact and offer free play separately, without forcing a trial arm.
+const searchItems = new Map(items);
+for (const [href, item] of [
+  ['/#daily-challenge', ['Daily Challenge', 'Check', 'Play today’s photo or claim challenge on the homepage.']],
+  ['/#trust-trail', ['AI Challenge Trail', 'Check', 'Decide what to trust at three stops on the trail.']],
+  ['/#bounce', ['Hidden Bounce', 'Check', 'Count the bounces of a tennis ball on a partly hidden court. Try again with sound.']],
+  ['/#mission=loophole', ['Loophole Bot · Full', 'Make', 'Try free play in the sandbox. Change the rewards and lead Billy to the flag.']],
+  ['/#mission=racing', ['Neural Racing · Full', 'Check', 'Try free play in the racing sandbox. Test a driver on a new track.']],
+  ['/creator-studio/pizza/?mode=creator&challenge=pizza', ['Rooftop Pizza Run · 2D', 'Make', 'Set the rules for a delivery, then jump across the rooftops in Creator Studio.']],
+  [LAB_PATHS.llm, ['How LLMs Think', 'Lab', 'Change the temperature and compare a language model’s next word choices.']],
+  [LAB_PATHS.swarm, ['Swarm Playground', 'Lab', 'Try the four-second challenge and steer a swarm around walls.', '', 'decentralized boids']],
+  [LAB_PATHS.evolve, ['LiDAR Neuroevolution', 'Lab', 'Add an obstacle and see how rover drivers learn to steer.']],
+  [LAB_PATHS.slam, ['LiDAR Room Mapping and A*', 'Lab', 'Map a room and watch a robot plan its route.', '', 'SLAM pathfinding maze']],
+  [LAB_PATHS.arm, ['Robotic Arm IK', 'Lab', 'Use inverse kinematics to stack cubes in a robot arm simulator.']],
+]) {
+  if (!searchItems.has(href)) searchItems.set(href, item);
+}
+
+const modes = new Map([
+  [MISSION_PATHS.racing, 'Guided'],
+  [MISSION_PATHS.loophole, 'Guided'],
+  ['/creator-studio/run/?guide', '3D'],
+]);
+const index = Array.from(searchItems, ([href, [name, type, desc, art, tags]]) => {
+  const label = modes.has(href) ? name + ' · ' + modes.get(href) : name;
+  const detail = href === '/creator-studio/#challenges' ? 'Choose Star Collector or Coral Quest to build and test your own game.' : desc;
+  const title = normalize(label);
+  const keywords = normalize([label, detail, desc, tags, types[type], aliases.get(href)].join(' '));
+  return { item: [href, [label, type, detail, art]], title, keywords, text: keywords + ' ' + normalize(href) };
+});
+
+function search(query) {
+  const terms = query.split(' ');
+  const matches = [];
+  for (const { item, title, keywords, text } of index) {
+    if (!terms.every(term => text.includes(term))) continue;
+    // Prefer the named game over an incidental keyword or part of a URL.
+    // Stable ties keep the same order as the curated directory.
+    const named = terms.filter(term => (' ' + title).includes(' ' + term)).length;
+    const related = terms.filter(term => (' ' + keywords).includes(' ' + term)).length;
+    matches.push({ item, exact: title === query, named, phrase: keywords.includes(query), related });
+  }
+  matches.sort((a, b) => b.exact - a.exact || b.named - a.named || b.phrase - a.phrase || b.related - a.related);
+  return matches.map(match => match.item);
+}
+
 const results = document.querySelector('#df-results');
 const group = document.querySelector('#df-types');
 let selected = 'All';
 
 function draw(save = true) {
   const normalized = normalize(field.value);
-  const terms = normalized ? normalized.split(' ') : [];
   for (const b of group.children) {
     b.setAttribute('aria-pressed', String(b.dataset.kind === selected));
   }
   const children = [];
-  for (const [href, [name, type, desc, art, tags]] of items) {
+  const cards = normalized ? search(normalized) : items;
+  for (const [href, [name, type, desc, art]] of cards) {
     if (selected !== 'All' && type !== selected) continue;
-    const text = normalize([name, desc, tags, types[type], href].join(' '));
-    if (!terms.every((t) => text.includes(t))) continue;
     const a = document.createElement('a');
     a.href = href;
     if (art) {
@@ -99,6 +169,14 @@ for (const [kind, title] of Object.entries(types)) {
   group.append(b);
 }
 field.addEventListener('input', () => draw());
+// Jump past the filter buttons without automatically launching a game.
+field.setAttribute('aria-controls', results.id);
+field.addEventListener('keydown', (event) => {
+  if (event.key !== 'ArrowDown' || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (!results.firstElementChild) return;
+  event.preventDefault();
+  results.firstElementChild.focus();
+});
 document.querySelector('#df-clear').onclick = () => {
   selected = 'All';
   field.value = '';
@@ -116,3 +194,16 @@ restore();
 window.addEventListener('popstate', restore);
 original.hidden = true;
 library.hidden = false;
+
+// The static link reaches the original list if scripts are unavailable.
+// A direct jump into search should not add an extra stop to the Back button.
+const find = document.querySelector('#df-find');
+if (find) {
+  find.href = '#df-query';
+  find.addEventListener('click', (event) => {
+    if (event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    field.focus({ preventScroll: true });
+    library.scrollIntoView({ block: 'start' });
+  });
+}
