@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { games } from '../assets/engagement-schema.js';
-import { checkPublishedGames, coverageManifest, gamePaths, listedPaths, reviewPaths } from '../assets/game-coverage.js';
+import { checkPublishedGames, checkWeeklyGames, coverageManifest, gamePaths, listedPaths, reviewPaths } from '../assets/game-coverage.js';
 import { auditTracking } from '../scripts/check-game-tracking.mjs';
 
 const ids = Object.keys(games);
@@ -78,4 +78,61 @@ test('source audit flags an unlinked folder, rejected ID and lost finish hook', 
   assert.ok(issues.includes('/arena/main.js uses unknown game ID arenaTypo'));
   assert.ok(issues.includes('/arena/ is missing arena finish tracking'));
   assert.ok(issues.includes('/arena/ is missing the Play stats & privacy button'));
+});
+
+const manifestPath = '/assets/game-coverage.json';
+const routeResponse = (url, manifest, links) => {
+  const path = new URL(url).pathname;
+  if (path === manifestPath) return new Response(manifest);
+  return new Response(links.map(route => path === '/sitemap.xml'
+    ? '<loc>https://billyloops.com'+route+'</loc>' : '<a href="'+route+'">Play</a>').join(''));
+};
+
+test('weekly reader follows exact public reviews, keeping new and missing game IDs visible', async () => {
+  const snapshot = coverageManifest();
+  snapshot.exceptions.push('/family/new-lesson/');
+  snapshot.exceptions.splice(snapshot.exceptions.indexOf('/podcast/'), 1);
+  snapshot.games.newMode = '/creator-studio/';
+  snapshot.games.upgraded = '/games/new-game/';
+  const calls = [];
+  const links = [...snapshot.exceptions, '/family/new-lesson/next/', '/podcast/', '/games/new-game/'];
+  const status = await checkWeeklyGames(ids.filter(id=>id!=='bot'), async (url, options) => {
+    calls.push(url);
+    assert.equal(options.credentials, 'omit');
+    assert.equal(options.redirect, 'error');
+    assert.equal(options.referrerPolicy, 'no-referrer');
+    assert.equal(options.cache, 'no-store');
+    assert.equal(options.headers, undefined);
+    return routeResponse(url, JSON.stringify(snapshot), links);
+  });
+  assert.deepEqual(calls.sort(), ['/',manifestPath,'/games/','/sitemap.xml'].map(path=>'https://billyloops.com'+path));
+  assert.deepEqual(status, {review:['/creator-studio/','/family/new-lesson/next/',
+    '/games/loophole-bot/','/games/new-game/','/podcast/'], unavailable:[]});
+});
+
+test('weekly reader keeps its bundled checks and discloses invalid or missing public data', async () => {
+  const {games, exceptions} = coverageManifest();
+  const snapshot = coverageManifest();
+  const invalid = ['<html>offline</html>', 'null', ' '.repeat(65537)+JSON.stringify(snapshot),
+    ...[{...snapshot,version:2}, {...snapshot,games:{}}, {...snapshot,games:{...games,arena:'/moved/'}},
+      {...snapshot,games:{...games,'bad?id':'/bad/'}}, {...snapshot,games:{...games,newGame:'https://example.org/'}},
+      ...['/arena/',exceptions[0],'/games/../bad/', '//example.org/', '/bad/?key=1', '/bad/#key', '{}',12]
+        .map(path=>({games,version:1,exceptions:[...exceptions,path,'/games/unreviewed/']}))]
+      .map(data=>JSON.stringify(data))];
+  for (const value of [...invalid, undefined]) {
+    const status = await checkWeeklyGames(ids.filter(id=>id!=='xray'), async url => {
+      if (url.endsWith('/games/')) throw Error('offline');
+      if (url.endsWith(manifestPath) && !value) return new Response(null,{status:503});
+      return routeResponse(url, value, ['/games/unreviewed/','/passport/lumi/']);
+    });
+    assert.deepEqual(status, {review:['/games/unreviewed/','/prompt-xray/'], unavailable:[manifestPath,'/games/']});
+  }
+});
+
+test('weekly reader checks the real homepage, games list and sitemap without network traffic', async () => {
+  const status = await checkWeeklyGames(ids, async url => {
+    const path = new URL(url).pathname;
+    return new Response(readFileSync(new URL('..'+path+(path.endsWith('/')?'index.html':''),import.meta.url)));
+  });
+  assert.deepEqual(status,{review:[],unavailable:[]});
 });
