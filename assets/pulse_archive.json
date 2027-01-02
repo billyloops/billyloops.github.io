@@ -1,6 +1,40 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-02T05:30:51Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Arcee releases two large open-weight base models",
+          "what_happened": "US-based Arcee released the 426B-parameter Neo-Flash, trained in about 19 days, alongside the 206B-parameter Neo-Lite, trained on 65T tokens.",
+          "why_it_matters": "Watch for independent benchmarks comparing these new open-weight architectures against established proprietary systems.",
+          "source_name": "Techmeme",
+          "lab_prompt": "compare the training efficiency of the 426B parameter Neo-Flash model against",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases two large open-weight base models.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Updated",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "US-based Arcee released the 426B-parameter Neo-Flash, trained in about 19 days, alongside the 206B-parameter Neo-Lite, trained on 65T tokens. Why care: Watch for independent benchmarks comparing these new open-weight architectures against established proprietary systems.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "previous_revision": {
+            "headline": "Arcee releases massive open-weight base models",
+            "published_at": "2027-01-01T20:45:45Z",
+            "source_url": "https://www.techmeme.com/270101/p13#a270101p13"
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
+          "published_at": "2027-01-01T20:45:45Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-02T04:36:46Z",
       "stories": [
         {
@@ -97,6 +131,14 @@
             "curious": "Plaud reported a data breach that potentially exposed private voice recordings, transcripts, and AI summaries to an unauthorized party. Why care: Watch for stricter security audits around stored voice transcripts and generated AI summaries in practice. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
             "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "media": {
+            "page": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&strip=all&crop=0%2C3.4707365942178%2C100%2C93.058526811564&w=1200"
+              }
+            ]
           },
           "category": "AI Tools",
           "accent": "emerald",
@@ -11213,110 +11255,6 @@
           "impact_score": 70,
           "source_url": "https://news.ycombinator.com/item?id=51049676",
           "published_at": "2026-12-25T14:02:29Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-26T01:46:26Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Run offline wikipedia search with apple and gemma models",
-          "what_happened": "A developer released Atlas, an on-device iOS app storing one million Wikipedia articles locally. It runs fully offline using Apple Foundation Models or Gemma without tracking.",
-          "why_it_matters": "Watch for more mobile apps bundling local vector databases directly with on-device LLMs for complete offline privacy.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a swift function that queries a local sqlite database containing one million wikipedia articles",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51054102",
-          "published_at": "2026-12-25T21:23:34Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Compile ruby code to native binaries using ai",
-          "what_happened": "A developer shared Zr, a self-hosting Ruby compiler written in Ruby with AI assistance. It generates arm64 assembly and Mach-O binaries directly from Ruby source code.",
-          "why_it_matters": "Developers can now explore AI-generated systems software that compiles code independently without relying on external C toolchains.",
-          "source_name": "Show HN",
-          "lab_prompt": "Create a simple ruby method that parses a syntax tree and outputs valid arm64 assembly",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51054032",
-          "published_at": "2026-12-25T21:17:37Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Monitor servers locally with a rust tool",
-          "what_happened": "A creator published Lightkeeper, an information-dense server monitoring tool written in Rust with built-in MCP support and a Qt QML graphical interface.",
-          "why_it_matters": "Watch for how Model Context Protocol integrations change how custom desktop management tools query and display logs.",
-          "source_name": "Show HN",
-          "lab_prompt": "Configure a rust server monitoring daemon to expose system metrics via model context protocol",
-          "media": {
-            "page": "https://github.com/kalaksi/lightkeeper/",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-overview.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-file-browser.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-charts.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-log-viewer.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51048980",
-          "published_at": "2026-12-25T12:50:20Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Swift Native – iOS and Android apps in Swift with hot reload",
-          "what_happened": "Small PoC of SwiftUI-like framework running on iOS and Android using Fabric, React Native's renderer, with Hot reload.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to Swift Native – iOS and Android apps in Swift with hot reload, developers watch",
-          "media": {
-            "page": "https://github.com/cl3m/swift-native",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-form.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-chart.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-form.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-sheet.png"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 69,
-          "source_url": "https://news.ycombinator.com/item?id=51049676",
-          "published_at": "2026-12-25T14:02:29Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Swap clothes in browser using private ai models",
-          "what_happened": "A developer shared Clothes Swap, a browser-based application designed for private, on-device AI clothing substitution.",
-          "why_it_matters": "Developers can test how client-side execution models handle resource-intensive image manipulation entirely inside web browsers.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a javascript snippet using webassembly to execute an on-device image manipulation model for",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 60,
-          "source_url": "https://news.ycombinator.com/item?id=51051442",
-          "published_at": "2026-12-25T17:09:24Z"
         }
       ]
     }
