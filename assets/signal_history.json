@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 439,
+    "updated_at": "2027-01-02T16:25:02Z",
+    "category": "AI Models",
+    "headline": "Remembering Can Cause Forgetting, and Should: Retrieval-Induced...",
+    "builder_note": "When a fact changes within a text, a language model should give the latest value, but it often gives an old one.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.48018",
+    "engine": "heuristic-fallback"
+  },
+  {
     "loop_number": 438,
     "updated_at": "2027-01-02T15:23:30Z",
     "category": "Open Models",
@@ -287,16 +297,6 @@
     "builder_note": "It uses video prediction to improve robot actions, making it easier to check if the model is learning correctly before trying things in the real world.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.51192",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 409,
-    "updated_at": "2027-01-01T13:48:33Z",
-    "category": "AI Agents",
-    "headline": "Teaching robots to learn from their past mistakes",
-    "builder_note": "This method replays failed robot trials and lets humans or models step in to fix errors. It is a neat way to help machines recover when things go wrong.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.51119",
     "engine": "gemini-2-pass-loop"
   }
 ]
