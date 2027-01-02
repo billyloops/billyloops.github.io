@@ -1,6 +1,112 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-02T10:24:18Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Arcee releases massive open-weight base models",
+          "what_happened": "US-based Arcee released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens.",
+          "why_it_matters": "Watch for how these large open-weight base models perform in custom enterprise fine-tuning pipelines.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Compare the training efficiency and parameter scaling strategies used in open-weight models like Neo-Flash by analyzing",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases massive open-weight base models.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "US-based Arcee released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens. Why care: Watch for how these large open-weight base models perform in custom enterprise fine-tuning pipelines. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
+          "published_at": "2027-01-01T20:45:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "RedNote consolidates internal teams for AI push",
+          "what_happened": "Chinese lifestyle app maker RedNote consolidated its internal AI teams and released open-weight models including dots3-note.",
+          "why_it_matters": "Lifestyle platforms are increasingly packaging proprietary application experience into reusable open-weight models.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Examine how lifestyle apps integrate domain-specific fine-tuning into open-weight architectures by drafting",
+          "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+          "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+          "source_type": "reporting",
+          "update_state": "Updated",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "Chinese lifestyle app maker RedNote consolidated its internal AI teams and released open-weight models including dots3-note. Why care: Lifestyle platforms are increasingly packaging proprietary application experience into reusable open-weight models. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Access: open-weight. Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "previous_revision": {
+            "headline": "RedNote consolidates internal teams for AI push",
+            "published_at": "2027-01-02T06:35:00Z",
+            "source_url": "https://www.techmeme.com/270102/p3#a270102p3"
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://www.techmeme.com/270102/p3#a270102p3",
+          "published_at": "2027-01-02T06:35:00Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Wardori introduces fail-closed security for agents",
+          "what_happened": "A developer published Wardori, a fail-closed application security brake built in Go and released under the Apache-2.0 license.",
+          "why_it_matters": "Developers can now integrate stricter runtime safety boundaries to halt unintended agentic actions automatically.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement a fail-closed security wrapper for autonomous AI agents by writing a function that",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "A developer published Wardori, a fail-closed application security brake built in Go and released under the Apache-2.0 license. Why care: Developers can now integrate stricter runtime safety boundaries to halt unintended agentic actions automatically. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51156522",
+          "published_at": "2027-01-02T05:08:50Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Quasnooze launches local-first verified AI assistant",
+          "what_happened": "A developer launched Quasnooze, described as a local-first AI assistant designed to verify its own actions.",
+          "why_it_matters": "Local-first architectures with self-verification steps help reduce reliance on cloud infrastructure for sensitive tasks.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design a local-first validation loop for AI assistants that checks generated actions by completing",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "level_up",
+          "editorial_slot_label": "Level up",
+          "depth_notes": {
+            "curious": "A developer launched Quasnooze, described as a local-first AI assistant designed to verify its own actions. Why care: Local-first architectures with self-verification steps help reduce reliance on cloud infrastructure for sensitive tasks. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51156975",
+          "published_at": "2027-01-02T06:18:52Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-02T09:27:08Z",
       "stories": [
         {
@@ -11222,76 +11328,6 @@
           "impact_score": 68,
           "source_url": "https://news.ycombinator.com/item?id=51054032",
           "published_at": "2026-12-25T21:17:37Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-26T09:25:52Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Run local AI and offline Wikipedia on your iPhone",
-          "what_happened": "A developer shared Atlas, an offline iOS app storing one million Wikipedia articles alongside local models like Gemma 4 or Apple's Foundation Model for on-device agent search.",
-          "why_it_matters": "Watch for more mobile apps leveraging local models for fully offline, private retrieval workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "To build an offline mobile app with local models and searchable Wikipedia, start by configuring",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 74,
-          "source_url": "https://news.ycombinator.com/item?id=51054102",
-          "published_at": "2026-12-25T21:23:34Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Pool unused AI tokens to solve hard problems",
-          "what_happened": "OpenCognition was shared as a platform where users direct spare compute and unused AI tokens toward a collaborative swarm of agents tackling difficult open problems.",
-          "why_it_matters": "Watch whether community-driven token pooling becomes a viable alternative to single-lab compute monopolies.",
-          "source_name": "Show HN",
-          "lab_prompt": "To coordinate a swarm of independent AI agents sharing unused compute and tokens, first define",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=51058836",
-          "published_at": "2026-12-26T08:33:42Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Compile Ruby code directly into native binaries",
-          "what_happened": "A developer released Zr, a self-hosting Ruby compiler built with AI that generates arm64 assembly and Mach-O binaries directly from Ruby source without a C compiler.",
-          "why_it_matters": "Examine how AI-assisted compiler development can accelerate the creation of self-hosting native tooling.",
-          "source_name": "Show HN",
-          "lab_prompt": "To write a self-hosting compiler that translates high-level code directly into native assembly binaries without external dependencies,",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51054032",
-          "published_at": "2026-12-25T21:17:37Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Generate edited vacation films from NAS media",
-          "what_happened": "A Mac application named Klatka was shared that automatically turns local NAS photos and videos into music-backed films using SigLIP 2 and video models.",
-          "why_it_matters": "Watch for media organization tools automating complex timeline editing tasks directly from local network storage.",
-          "source_name": "Show HN",
-          "lab_prompt": "To automatically index local media using vision models and cut them into music videos, write a script that",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51058393",
-          "published_at": "2026-12-26T07:25:22Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Swap clothing in browser images completely on-device",
-          "what_happened": "A developer showcased Clothes Swap, a browser-based application performing private, on-device clothing transformations for images without sending data to servers.",
-          "why_it_matters": "Watch for more client-side web applications handling heavy image manipulation tasks entirely within local browser hardware.",
-          "source_name": "Show HN",
-          "lab_prompt": "To execute private image-to-image clothing transformations directly inside a web browser using on-device models, set up",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=51051442",
-          "published_at": "2026-12-25T17:09:24Z"
         }
       ]
     }
