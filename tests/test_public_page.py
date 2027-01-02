@@ -3,7 +3,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urldefrag, urljoin, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,7 +56,8 @@ class PublicPageTests(unittest.TestCase):
                        "teachers/write-clear-ai-prompts", "teachers/recommendation-algorithms",
                        "teachers/training-data-shortcuts", "teachers/ai-reward-loopholes",
                        "teachers/ai-accuracy-and-errors", "teachers/family-adventures", "teachers/ai-literacy-challenge",
-                       "teachers/ai-games-and-worksheets", "creator-studio", "family", "family/mission", "agent-lab", "game-night/weekly",
+                       "teachers/ai-games-and-worksheets", "creator-studio", "creator-studio/pizza", "creator-studio/run",
+                       "podcast", "family", "family/mission", "agent-lab", "game-night/weekly",
                        "labs", "labs/how-llms-think", "labs/swarm-playground",
                        "labs/lidar-neuroevolution", "labs/lidar-room-mapping", "labs/robotic-arm-ik",
                        "missions", "missions/blind-mountain", "missions/fool-the-hand",
@@ -172,9 +173,14 @@ class PublicPageTests(unittest.TestCase):
         self.assertEqual(entities[HOME + "bias-lab/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "token-lab/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "search-lab/"]["@type"], "WebApplication")
+        studio = HOME + "creator-studio/"
+        self.assertTrue({studio + "pizza/", studio + "run/"} <= links[studio])
+        # A fragment such as #challenges opens the same HTML document. Keep query
+        # strings intact so guide and editor links cannot replace a canonical URL.
+        documents = {url: {urldefrag(link).url for link in targets} for url, targets in links.items()}
         reachable = {HOME}
         for _ in range(2):
-            reachable.update(set().union(*(links[url] for url in reachable)) & set(urls))
+            reachable.update(set().union(*(documents[url] for url in reachable)) & set(urls))
         self.assertEqual(set(urls), reachable)
         for directory, kind, count in [("games/", "VideoGame", 19), ("teachers/", "LearningResource", 12),
                                        ("labs/", "LearningResource", 5), ("missions/", "LearningResource", 10)]:

@@ -2373,17 +2373,22 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
 
   const hintBtn = by('dfHintBtn');
   const hintBox = by('dfHintBox');
+  let waitingForHint = false;
 
   function setBillyHint(open) {
     if (!hintBtn || !hintBox) return;
     const photo = !engineReal.hidden;
     const active = photo ? activeRealChallenge : activeHallChallenge;
-    const expanded = Boolean(open && active);
-    hintBtn.setAttribute('aria-expanded', String(expanded));
-    hintBtn.textContent = expanded ? '💡 Hide Billy’s hint' : '💡 Ask Billy for a hint';
-    hintBox.hidden = !expanded;
-    if (!expanded) {
+    waitingForHint = open && !active;
+    hintBtn.setAttribute('aria-expanded', String(open));
+    hintBtn.textContent = open ? '💡 Hide Billy’s hint' : '💡 Ask Billy for a hint';
+    hintBox.hidden = !open;
+    if (!open) {
       hintBox.replaceChildren();
+      return;
+    }
+    if (waitingForHint) {
+      hintBox.textContent = 'Loading today’s hint…';
       return;
     }
     const tip = photo
@@ -2404,12 +2409,15 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
     }
   });
 
+  if (hintBtn && hintBox) hintBtn.disabled = false;
+
   function updateQuestion() {
     const photo = !engineReal.hidden;
     const active = photo ? activeRealChallenge : activeHallChallenge;
     if (!active) return;
     question.textContent = roundQuestion(active).question;
-    setBillyHint(false);
+    // Honor a tap during the initial download only. A new question starts closed.
+    setBillyHint(waitingForHint);
     updateProgress();
     if (!jump) return;
     jump.hidden = !(photo ? realSolved : hallSolved);

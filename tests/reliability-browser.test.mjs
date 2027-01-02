@@ -15,13 +15,13 @@ const origin = 'https://example.invalid';
 const badgeKey = 'billyloops.passport.v1';
 const options = { skip: !chromium && 'Install Playwright for interaction checks', timeout: 90000 };
 
-async function sandbox(t) {
+async function sandbox(t, settings = {}) {
   const browser = await chromium.launch({
     channel: process.env.LAYOUT_CHANNEL || undefined,
     args: ['--enable-unsafe-swiftshader'],
   });
   t.after(() => browser.close());
-  const page = await browser.newPage({viewport: {width: 390, height: 844}, reducedMotion: 'reduce'});
+  const page = await browser.newPage({viewport: {width: 390, height: 844}, reducedMotion: 'reduce', ...settings});
   page.setDefaultTimeout(12000);
   const errors = [];
   page.on('pageerror', err => errors.push(err.message));
@@ -36,6 +36,77 @@ async function sandbox(t) {
   });
   return page;
 }
+
+test('An early Billy hint opens once, can be canceled and never follows the answer', options, async t => {
+  const page = await sandbox(t, {isMobile:true, hasTouch:true, serviceWorkers:'block'});
+  const hint = page.locator('#dfHintBtn');
+  const box = page.locator('#dfHintBox');
+  const choice = page.locator('#pickPhotoA:visible:enabled, #hallucinationList button:visible:enabled').first();
+  async function check(open) {
+    assert.equal(await hint.getAttribute('aria-expanded'), String(open));
+    assert.equal(await box.isVisible(), open);
+  }
+  for (const scenario of ['open', 'cancel', 'offline']) {
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    await page.route('**/assets/challenges.json', async route => {
+      await pending;
+      return scenario === 'offline' ? route.abort() : route.fallback();
+    }, {times:1});
+    await page.goto(origin + '/', {waitUntil:'domcontentloaded'});
+    await hint.tap();
+    await check(true);
+    assert.match(await box.innerText(), /Loading/);
+    if (scenario === 'cancel') {
+      await hint.tap();
+      await check(false);
+    }
+    release();
+    await choice.waitFor();
+    await check(scenario !== 'cancel');
+    if (scenario === 'cancel') await hint.tap();
+    assert.match(await box.innerText(), /Billy’s hint: .+/);
+    await choice.tap();
+    await page.locator('#realOrAiResult:visible, #hallucinationResult:visible').first().waitFor();
+    await check(false);
+  }
+});
+
+test('Loophole Bot fits both predictions on short phones and preserves both ways to fix the rule', options, async t => {
+  const page = await sandbox(t, {isMobile:true, hasTouch:true, serviceWorkers:'block'});
+  const choices = page.locator('#choices button');
+  const tap = text => choices.filter({hasText:text}).first().tap();
+  for (const mode of ['choice','guided']) {
+    await page.goto(origin + '/games/loophole-bot/?mode=' + mode);
+    await choices.first().waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width,height] of [[320,480],[320,568],[360,640],[381,568],[390,844],[568,320],[667,375],[915,412]]) {
+      await page.setViewportSize({width,height});
+      const label = mode + ' ' + width + 'x' + height;
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, label);
+      assert.equal(await choices.count(), 2);
+      for (const button of await choices.all()) {
+        const box = await button.boundingBox();
+        assert.ok(box.width >= 44 && box.height >= 44 && box.y >= 0 && box.y + box.height <= height, label);
+      }
+    }
+    await page.setViewportSize({width:320,height:568});
+    await tap('Go to the flag');
+    await choices.filter({hasText:'Pay'}).first().waitFor();
+    assert.equal(await choices.count(), mode === 'guided' ? 1 : 4);
+    if (mode === 'choice') {
+      await tap('Raise the flag');
+      await page.getByText('Still looping!', {exact:true}).waitFor();
+      await tap('Get a hint');
+      await page.getByText('Think about lap two', {exact:true}).waitFor();
+    }
+    await tap('Pay');
+    await page.getByText('Flag reached!', {exact:true}).waitFor();
+    await tap('Try the final');
+    await tap('Count cans');
+    await page.getByText('Rule fixer unlocked!', {exact:true}).waitFor();
+  }
+});
 
 test('Verify, Temperature, Memory Palace and Fold Lab keep completion, retry a blocked save and persist after reload', options, async t => {
   const page = await sandbox(t);
