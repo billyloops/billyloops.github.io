@@ -1,18 +1,18 @@
 {
-  "updated_at": "2027-01-01T23:22:42Z",
-  "last_checked_at": "2027-01-01T23:22:42Z",
-  "next_scan_at": "2027-01-02T00:00:00Z",
+  "updated_at": "2027-01-02T00:30:17Z",
+  "last_checked_at": "2027-01-02T00:30:17Z",
+  "next_scan_at": "2027-01-02T01:00:00Z",
   "distinct_domains": 4,
-  "edition_theme": "Tracking ai models, ai research, ai agents across 4 verified sources.",
+  "edition_theme": "Today's scan covers new open models, mathematical discovery claims, security breaches, UI feature requests, and prompt honeypots.",
   "stories": [
     {
       "rank": 1,
       "headline": "Arcee releases two large open-weight base models",
-      "what_happened": "Arcee AI released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens.",
-      "why_it_matters": "Watch for how builders utilize these large open-weight base models for local fine-tuning.",
+      "what_happened": "US-based Arcee released open-weight base models including the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite.",
+      "why_it_matters": "Watch for how these newly released open-weight base models perform in custom enterprise training pipelines.",
       "category": "AI Models",
       "impact_score": 85,
-      "lab_prompt": "compare the training efficiency of the 426B Neo-Flash model against",
+      "lab_prompt": "Complete the open-weight base model training configuration by specifying the parameter size and token count for",
       "accent": "cobalt",
       "status": "new",
       "update_state": "Updated",
@@ -25,14 +25,14 @@
       "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases two large open-weight base models.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "published_at": "2027-01-01T20:45:45Z",
-      "age_hours": 2.6158,
+      "age_hours": 3.7422,
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "Arcee AI released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens.",
+        "shipped": "US-based Arcee released open-weight base models including the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite.",
         "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "Arcee AI released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens. Why care: Watch for how builders utilize these large open-weight base models for local fine-tuning. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "curious": "US-based Arcee released open-weight base models including the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite. Why care: Watch for how these newly released open-weight base models perform in custom enterprise training pipelines.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
         "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       },
@@ -47,15 +47,15 @@
     },
     {
       "rank": 2,
-      "headline": "OpenAI agents create new mathematical concepts",
-      "what_happened": "According to a New York Times report, OpenAI agents used a generated concept called tensor geometry to help solve the Riemann hypothesis.",
-      "why_it_matters": "Watch for agents generating novel conceptual frameworks rather than just combining existing data.",
+      "headline": "OpenAI agents use tensor geometry to solve math problems",
+      "what_happened": "Cade Metz reported that longtime skeptics say AI can create new ideas, like tensor geometry, which OpenAI agents used to solve the Riemann hypothesis.",
+      "why_it_matters": "Watch for whether independent researchers can replicate these advanced mathematical problem-solving outcomes.",
       "category": "AI Research",
       "impact_score": 92,
-      "lab_prompt": "simulate how an AI agent discovers tensor geometry to solve",
+      "lab_prompt": "Explain how the AI agent generated the new concept of tensor geometry to solve",
       "accent": "violet",
       "status": "new",
-      "update_state": "New",
+      "update_state": "Updated",
       "source_name": "Techmeme",
       "source_url": "https://www.techmeme.com/270101/p4#a270101p4",
       "source_type": "reporting",
@@ -65,126 +65,134 @@
       "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
       "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
       "published_at": "2027-01-01T07:30:01Z",
-      "age_hours": 15.878,
+      "age_hours": 17.0044,
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "According to a New York Times report, OpenAI agents used a generated concept called tensor geometry to help solve the Riemann hypothesis.",
+        "shipped": "Cade Metz reported that longtime skeptics say AI can create new ideas, like tensor geometry, which OpenAI agents used to solve the Riemann hypothesis.",
         "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "According to a New York Times report, OpenAI agents used a generated concept called tensor geometry to help solve the Riemann hypothesis. Why care: Watch for agents generating novel conceptual frameworks rather than just combining existing data. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "curious": "Cade Metz reported that longtime skeptics say AI can create new ideas, like tensor geometry, which OpenAI agents used to solve the Riemann hypothesis. Why care: Watch for whether independent researchers can replicate these advanced mathematical problem-solving outcomes.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
         "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+      },
+      "material_revision": true,
+      "previous_revision": {
+        "headline": "OpenAI agents create new mathematical concepts",
+        "published_at": "2027-01-01T07:30:01Z",
+        "source_url": "https://www.techmeme.com/270101/p4#a270101p4"
       },
       "cover_image": "assets/pulse-thumbs/447a923c50c9-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 3,
-      "headline": "Developer shares open source system for automated companies",
-      "what_happened": "A developer released Tico, an open source server, MCP, and frontend system used to align humans and agents across companies.",
-      "why_it_matters": "Watch how builders integrate multiple external AI agents into a single operational workflow.",
-      "category": "AI Agents",
-      "impact_score": 78,
-      "lab_prompt": "build an agent coordination server using model context protocol to align",
-      "accent": "cyan",
-      "status": "new",
-      "update_state": "New",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51149719",
-      "source_type": "discussion",
-      "editorial_slot": "trending_or_asked",
-      "editorial_slot_label": "Trending or asked",
-      "reader_question": "What are people asking?",
-      "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by Developer shares open source system for automated companies, marking which step requires a human check before sending any message.",
-      "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
-      "published_at": "2027-01-01T18:01:23Z",
-      "age_hours": 5.3552,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer released Tico, an open source server, MCP, and frontend system used to align humans and agents across companies.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "A developer released Tico, an open source server, MCP, and frontend system used to align humans and agents across companies. Why care: Watch how builders integrate multiple external AI agents into a single operational workflow. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Access: open source; Pricing: $100. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
-        "builder": "Primary source: Show HN (discussion; Unversioned update; open source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "cover_image": "assets/pulse-thumbs/704e43dea93c-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
-      "headline": "Users report Windows desktop app authentication bug",
-      "what_happened": "A user reported that the unified ChatGPT desktop app on Windows incorrectly redirects Google logins to Codex authentication and phone verification.",
-      "why_it_matters": "Watch for updates to desktop authentication flows that resolve unintended login redirection bugs.",
+      "headline": "Plaud announces data breach affecting private voice recordings",
+      "what_happened": "Plaud announced a data breach reporting that a hacker may have accessed private recordings, transcripts, and AI summaries from users.",
+      "why_it_matters": "Watch for increased security audits and encryption updates in hardware AI voice recording devices.",
       "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "troubleshoot the OAuth redirect flow for desktop applications experiencing unexpected",
+      "impact_score": 80,
+      "lab_prompt": "Draft a user notification warning about the unauthorized data access to private voice recordings and",
       "accent": "emerald",
       "status": "new",
       "update_state": "New",
-      "source_name": "OpenAI Community ChatGPT",
-      "source_url": "https://community.openai.com/t/sign-in-bug-in-desktop-windows-app/1452902",
-      "source_type": "discussion",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "source_type": "reporting",
       "editorial_slot": "try_this_today",
       "editorial_slot_label": "Try this today",
       "reader_question": "Can I do it for free?",
       "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
       "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
-      "published_at": "2027-01-01T21:04:56Z",
-      "age_hours": 2.2961,
+      "published_at": "2027-01-01T21:08:31Z",
+      "age_hours": 3.3627,
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "A user reported that the unified ChatGPT desktop app on Windows incorrectly redirects Google logins to Codex authentication and phone verification.",
+        "shipped": "Plaud announced a data breach reporting that a hacker may have accessed private recordings, transcripts, and AI summaries from users.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "A user reported that the unified ChatGPT desktop app on Windows incorrectly redirects Google logins to Codex authentication and phone verification. Why care: Watch for updates to desktop authentication flows that resolve unintended login redirection bugs.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Access: windows. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "curious": "Plaud announced a data breach reporting that a hacker may have accessed private recordings, transcripts, and AI summaries from users. Why care: Watch for increased security audits and encryption updates in hardware AI voice recording devices. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+        "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "media": {
+        "page": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&strip=all&crop=0%2C3.4707365942178%2C100%2C93.058526811564&w=1200"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/51d23a277cd2-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "headline": "User requests voice dictation button for Skydive",
+      "what_happened": "An OpenAI community user requested a feature to dictate a prompt into Skydive's text bar for review before submitting.",
+      "why_it_matters": "Watch for similar hybrid input workflows combining speech transcription with standard text editing bars.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "Implement a speech-to-text dictation button that populates the input bar without starting",
+      "accent": "emerald",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "OpenAI Community ChatGPT",
+      "source_url": "https://community.openai.com/t/feature-request-dictate-a-prompt-into-skydives-text-bar/1452925",
+      "source_type": "discussion",
+      "editorial_slot": "trending_or_asked",
+      "editorial_slot_label": "Trending or asked",
+      "reader_question": "What are people asking?",
+      "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+      "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+      "published_at": "2027-01-01T22:05:02Z",
+      "age_hours": 2.4208,
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "An OpenAI community user requested a feature to dictate a prompt into Skydive's text bar for review before submitting.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "An OpenAI community user requested a feature to dictate a prompt into Skydive's text bar for review before submitting. Why care: Watch for similar hybrid input workflows combining speech transcription with standard text editing bars. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
         "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
-      "cover_image": "assets/pulse-thumbs/e0782c8e6fd3-ai.webp",
+      "cover_image": "assets/pulse-thumbs/60321067c9ea-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "Teacher reports months of harassment via deepfakes",
-      "what_happened": "A teacher in Winnipeg reported being harassed for over two months by a student who allegedly sent AI-generated nude images.",
-      "why_it_matters": "Watch for stricter content moderation and identity safeguards on image generation platforms.",
-      "category": "AI Industry",
-      "impact_score": 80,
-      "lab_prompt": "analyze the impact of generative AI safeguards against creating unauthorized",
-      "accent": "amber",
+      "headline": "Breakpoint launches prompt injection honeypot and sandbox",
+      "what_happened": "A developer launched Breakpoint, a prompt-injection honeypot and classifier sandbox where users attempt to trick the AI while a classifier catches attempts.",
+      "why_it_matters": "Watch for new testing methods to evaluate classifier robustness against adversarial prompt injection tricks.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "Test the prompt injection classifier defense mechanism by attempting to bypass the sandbox rules with",
+      "accent": "emerald",
       "status": "new",
-      "update_state": "Updated",
-      "source_name": "AI Incident Database",
-      "source_url": "https://www.cbc.ca/news/canada/manitoba/river-east-transcona-school-division-harassment-9.7256944",
-      "source_type": "test",
+      "update_state": "New",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51149686",
+      "source_type": "discussion",
       "editorial_slot": "level_up",
       "editorial_slot_label": "Level up",
       "reader_question": "Can I improve my routine?",
-      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
-      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
-      "published_at": "2027-01-01T00:00:00Z",
-      "age_hours": 23.3783,
+      "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+      "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+      "published_at": "2027-01-01T17:59:51Z",
+      "age_hours": 6.5072,
       "zero_hype": {
-        "evidence_tag": "Dated Report",
-        "shipped": "A teacher in Winnipeg reported being harassed for over two months by a student who allegedly sent AI-generated nude images.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "evidence_tag": "Builder Project",
+        "shipped": "A developer launched Breakpoint, a prompt-injection honeypot and classifier sandbox where users attempt to trick the AI while a classifier catches attempts.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "A teacher in Winnipeg reported being harassed for over two months by a student who allegedly sent AI-generated nude images. Why care: Watch for stricter content moderation and identity safeguards on image generation platforms. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
-        "builder": "Primary source: AI Incident Database (test; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "curious": "A developer launched Breakpoint, a prompt-injection honeypot and classifier sandbox where users attempt to trick the AI while a classifier catches attempts. Why care: Watch for new testing methods to evaluate classifier robustness against adversarial prompt injection tricks.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+        "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "Teacher reports months of AI harassment",
-        "published_at": "2027-01-01T00:00:00Z",
-        "source_url": "https://www.cbc.ca/news/canada/manitoba/river-east-transcona-school-division-harassment-9.7256944"
-      },
-      "cover_image": "assets/pulse-thumbs/759c9b3c36d4-ai.webp",
+      "cover_image": "assets/pulse-thumbs/04fdfd3b90e2-ai.webp",
       "cover_kind": "editorial"
     }
   ],
@@ -192,11 +200,11 @@
     {
       "rank": 1,
       "headline": "Arcee releases two large open-weight base models",
-      "what_happened": "Arcee AI released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens.",
-      "why_it_matters": "Watch for how builders utilize these large open-weight base models for local fine-tuning.",
+      "what_happened": "US-based Arcee released open-weight base models including the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite.",
+      "why_it_matters": "Watch for how these newly released open-weight base models perform in custom enterprise training pipelines.",
       "category": "AI Models",
       "impact_score": 86,
-      "lab_prompt": "compare the training efficiency of the 426B Neo-Flash model against",
+      "lab_prompt": "Complete the open-weight base model training configuration by specifying the parameter size and token count for",
       "accent": "cobalt",
       "status": "new",
       "update_state": "Updated",
@@ -204,7 +212,7 @@
       "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
       "source_type": "reporting",
       "published_at": "2027-01-01T20:45:45Z",
-      "age_hours": 2.6158,
+      "age_hours": 3.7422,
       "is_buzz": true,
       "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases two large open-weight base models.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
@@ -216,11 +224,11 @@
       },
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "Arcee AI released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens.",
+        "shipped": "US-based Arcee released open-weight base models including the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite.",
         "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "Arcee AI released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens. Why care: Watch for how builders utilize these large open-weight base models for local fine-tuning. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "curious": "US-based Arcee released open-weight base models including the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite. Why care: Watch for how these newly released open-weight base models perform in custom enterprise training pipelines.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
         "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       },
@@ -233,162 +241,150 @@
     },
     {
       "rank": 2,
-      "category": "AI Agents",
-      "headline": "Local Link – Portable AI Agents (MIT/Apache)",
-      "what_happened": "Reported by Show HN: Local Link – Portable AI Agents (MIT/Apache).",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 69,
-      "lab_prompt": "When an AI agent works on local Link – Portable AI Agents (MIT/Apache), it still needs",
-      "accent": "cyan",
-      "status": "new",
-      "update_state": "Updated",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51150652",
-      "source_type": "discussion",
-      "published_at": "2027-01-01T19:03:23Z",
-      "age_hours": 4.3219,
-      "is_buzz": true,
-      "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by Local Link – Portable AI Agents (MIT/Apache), marking which step requires a human check before sending any message.",
-      "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
-      "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does Local Link – Portable AI Agents (MIT/Apache) change in everyday ai agents practice once independent checks arrive?",
-        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Reported by Show HN: Local Link – Portable AI Agents (MIT/Apache).",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Reported by Show HN: Local Link – Portable AI Agents (MIT/Apache). Why care: I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Access: open source. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
-        "builder": "Primary source: Show HN (discussion; Unversioned update; open source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "Local Link launches portable AI agent CLI",
-        "published_at": "2027-01-01T19:03:23Z",
-        "source_url": "https://news.ycombinator.com/item?id=51150652"
-      }
-    },
-    {
-      "rank": 3,
-      "headline": "Users report Windows desktop app authentication bug",
-      "what_happened": "A user reported that the unified ChatGPT desktop app on Windows incorrectly redirects Google logins to Codex authentication and phone verification.",
-      "why_it_matters": "Watch for updates to desktop authentication flows that resolve unintended login redirection bugs.",
-      "category": "AI Tools",
-      "impact_score": 66,
-      "lab_prompt": "troubleshoot the OAuth redirect flow for desktop applications experiencing unexpected",
-      "accent": "emerald",
-      "status": "new",
-      "update_state": "New",
-      "source_name": "OpenAI Community ChatGPT",
-      "source_url": "https://community.openai.com/t/sign-in-bug-in-desktop-windows-app/1452902",
-      "source_type": "discussion",
-      "published_at": "2027-01-01T21:04:56Z",
-      "age_hours": 2.2961,
-      "is_buzz": true,
-      "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
-      "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
-      "buzz_meta": {
-        "confidence_badge": "Dated Report",
-        "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does Users report Windows desktop app authentication bug change in everyday ai tools practice once independent checks arrive?",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "zero_hype": {
-        "evidence_tag": "Dated Report",
-        "shipped": "A user reported that the unified ChatGPT desktop app on Windows incorrectly redirects Google logins to Codex authentication and phone verification.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "A user reported that the unified ChatGPT desktop app on Windows incorrectly redirects Google logins to Codex authentication and phone verification. Why care: Watch for updates to desktop authentication flows that resolve unintended login redirection bugs.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Access: windows. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
-        "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      }
-    },
-    {
-      "rank": 4,
-      "headline": "OpenAI agents create new mathematical concepts",
-      "what_happened": "According to a New York Times report, OpenAI agents used a generated concept called tensor geometry to help solve the Riemann hypothesis.",
-      "why_it_matters": "Watch for agents generating novel conceptual frameworks rather than just combining existing data.",
-      "category": "AI Research",
-      "impact_score": 92,
-      "lab_prompt": "simulate how an AI agent discovers tensor geometry to solve",
-      "accent": "violet",
+      "category": "AI Industry",
+      "headline": "China's draft AI bill includes measures to prevent extreme risks, including AI…",
+      "what_happened": "Reported by Techmeme: China's draft AI bill includes measures to prevent extreme risks, including AI models escaping human control and launching autonomous cyber-attacks (The…",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 80,
+      "lab_prompt": "As teams respond to China's draft AI bill includes measures to prevent extreme risks, developers watch",
+      "accent": "amber",
       "status": "new",
       "update_state": "New",
       "source_name": "Techmeme",
-      "source_url": "https://www.techmeme.com/270101/p4#a270101p4",
+      "source_url": "https://www.techmeme.com/270101/p15#a270101p15",
       "source_type": "reporting",
-      "published_at": "2027-01-01T07:30:01Z",
-      "age_hours": 15.878,
-      "is_buzz": true,
-      "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
-      "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
-      "buzz_meta": {
-        "confidence_badge": "Dated Report",
-        "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does OpenAI agents create new mathematical concepts change in everyday ai research practice once independent checks arrive?",
-        "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
-      },
-      "zero_hype": {
-        "evidence_tag": "Dated Report",
-        "shipped": "According to a New York Times report, OpenAI agents used a generated concept called tensor geometry to help solve the Riemann hypothesis.",
-        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
-      },
-      "depth_notes": {
-        "curious": "According to a New York Times report, OpenAI agents used a generated concept called tensor geometry to help solve the Riemann hypothesis. Why care: Watch for agents generating novel conceptual frameworks rather than just combining existing data. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
-        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
-      }
-    },
-    {
-      "rank": 5,
-      "headline": "Teacher reports months of harassment via deepfakes",
-      "what_happened": "A teacher in Winnipeg reported being harassed for over two months by a student who allegedly sent AI-generated nude images.",
-      "why_it_matters": "Watch for stricter content moderation and identity safeguards on image generation platforms.",
-      "category": "AI Industry",
-      "impact_score": 80,
-      "lab_prompt": "analyze the impact of generative AI safeguards against creating unauthorized",
-      "accent": "amber",
-      "status": "new",
-      "update_state": "Updated",
-      "source_name": "AI Incident Database",
-      "source_url": "https://www.cbc.ca/news/canada/manitoba/river-east-transcona-school-division-harassment-9.7256944",
-      "source_type": "test",
-      "published_at": "2027-01-01T00:00:00Z",
-      "age_hours": 23.3783,
+      "published_at": "2027-01-01T23:50:02Z",
+      "age_hours": 0.6708,
       "is_buzz": true,
       "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
       "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
       "buzz_meta": {
         "confidence_badge": "Dated Report",
         "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does Teacher reports months of harassment via deepfakes change in everyday ai industry practice once independent checks arrive?",
+        "excitement_angle": "Today's big question: What does China's draft AI bill includes measures to prevent extreme risks, including AI… change in everyday ai industry practice once independent checks arri",
         "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "A teacher in Winnipeg reported being harassed for over two months by a student who allegedly sent AI-generated nude images.",
+        "shipped": "Reported by Techmeme: China's draft AI bill includes measures to prevent extreme risks, including AI models escaping human control and launching autonomous cyber-attacks (The…",
         "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "A teacher in Winnipeg reported being harassed for over two months by a student who allegedly sent AI-generated nude images. Why care: Watch for stricter content moderation and identity safeguards on image generation platforms. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
-        "builder": "Primary source: AI Incident Database (test; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "curious": "Reported by Techmeme: China's draft AI bill includes measures to prevent extreme risks, including AI models escaping human control and launching autonomous cyber-attacks (The…. Why care: I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Access: shut down. Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      }
+    },
+    {
+      "rank": 3,
+      "category": "AI Industry",
+      "headline": "AI isn't out of control. Its CEOs are",
+      "what_happened": "Readers are discussing AI isn't out of control. Its CEOs are.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 68,
+      "lab_prompt": "As teams respond to AI isn't out of control. Its CEOs are, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51141318",
+      "source_type": "discussion",
+      "published_at": "2027-01-01T01:20:18Z",
+      "age_hours": 23.1663,
+      "is_buzz": true,
+      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "buzz_meta": {
+        "confidence_badge": "Measured Discussion",
+        "framing_label": "Today's big question",
+        "excitement_angle": "Today's big question (193 pts, 49 comments): Does AI isn't out of control. Its CEOs are hold up in everyday ai industry workflows outside initial reports?",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "Teacher reports months of AI harassment",
-        "published_at": "2027-01-01T00:00:00Z",
-        "source_url": "https://www.cbc.ca/news/canada/manitoba/river-east-transcona-school-division-harassment-9.7256944"
+      "zero_hype": {
+        "evidence_tag": "Measured Discussion",
+        "shipped": "Readers are discussing AI isn't out of control. Its CEOs are.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "Readers are discussing AI isn't out of control. Its CEOs are. Why care: I'm watching for what changes for people paying for, building with, or relying on these tools. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine. (prompt: the plain-English instructions and examples you give an AI tool.).",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+        "builder": "Primary source: Hacker News (discussion; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      }
+    },
+    {
+      "rank": 4,
+      "category": "AI Industry",
+      "headline": "Chat titles and location data erroneously shared with fraud prevention provider",
+      "what_happened": "Readers are discussing Chat titles and location data erroneously shared with fraud prevention provider.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to Chat titles and location data erroneously shared with fraud prevention, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "update_state": "Still developing",
+      "source_name": "Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51141937",
+      "source_type": "discussion",
+      "published_at": "2027-01-01T02:25:31Z",
+      "age_hours": 22.0794,
+      "is_buzz": true,
+      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "buzz_meta": {
+        "confidence_badge": "Dated Report",
+        "framing_label": "Today's big question",
+        "excitement_angle": "Today's big question: What does Chat titles and location data erroneously shared with fraud prevention provider change in everyday ai industry practice once independent checks arri",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "Readers are discussing Chat titles and location data erroneously shared with fraud prevention provider.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "Readers are discussing Chat titles and location data erroneously shared with fraud prevention provider. Why care: I'm watching for what changes for people paying for, building with, or relying on these tools. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+        "builder": "Primary source: Hacker News (discussion; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      }
+    },
+    {
+      "rank": 5,
+      "headline": "Plaud announces data breach affecting private voice recordings",
+      "what_happened": "Plaud announced a data breach reporting that a hacker may have accessed private recordings, transcripts, and AI summaries from users.",
+      "why_it_matters": "Watch for increased security audits and encryption updates in hardware AI voice recording devices.",
+      "category": "AI Tools",
+      "impact_score": 80,
+      "lab_prompt": "Draft a user notification warning about the unauthorized data access to private voice recordings and",
+      "accent": "emerald",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "source_type": "reporting",
+      "published_at": "2027-01-01T21:08:31Z",
+      "age_hours": 3.3627,
+      "is_buzz": true,
+      "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+      "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+      "buzz_meta": {
+        "confidence_badge": "Dated Report",
+        "framing_label": "Today's big question",
+        "excitement_angle": "Today's big question: What does Plaud announces data breach affecting private voice recordings change in everyday ai tools practice once independent checks arrive?",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "Plaud announced a data breach reporting that a hacker may have accessed private recordings, transcripts, and AI summaries from users.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Plaud announced a data breach reporting that a hacker may have accessed private recordings, transcripts, and AI summaries from users. Why care: Watch for increased security audits and encryption updates in hardware AI voice recording devices. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+        "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
       }
     }
   ],
   "meta": {
-    "source_hash": "04efa76c85c12207d094802f17e92633951ea7242531ab787e5303a98e18a1d6"
+    "source_hash": "19ec579dc080d16145e89ed67c2782cc0e3837892fd127527c2520903e2dd316"
   }
 }

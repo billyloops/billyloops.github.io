@@ -1,8 +1,8 @@
 {
-  "updated_at": "2027-01-01T18:03:16Z",
-  "edition_date": "2027-01-01",
+  "updated_at": "2027-01-02T00:31:35Z",
+  "edition_date": "2027-01-02",
   "engine": "gemini-helium+google-search",
-  "audio_script": "Hey, I'm Billy, and here is your Frontier Models Loop for January 1. First up, OpenAI launches GPT-6.2 Cyber for finding and patching software flaws. Security teams can spot and fix risky bugs faster before attackers exploit them, helping keep everyday apps safer. Next up, Anthropic ships Claude Opus 5.6 and makes Sonnet 5.6 free default. Free users immediately get clearer, smarter everyday answers, while builders gain better tools for apps and 3D work. Next from Google DeepMind, Google releases Gemini Helium for faster, leaner everyday AI tasks. You get quicker replies in Search and the Gemini app, and builders spend less on coding and multi-step workflows. Meanwhile, SpaceXSI (formerly xAI) opens limited beta for Grok 5. Builders gain a lower-cost frontier contender once public access widens, though beta entry is currently invite-only. Over at Meta AI, Meta releases open-weight Muse Glimmer 1.5 30B for local use. You can run a capable coding and multimodal assistant privately on your own hardware without paying API fees. And finally on the open-weights frontier, Mistral unveils open-weight Mistral 5 Nano and Flash with NVIDIA. Teams get fast, low-cost open-weight models for coding and agents that need far less hardware than trillion-parameter peers. That's your Frontier Models roundup—tap any card below to check out the full source.",
+  "audio_script": "Hey, I'm Billy, and here is your Frontier Models Loop for January 2. First up, ChatGPT and Codex add stereo sound generation for 3D scenes. Game makers and creators can add custom, synced soundscapes to prototypes without hunting through stock audio libraries. Over at Anthropic, Claude Opus 5.6 and Sonnet 5.6 launch with sharper vision and coding. Free users get a smarter everyday assistant, while paid builders get better 3D work and 2x limits through Jan 3. Next from Google DeepMind, Google launches Gemini Helium for faster, cheaper everyday agents. Everyday chores and multi-step coding agents run faster and cost less, with Helium rolling out automatically to Gemini app users. Meanwhile, xAI (now SpaceXSI) opens Grok 5 beta for coding and engineering. Grok returns to the top tier of AI labs for tough coding and engineering tasks, though public access is still invite-only. Over at Meta AI, Meta releases Muse Glimmer 1.5, a 30B open model for local GPUs. Developers and hobbyists can keep coding agents and private files entirely on their own Mac or PC without cloud fees. And finally on the open-weights frontier, Mistral 5 Nano and Flash preview open-weight efficiency with NVIDIA. Teams needing downloadable models get competitive speed and 1M context from Europe without relying on closed APIs. That's your Frontier Models roundup—tap any card below to check out the full source.",
   "models": [
     {
       "id": "openai",
@@ -12,20 +12,20 @@
       "tier": "closed",
       "accent": "emerald",
       "flagship": "GPT-6.3 Astra",
-      "status": "Latest release",
-      "headline": "OpenAI launches GPT-6.2 Cyber for finding and patching software flaws",
-      "summary": "OpenAI released GPT-6.2 Cyber through its Daybreak Red program for finding exploits and patching bugs, while expanding GPT-6.3 Astra access for vetted security defenders.",
-      "why_it_matters": "Security teams can spot and fix risky bugs faster before attackers exploit them, helping keep everyday apps safer.",
-      "published_date": "2026-12-21",
-      "source_label": "OpenAI",
-      "source_url": "https://openai.com/index/introducing-gpt-6-2-cyber",
-      "source_type": "official",
+      "status": "Recent update",
+      "headline": "ChatGPT and Codex add stereo sound generation for 3D scenes",
+      "summary": "Paid ChatGPT and Codex users can now generate and layer stereo sound effects, ambience, dialogue, and music using GPT-6.3 Astra to prompt and refine audio takes.",
+      "why_it_matters": "Game makers and creators can add custom, synced soundscapes to prototypes without hunting through stock audio libraries.",
+      "published_date": "2026-12-29",
+      "source_label": "OpenAI Developers",
+      "source_url": "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better",
+      "source_type": "reporting",
       "hype_claim": "Today's big question: Does GPT-6.3 Astra improve everyday workflows over your current tool once independent tests arrive?",
-      "verified_receipt": "OpenAI released GPT-6.2 Cyber through its Daybreak Red program for finding exploits and patching bugs, while expanding GPT-6.3 Astra access for vetted security defenders. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
+      "verified_receipt": "Paid ChatGPT and Codex users can now generate and layer stereo sound effects, ambience, dialogue, and music using GPT-6.3 Astra to prompt and refine audio takes. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
       "depth": {
-        "curious": "OpenAI released GPT-6.2 Cyber through its Daybreak Red program for finding exploits and patching bugs, while expanding GPT-6.3 Astra access for vetted security defenders. Why care: Security teams can spot and fix risky bugs faster before attackers exploit them, helping keep everyday apps safer.",
+        "curious": "Paid ChatGPT and Codex users can now generate and layer stereo sound effects, ambience, dialogue, and music using GPT-6.3 Astra to prompt and refine audio takes. Why care: Game makers and creators can add custom, synced soundscapes to prototypes without hunting through stock audio libraries.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
-        "builder": "Primary source: OpenAI (official; GPT-6.3 Astra; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify GPT-6.2 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
+        "builder": "Primary source: OpenAI Developers (reporting; GPT-6.3 Astra; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify GPT-6.3 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
       }
     },
     {
@@ -37,17 +37,17 @@
       "accent": "amber",
       "flagship": "Claude Opus 5.6",
       "status": "Latest release",
-      "headline": "Anthropic ships Claude Opus 5.6 and makes Sonnet 5.6 free default",
-      "summary": "Both models bring stronger coding, analysis, and spatial vision at unchanged API prices. Sonnet 5.6 is now the free default on claude.ai, powering new 3D Builds artifacts.",
-      "why_it_matters": "Free users immediately get clearer, smarter everyday answers, while builders gain better tools for apps and 3D work.",
+      "headline": "Claude Opus 5.6 and Sonnet 5.6 launch with sharper vision and coding",
+      "summary": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the same token prices as version 5.5, adding stronger coding, Claude 3D Builds, and Sonnet 5.6 as Free default.",
+      "why_it_matters": "Free users get a smarter everyday assistant, while paid builders get better 3D work and 2x limits through Jan 3.",
       "published_date": "2026-12-21",
       "source_label": "Anthropic",
       "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "source_type": "official",
       "hype_claim": "Today's big question: Does Claude Opus 5.6 improve everyday workflows over your current tool once independent tests arrive?",
-      "verified_receipt": "Both models bring stronger coding, analysis, and spatial vision at unchanged API prices. Sonnet 5.6 is now the free default on claude.ai, powering new 3D Builds artifacts. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
+      "verified_receipt": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the same token prices as version 5.5, adding stronger coding, Claude 3D Builds, and Sonnet 5.6 as Free default. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
       "depth": {
-        "curious": "Both models bring stronger coding, analysis, and spatial vision at unchanged API prices. Sonnet 5.6 is now the free default on claude.ai, powering new 3D Builds artifacts. Why care: Free users immediately get clearer, smarter everyday answers, while builders gain better tools for apps and 3D work.",
+        "curious": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the same token prices as version 5.5, adding stronger coding, Claude 3D Builds, and Sonnet 5.6 as Free default. Why care: Free users get a smarter everyday assistant, while paid builders get better 3D work and 2x limits through Jan 3.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: free users. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
         "builder": "Primary source: Anthropic (official; Claude Opus 5.6; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Claude Opus 5.6 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
       }
@@ -61,18 +61,18 @@
       "accent": "cyan",
       "flagship": "Gemini Helium",
       "status": "Latest release",
-      "headline": "Google releases Gemini Helium for faster, leaner everyday AI tasks",
-      "summary": "Replacing Gemini Hydrogen across Search, the Gemini app, and API, Helium matches top scores using over 40% fewer output tokens at the same price and 1M context window.",
-      "why_it_matters": "You get quicker replies in Search and the Gemini app, and builders spend less on coding and multi-step workflows.",
+      "headline": "Google launches Gemini Helium for faster, cheaper everyday agents",
+      "summary": "Google released Gemini Helium, matching Hydrogen's intelligence with over 40% fewer output tokens at $1.50/$7.50 per 1M tokens across the Gemini app, Search, and API.",
+      "why_it_matters": "Everyday chores and multi-step coding agents run faster and cost less, with Helium rolling out automatically to Gemini app users.",
       "published_date": "2026-12-18",
       "source_label": "Google Blog",
       "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
       "source_type": "official",
       "hype_claim": "Today's big question: Does Gemini Helium improve everyday workflows over your current tool once independent tests arrive?",
-      "verified_receipt": "Replacing Gemini Hydrogen across Search, the Gemini app, and API, Helium matches top scores using over 40% fewer output tokens at the same price and 1M context window. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
+      "verified_receipt": "Google released Gemini Helium, matching Hydrogen's intelligence with over 40% fewer output tokens at $1.50/$7.50 per 1M tokens across the Gemini app, Search, and API. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
       "depth": {
-        "curious": "Replacing Gemini Hydrogen across Search, the Gemini app, and API, Helium matches top scores using over 40% fewer output tokens at the same price and 1M context window. Why care: You get quicker replies in Search and the Gemini app, and builders spend less on coding and multi-step workflows.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+        "curious": "Google released Gemini Helium, matching Hydrogen's intelligence with over 40% fewer output tokens at $1.50/$7.50 per 1M tokens across the Gemini app, Search, and API. Why care: Everyday chores and multi-step coding agents run faster and cost less, with Helium rolling out automatically to Gemini app users.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Pricing: $1.50, $7.50. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
         "builder": "Primary source: Google Blog (official; Gemini Helium; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
       }
     },
@@ -83,21 +83,21 @@
       "monogram": "xA",
       "tier": "closed",
       "accent": "violet",
-      "flagship": "Grok 5",
+      "flagship": "Grok 5 Beta",
       "status": "New update",
-      "headline": "SpaceXSI (formerly xAI) opens limited beta for Grok 5",
-      "summary": "Grok 5 enters beta for coding, engineering, and knowledge work with a 576K context window. It scores 60 on Artificial Analysis and offers 50%-off beta API pricing.",
-      "why_it_matters": "Builders gain a lower-cost frontier contender once public access widens, though beta entry is currently invite-only.",
+      "headline": "xAI (now SpaceXSI) opens Grok 5 beta for coding and engineering",
+      "summary": "SpaceX Super Intelligence launched Grok 5 in closed beta, jumping from 34 to 60 on Artificial Analysis's index, with beta API pricing 50% off.",
+      "why_it_matters": "Grok returns to the top tier of AI labs for tough coding and engineering tasks, though public access is still invite-only.",
       "published_date": "2026-12-31",
-      "source_label": "SpaceX Super Intelligence",
+      "source_label": "SpaceXSI (xAI)",
       "source_url": "https://spacexsi.com/news/grok-5",
       "source_type": "reporting",
-      "hype_claim": "Today's big question: Does Grok 5 improve everyday workflows over your current tool once independent tests arrive?",
-      "verified_receipt": "Grok 5 enters beta for coding, engineering, and knowledge work with a 576K context window. It scores 60 on Artificial Analysis and offers 50%-off beta API pricing. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
+      "hype_claim": "Today's big question: Does Grok 5 Beta improve everyday workflows over your current tool once independent tests arrive?",
+      "verified_receipt": "SpaceX Super Intelligence launched Grok 5 in closed beta, jumping from 34 to 60 on Artificial Analysis's index, with beta API pricing 50% off. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
       "depth": {
-        "curious": "Grok 5 enters beta for coding, engineering, and knowledge work with a 576K context window. It scores 60 on Artificial Analysis and offers 50%-off beta API pricing. Why care: Builders gain a lower-cost frontier contender once public access widens, though beta entry is currently invite-only.",
+        "curious": "SpaceX Super Intelligence launched Grok 5 in closed beta, jumping from 34 to 60 on Artificial Analysis's index, with beta API pricing 50% off. Why care: Grok returns to the top tier of AI labs for tough coding and engineering tasks, though public access is still invite-only.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: invite-only. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
-        "builder": "Primary source: SpaceX Super Intelligence (reporting; Grok 5; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
+        "builder": "Primary source: SpaceXSI (xAI) (reporting; Grok 5 Beta; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
       }
     },
     {
@@ -109,19 +109,19 @@
       "accent": "cobalt",
       "flagship": "Muse Glimmer 1.5",
       "status": "Latest release",
-      "headline": "Meta releases open-weight Muse Glimmer 1.5 30B for local use",
-      "summary": "Meta Superintelligence Labs released Muse Glimmer 1.5 (30B) under Apache 2.0 for text, image, and video. Quantized 4-bit builds run locally on Apple Silicon and consumer GPUs.",
-      "why_it_matters": "You can run a capable coding and multimodal assistant privately on your own hardware without paying API fees.",
+      "headline": "Meta releases Muse Glimmer 1.5, a 30B open model for local GPUs",
+      "summary": "Meta's new Muse line (after Llama) adds Glimmer 1.5, a 30B Apache 2.0 model with 1M context that runs offline on one 24GB GPU or 32GB Mac.",
+      "why_it_matters": "Developers and hobbyists can keep coding agents and private files entirely on their own Mac or PC without cloud fees.",
       "published_date": "2026-12-18",
-      "source_label": "Hugging Face (Meta)",
-      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-      "source_type": "official",
+      "source_label": "Meta AI Research",
+      "source_url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "source_type": "reporting",
       "hype_claim": "Today's big question: Does Muse Glimmer 1.5 improve everyday workflows over your current tool once independent tests arrive?",
-      "verified_receipt": "Meta Superintelligence Labs released Muse Glimmer 1.5 (30B) under Apache 2.0 for text, image, and video. Quantized 4-bit builds run locally on Apple Silicon and consumer GPUs. Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting.",
+      "verified_receipt": "Meta's new Muse line (after Llama) adds Glimmer 1.5, a 30B Apache 2.0 model with 1M context that runs offline on one 24GB GPU or 32GB Mac. Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting.",
       "depth": {
-        "curious": "Meta Superintelligence Labs released Muse Glimmer 1.5 (30B) under Apache 2.0 for text, image, and video. Quantized 4-bit builds run locally on Apple Silicon and consumer GPUs. Why care: You can run a capable coding and multimodal assistant privately on your own hardware without paying API fees.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: apache 2.0, open weights, open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
-        "builder": "Primary source: Hugging Face (Meta) (official; Muse Glimmer 1.5; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting."
+        "curious": "Meta's new Muse line (after Llama) adds Glimmer 1.5, a 30B Apache 2.0 model with 1M context that runs offline on one 24GB GPU or 32GB Mac. Why care: Developers and hobbyists can keep coding agents and private files entirely on their own Mac or PC without cloud fees.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: apache 2.0, open weights. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+        "builder": "Primary source: Meta AI Research (reporting; Muse Glimmer 1.5; Apache 2.0). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting."
       }
     },
     {
@@ -131,24 +131,24 @@
       "monogram": "OF",
       "tier": "open",
       "accent": "pink",
-      "flagship": "Mistral 5",
+      "flagship": "Mistral 5 Nano & Flash",
       "status": "Latest release",
-      "headline": "Mistral unveils open-weight Mistral 5 Nano and Flash with NVIDIA",
-      "summary": "Mistral 5 Flash (422B, 24B active) and Nano (95B, 7B active) add 1M context, vision, and open weights. Built with NVIDIA, Flash rivals much larger DeepSeek and Qwen models.",
-      "why_it_matters": "Teams get fast, low-cost open-weight models for coding and agents that need far less hardware than trillion-parameter peers.",
+      "headline": "Mistral 5 Nano and Flash preview open-weight efficiency with NVIDIA",
+      "summary": "Mistral AI released open-weight previews of 95B Nano (7B active) for single-GPU use and 422B Flash (24B active), scoring 40.4 on Artificial Analysis.",
+      "why_it_matters": "Teams needing downloadable models get competitive speed and 1M context from Europe without relying on closed APIs.",
       "published_date": "2026-12-17",
       "source_label": "Mistral AI",
       "source_url": "https://mistral.ai/news/mistral-5/",
       "source_type": "official",
-      "hype_claim": "Today's big question: Does Mistral 5 improve everyday workflows over your current tool once independent tests arrive?",
-      "verified_receipt": "Mistral 5 Flash (422B, 24B active) and Nano (95B, 7B active) add 1M context, vision, and open weights. Built with NVIDIA, Flash rivals much larger DeepSeek and Qwen models. Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting.",
+      "hype_claim": "Today's big question: Does Mistral 5 Nano & Flash improve everyday workflows over your current tool once independent tests arrive?",
+      "verified_receipt": "Mistral AI released open-weight previews of 95B Nano (7B active) for single-GPU use and 422B Flash (24B active), scoring 40.4 on Artificial Analysis. Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting.",
       "depth": {
-        "curious": "Mistral 5 Flash (422B, 24B active) and Nano (95B, 7B active) add 1M context, vision, and open weights. Built with NVIDIA, Flash rivals much larger DeepSeek and Qwen models. Why care: Teams get fast, low-cost open-weight models for coding and agents that need far less hardware than trillion-parameter peers.",
+        "curious": "Mistral AI released open-weight previews of 95B Nano (7B active) for single-GPU use and 422B Flash (24B active), scoring 40.4 on Artificial Analysis. Why care: Teams needing downloadable models get competitive speed and 1M context from Europe without relying on closed APIs.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open weights, open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
-        "builder": "Primary source: Mistral AI (official; Mistral 5; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting."
+        "builder": "Primary source: Mistral AI (official; Mistral 5 Nano & Flash; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting."
       }
     }
   ],
   "audio_url": "assets/frontier_models.mp3",
-  "audio_updated_at": "2027-01-01T18:03:57Z"
+  "audio_updated_at": "2027-01-02T00:32:11Z"
 }

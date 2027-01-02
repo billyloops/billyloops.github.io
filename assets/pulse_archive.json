@@ -1,6 +1,141 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-02T00:30:17Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Arcee releases two large open-weight base models",
+          "what_happened": "US-based Arcee released open-weight base models including the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite.",
+          "why_it_matters": "Watch for how these newly released open-weight base models perform in custom enterprise training pipelines.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Complete the open-weight base model training configuration by specifying the parameter size and token count for",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases two large open-weight base models.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Updated",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "US-based Arcee released open-weight base models including the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite. Why care: Watch for how these newly released open-weight base models perform in custom enterprise training pipelines.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "previous_revision": {
+            "headline": "Arcee releases two large open-weight base models",
+            "published_at": "2027-01-01T20:45:45Z",
+            "source_url": "https://www.techmeme.com/270101/p13#a270101p13"
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
+          "published_at": "2027-01-01T20:45:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "OpenAI agents use tensor geometry to solve math problems",
+          "what_happened": "Cade Metz reported that longtime skeptics say AI can create new ideas, like tensor geometry, which OpenAI agents used to solve the Riemann hypothesis.",
+          "why_it_matters": "Watch for whether independent researchers can replicate these advanced mathematical problem-solving outcomes.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Explain how the AI agent generated the new concept of tensor geometry to solve",
+          "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+          "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+          "source_type": "reporting",
+          "update_state": "Updated",
+          "editorial_slot": "wild_card",
+          "editorial_slot_label": "Wild card",
+          "depth_notes": {
+            "curious": "Cade Metz reported that longtime skeptics say AI can create new ideas, like tensor geometry, which OpenAI agents used to solve the Riemann hypothesis. Why care: Watch for whether independent researchers can replicate these advanced mathematical problem-solving outcomes.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+          },
+          "previous_revision": {
+            "headline": "OpenAI agents create new mathematical concepts",
+            "published_at": "2027-01-01T07:30:01Z",
+            "source_url": "https://www.techmeme.com/270101/p4#a270101p4"
+          },
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 92,
+          "source_url": "https://www.techmeme.com/270101/p4#a270101p4",
+          "published_at": "2027-01-01T07:30:01Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Plaud announces data breach affecting private voice recordings",
+          "what_happened": "Plaud announced a data breach reporting that a hacker may have accessed private recordings, transcripts, and AI summaries from users.",
+          "why_it_matters": "Watch for increased security audits and encryption updates in hardware AI voice recording devices.",
+          "source_name": "The Verge",
+          "lab_prompt": "Draft a user notification warning about the unauthorized data access to private voice recordings and",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "Plaud announced a data breach reporting that a hacker may have accessed private recordings, transcripts, and AI summaries from users. Why care: Watch for increased security audits and encryption updates in hardware AI voice recording devices. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+          "published_at": "2027-01-01T21:08:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "User requests voice dictation button for Skydive",
+          "what_happened": "An OpenAI community user requested a feature to dictate a prompt into Skydive's text bar for review before submitting.",
+          "why_it_matters": "Watch for similar hybrid input workflows combining speech transcription with standard text editing bars.",
+          "source_name": "OpenAI Community ChatGPT",
+          "lab_prompt": "Implement a speech-to-text dictation button that populates the input bar without starting",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "An OpenAI community user requested a feature to dictate a prompt into Skydive's text bar for review before submitting. Why care: Watch for similar hybrid input workflows combining speech transcription with standard text editing bars. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://community.openai.com/t/feature-request-dictate-a-prompt-into-skydives-text-bar/1452925",
+          "published_at": "2027-01-01T22:05:02Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Breakpoint launches prompt injection honeypot and sandbox",
+          "what_happened": "A developer launched Breakpoint, a prompt-injection honeypot and classifier sandbox where users attempt to trick the AI while a classifier catches attempts.",
+          "why_it_matters": "Watch for new testing methods to evaluate classifier robustness against adversarial prompt injection tricks.",
+          "source_name": "Show HN",
+          "lab_prompt": "Test the prompt injection classifier defense mechanism by attempting to bypass the sandbox rules with",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "level_up",
+          "editorial_slot_label": "Level up",
+          "depth_notes": {
+            "curious": "A developer launched Breakpoint, a prompt-injection honeypot and classifier sandbox where users attempt to trick the AI while a classifier catches attempts. Why care: Watch for new testing methods to evaluate classifier robustness against adversarial prompt injection tricks.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51149686",
+          "published_at": "2027-01-01T17:59:51Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-01T23:22:42Z",
       "stories": [
         {
@@ -11142,93 +11277,6 @@
           "impact_score": 70,
           "source_url": "https://news.ycombinator.com/item?id=51048456",
           "published_at": "2026-12-25T11:34:31Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T19:34:51Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Monitor and control Windows AI agents securely",
-          "what_happened": "A developer shared Ephem, a Rust-based tool offering an AI agent monitor and a panic switch for Windows using event tracing.",
-          "why_it_matters": "Watch for better safety controls when running autonomous background systems.",
-          "source_name": "Show HN",
-          "lab_prompt": "To monitor and control AI agents running on Windows safely, developers use",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51048426",
-          "published_at": "2026-12-25T11:30:14Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Manage coding agents remotely without SSH setup",
-          "what_happened": "A developer released Mobaide, a free and open source app that lets users run coding agents across multiple computers from a phone or browser.",
-          "why_it_matters": "This removes the networking hurdle of configuring public IP addresses for remote work.",
-          "source_name": "Show HN",
-          "lab_prompt": "Running AI coding agents remotely without managing SSH connections requires a tool that",
-          "media": {
-            "page": "https://github.com/syrax90/mobaide",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/og.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/google-play-badge.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-chat.webp"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-sessions.webp"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51048820",
-          "published_at": "2026-12-25T12:30:32Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Track servers with a new monitoring tool",
-          "what_happened": "A developer discussed Lightkeeper, a server monitoring and management tool written in Rust with built-in Model Context Protocol support.",
-          "why_it_matters": "Server management interfaces can incorporate context protocols for richer diagnostics.",
-          "source_name": "Show HN",
-          "lab_prompt": "When building an information dense server monitoring dashboard with model context protocol support,",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=51048980",
-          "published_at": "2026-12-25T12:50:20Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Swap clothes in browser using local AI",
-          "what_happened": "A developer shared Clothes Swap, a browser-based application designed to perform AI clothes swapping privately and entirely on-device.",
-          "why_it_matters": "Client-side execution keeps user media private without sending data to cloud servers.",
-          "source_name": "Show HN",
-          "lab_prompt": "Running private image transformation tasks locally in the browser relies on models that",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 60,
-          "source_url": "https://news.ycombinator.com/item?id=51051442",
-          "published_at": "2026-12-25T17:09:24Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Execute Python safely inside Go applications",
-          "what_happened": "A developer built Orochi, a Python interpreter written in pure Go with a sandbox designed to safely run LLM-generated code.",
-          "why_it_matters": "Watch for safer execution boundaries when embedding untrusted generated code.",
-          "source_name": "Show HN",
-          "lab_prompt": "To safely execute untrusted language model code inside a Go application without a separate installation,",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51048380",
-          "published_at": "2026-12-25T11:23:02Z"
         }
       ]
     }

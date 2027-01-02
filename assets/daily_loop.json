@@ -1,114 +1,131 @@
 {
-  "date": "2027-01-01",
-  "edition_id": "2027-01-01",
-  "loop_number": 416,
-  "audio_script_90s": "Hey friends, Billy here with your AI loop for today. Let us look at a privacy story that caught my eye. Anthropic admitted that for over two years, they accidentally shared some chat titles and location info with a third party fraud prevention tool called Sift. Now, my first thought as a dad who uses these chats for everyday family stuff is, what exactly are we sharing without realizing it? My take on this is simple. It is a good reminder that even careful companies can have messy background integrations. I do not think you need to panic or delete your account, but it is definitely worth keeping an eye on your app settings and knowing what data flows where. For today, try taking five minutes to check the privacy settings on the apps you use most. Turn off location sharing if the app does not really need it to work. On our safety watch today, remember that convenience often asks for a little piece of our privacy in return. Keep your personal details out of your prompts. Thanks for hanging out with me today, and I will see you in the next loop.",
+  "date": "2027-01-02",
+  "edition_id": "2027-01-02",
+  "loop_number": 423,
+  "audio_script_90s": "Hey friends, Billy here from BillyLoops. Welcome to your quick daily AI catch-up for January second, twenty-twenty-seven. Today, my dad-radar went off with some privacy news that hits close to home. Plaud, the company behind those popular pocket voice recorders that automatically transcribe and summarize your chats, announced a data breach. A hacker may have accessed private recordings and AI summaries stored on their servers. In my judgment, this is a clear Watch and Wait situation. Voice notes often contain deeply personal stuff, from rambling thoughts to private family ideas, and we need to be extra careful about where that data lives. For our try today, let us do a quick audit of our connected gadgets and delete any old sensitive recordings we do not need lying around. On the safety watch front, remember that hardware gadgets can have cloud vulnerabilities just like apps do. Keep your microphone muted when discussing sensitive personal details, and check your app privacy settings today. Let us dive into the jargon and play our daily news game to lock it all in.",
   "news_cards": {
     "big_story": {
-      "headline": "Anthropic discloses unintended data sharing",
+      "headline": "Plaud data breach exposes private voice recordings and summaries",
       "reality_rating": "Watch & Wait",
-      "summary": "Anthropic revealed it accidentally sent user chat titles and location data to a third-party fraud prevention platform for over two years.",
-      "why_care": "It reminds us to check what background data our favorite chat apps might be sharing without us knowing.",
-      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "summary": "Plaud reported a data breach where a hacker may have accessed private voice recordings, transcripts, and AI summaries from users.",
+      "why_care": "Voice notes often contain sensitive personal thoughts that we do not want exposed online.",
+      "source_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
       "source_type": "reporting",
       "update_state": "New"
     },
     "try_today": {
-      "title": "Audit Your App Permissions",
-      "how_to": "Open your phone or account settings and check which apps have access to your location or personal data.",
-      "starter_prompt": "Can you list three ways I can protect my personal privacy when using chat apps on my phone?",
-      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade."
+      "title": "Clean Up Your Cloud Audio",
+      "how_to": "Open your voice recording app settings, review your stored files, and permanently delete any older voice memos or summaries you no longer need.",
+      "starter_prompt": "Review my saved voice notes and list the ones older than thirty days so I can delete them.",
+      "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts."
     },
     "safety_watch": {
-      "title": "Background Data Sharing",
-      "summary": "Companies sometimes link chat tools to external services for security, which can lead to accidental data sharing.",
-      "quick_fix": "Turn off location permissions for any app that does not strictly need to know where you are."
+      "title": "Watch Where Your Voice Goes",
+      "summary": "Hardware voice recorders often upload audio clips to cloud servers for AI processing, creating potential privacy risks if servers are breached.",
+      "quick_fix": "Turn off auto-cloud sync for sensitive conversations and manually delete recordings after you copy out the notes."
     }
   },
   "hype_vs_reality": {
-    "poll_id": "loop-416-2027-01-01",
+    "poll_id": "loop-423-2027-01-02",
     "buzz_label": "Today's big question",
-    "the_buzz": "Today's big question on 'Anthropic discloses unintended data sharing' (reported via The Verge on 2027-01-01): What changes in everyday ai industry tasks once independent evaluations are available?",
+    "the_buzz": "Today's big question on 'Plaud data breach exposes private voice recordings and summaries' (reported via The Verge on 2027-01-02): What changes in everyday ai tools tasks once independent evaluations are available?",
     "evidence_badge": "Dated Report",
-    "the_receipt": "Anthropic revealed it accidentally sent user chat titles and location data to a third-party fraud prevention platform for over two years. Boundary check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+    "the_receipt": "Plaud reported a data breach where a hacker may have accessed private voice recordings, transcripts, and AI summaries from users. Boundary check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
     "hype_score": null,
     "verdict_framing": "Billy's judgment: Watch & Wait",
     "documented_trial": false,
-    "published_at": "2027-01-01T16:56:47Z",
+    "published_at": "2027-01-01T21:08:31Z",
     "source_name": "The Verge",
     "source_type": "reporting",
     "update_state": "New"
   },
   "depth_layers": {
     "curious": {
-      "headline": "Anthropic discloses unintended data sharing",
-      "summary": "Anthropic revealed it accidentally sent user chat titles and location data to a third-party fraud prevention platform for over two years.",
-      "why_care": "It reminds us to check what background data our favorite chat apps might be sharing without us knowing. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine. (prompt: the plain-English instructions and examples you give an AI tool.)",
+      "headline": "Plaud data breach exposes private voice recordings and summaries",
+      "summary": "Plaud reported a data breach where a hacker may have accessed private voice recordings, transcripts, and AI summaries from users.",
+      "why_care": "Voice notes often contain sensitive personal thoughts that we do not want exposed online. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine. (prompt: the plain-English instructions and examples you give an AI tool.)",
       "mode_hint": "Everyday · Plain-English takeaway & free first step",
       "free_first_step": "Start on a free tier or sample prompt with fictional text before changing your routine.",
       "glossary": "prompt: the plain-English instructions and examples you give an AI tool",
-      "summary_note": "Anthropic revealed it accidentally sent user chat titles and location data to a third-party fraud prevention platform for over two years. Why care: It reminds us to check what background data our favorite chat apps might be sharing without us knowing. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine."
+      "summary_note": "Plaud reported a data breach where a hacker may have accessed private voice recordings, transcripts, and AI summaries from users. Why care: Voice notes often contain sensitive personal thoughts that we do not want exposed online. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine."
     },
     "power": {
-      "headline": "Anthropic discloses unintended data sharing — Workflow & Trade-Offs",
-      "summary": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source.",
-      "why_care": "Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+      "headline": "Plaud data breach exposes private voice recordings and summaries — Workflow & Trade-Offs",
+      "summary": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source.",
+      "why_care": "Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
       "mode_hint": "Heavy User · Before/after workflow, limits & failure case",
       "limits": "Plan tier, platform support, and region availability are governed by the linked source.",
-      "failure_case": "Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+      "failure_case": "Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
       "comparison_check": "No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
-      "summary_note": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability."
+      "summary_note": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week."
     },
     "builder": {
-      "headline": "[Dated Report] Anthropic discloses unintended data sharing",
-      "summary": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible.",
-      "why_care": "Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements. Safety invariant: Turn off location permissions for any app that does not strictly need to know where you are.",
+      "headline": "[Dated Report] Plaud data breach exposes private voice recordings and summaries",
+      "summary": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context.",
+      "why_care": "Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier. Safety invariant: Turn off auto-cloud sync for sensitive conversations and manually delete recordings after you copy out the notes.",
       "mode_hint": "Builder · Source, version, license, settings & reproducible check",
       "source_type": "reporting",
       "version": "Unversioned update",
       "license": "License not specified in source",
       "reproducible_check": "Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs.",
-      "limitation": "Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-      "summary_note": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      "limitation": "Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+      "summary_note": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
     }
   },
   "dialogue_turns": [
     {
       "speaker": "Billy",
       "style": "cheerful, curious everyday podcast host",
-      "text": "Hey friends, Billy here with Kaia for Loop 416 on 2027-01-01. Today's big question comes from The Verge: Anthropic discloses unintended data sharing. Kaia, what does the primary receipt actually show right now?"
+      "text": "Hey friends, Billy here with Kaia for Loop 423 on 2027-01-02. Today's big question comes from The Verge: Plaud data breach exposes private voice recordings and summaries. Kaia, what does the primary receipt actually show right now?"
     },
     {
       "speaker": "Kaia",
       "style": "calm, sharp, friendly technical co-host",
-      "text": "Here is the documented receipt, Billy. Billy's judgment is Watch & Wait. Anthropic revealed it accidentally sent user chat titles and location data to a third-party fraud prevention platform for over two years. It reminds us to check what background data our favorite chat apps might be sharing without us knowing."
+      "text": "Here is the documented receipt, Billy. Billy's judgment is Watch & Wait. Plaud reported a data breach where a hacker may have accessed private voice recordings, transcripts, and AI summaries from users. Voice notes often contain sensitive personal thoughts that we do not want exposed online."
     },
     {
       "speaker": "Billy",
       "style": "upbeat and practical",
-      "text": "Love that. And if someone wants a sixty-second win today, try Audit Your App Permissions. Open your phone or account settings and check which apps have access to your location or personal data."
+      "text": "Love that. And if someone wants a sixty-second win today, try Clean Up Your Cloud Audio. Open your voice recording app settings, review your stored files, and permanently delete any older voice memos or summaries you no longer need."
     },
     {
       "speaker": "Kaia",
       "style": "warm and clear",
-      "text": "Just keep one safety habit in mind: Background Data Sharing. Turn off location permissions for any app that does not strictly need to know where you are. Tap Play the News below to test your eye in sixty seconds."
+      "text": "Just keep one safety habit in mind: Watch Where Your Voice Goes. Turn off auto-cloud sync for sensitive conversations and manually delete recordings after you copy out the notes. Tap Play the News below to test your eye in sixty seconds."
     }
   ],
   "jargon_terms": [
     {
-      "term": "Telemetry",
-      "plain_english": "Automatic data sent by your device or app about how you use it."
+      "term": "Open-weight",
+      "plain_english": "An AI model whose underlying recipes and building blocks are shared publicly so other developers can inspect and run them."
     },
     {
-      "term": "Integration",
-      "plain_english": "How different software systems connect and talk to each other."
+      "term": "Data breach",
+      "plain_english": "An incident where an unauthorized person gains access to private files stored on a company server."
     }
   ],
   "challenge_ref": {
-    "type": "real_or_ai",
-    "id": "duck"
+    "type": "hallucination_hunter",
+    "id": "2027-01-02"
+  },
+  "play_the_news": {
+    "date": "2027-01-02",
+    "headline": "Plaud data breach exposes private voice recordings and summaries",
+    "fact": {
+      "question": "What type of data may have been accessed in the Plaud breach?",
+      "answer": "private voice recordings",
+      "other": "public weather forecasts",
+      "why": "The summary notes that a hacker may have accessed private voice recordings, transcripts, and summaries."
+    },
+    "apply": {
+      "question": "What should you do after recording a sensitive family chat on a gadget?",
+      "answer": "Delete the file and turn off cloud sync.",
+      "other": "Post the audio file on a public forum.",
+      "why": "Deleting sensitive files and limiting cloud sync protects your private conversations from leaks.",
+      "scene": "You used a pocket voice recorder to talk through a private family budget issue with your partner."
+    }
   },
   "audio_mode": "dialogue",
   "audio_url": "assets/daily_loop.mp3",
-  "audio_updated_at": "2027-01-01T18:01:49Z"
+  "audio_updated_at": "2027-01-02T00:30:17Z"
 }

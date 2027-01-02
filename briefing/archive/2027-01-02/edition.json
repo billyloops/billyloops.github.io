@@ -1,0 +1,75 @@
+{
+  "game": {
+    "date": "2027-01-02",
+    "bus": false,
+    "rounds": [
+      {
+        "label": "From the briefing",
+        "evidence": "Plaud reported a data breach where a hacker may have accessed private voice recordings, transcripts, and AI summaries from users.",
+        "question": "What type of data may have been accessed in the Plaud breach?",
+        "why": "The summary notes that a hacker may have accessed private voice recordings, transcripts, and summaries.",
+        "correct": 0,
+        "choices": [
+          "private voice recordings",
+          "public weather forecasts"
+        ]
+      },
+      {
+        "label": "Fictional situation",
+        "evidence": "You used a pocket voice recorder to talk through a private family budget issue with your partner.",
+        "question": "What should you do after recording a sensitive family chat on a gadget?",
+        "why": "Deleting sensitive files and limiting cloud sync protects your private conversations from leaks.",
+        "correct": 0,
+        "choices": [
+          "Delete the file and turn off cloud sync.",
+          "Post the audio file on a public forum."
+        ]
+      }
+    ],
+    "headline": "Plaud data breach exposes private voice recordings and summaries",
+    "summary": "Plaud reported a data breach where a hacker may have accessed private voice recordings, transcripts, and AI summaries from users.",
+    "source": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+    "limits": ""
+  },
+  "why": "Voice notes often contain sensitive personal thoughts that we do not want exposed online.",
+  "activity": "Open your voice recording app settings, review your stored files, and permanently delete any older voice memos or summaries you no longer need.",
+  "prompt": "Review my saved voice notes and list the ones older than thirty days so I can delete them.",
+  "tip": "Turn off auto-cloud sync for sensitive conversations and manually delete recordings after you copy out the notes.",
+  "coverage": "",
+  "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+  "source_type": "reporting",
+  "update_state": "New",
+  "depth_layers": {
+    "curious": {
+      "headline": "Plaud data breach exposes private voice recordings and summaries",
+      "summary": "Plaud reported a data breach where a hacker may have accessed private voice recordings, transcripts, and AI summaries from users.",
+      "why_care": "Voice notes often contain sensitive personal thoughts that we do not want exposed online. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine. (prompt: the plain-English instructions and examples you give an AI tool.)",
+      "mode_hint": "Everyday · Plain-English takeaway & free first step",
+      "free_first_step": "Start on a free tier or sample prompt with fictional text before changing your routine.",
+      "glossary": "prompt: the plain-English instructions and examples you give an AI tool",
+      "summary_note": "Plaud reported a data breach where a hacker may have accessed private voice recordings, transcripts, and AI summaries from users. Why care: Voice notes often contain sensitive personal thoughts that we do not want exposed online. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine."
+    },
+    "power": {
+      "headline": "Plaud data breach exposes private voice recordings and summaries — Workflow & Trade-Offs",
+      "summary": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source.",
+      "why_care": "Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+      "mode_hint": "Heavy User · Before/after workflow, limits & failure case",
+      "limits": "Plan tier, platform support, and region availability are governed by the linked source.",
+      "failure_case": "Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+      "comparison_check": "No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+      "summary_note": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week."
+    },
+    "builder": {
+      "headline": "[Dated Report] Plaud data breach exposes private voice recordings and summaries",
+      "summary": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context.",
+      "why_care": "Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier. Safety invariant: Turn off auto-cloud sync for sensitive conversations and manually delete recordings after you copy out the notes.",
+      "mode_hint": "Builder · Source, version, license, settings & reproducible check",
+      "source_type": "reporting",
+      "version": "Unversioned update",
+      "license": "License not specified in source",
+      "reproducible_check": "Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs.",
+      "limitation": "Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+      "summary_note": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+    }
+  }
+}
