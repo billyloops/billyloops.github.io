@@ -1,6 +1,131 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-02T02:36:37Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Arcee releases open-weight neo-flash and neo-lite models",
+          "what_happened": "Us-based arcee released open-weight base models including the 426b-parameter neo-flash and the 206b-parameter neo-lite trained on 65t tokens.",
+          "why_it_matters": "Watch for adoption of these large open-weight base models in custom enterprise training pipelines.",
+          "source_name": "Techmeme",
+          "lab_prompt": "explore how large open-weight base models trained on massive token datasets approach reasoning tasks like",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases open-weight neo-flash and neo-lite models.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "Us-based arcee released open-weight base models including the 426b-parameter neo-flash and the 206b-parameter neo-lite trained on 65t tokens. Why care: Watch for adoption of these large open-weight base models in custom enterprise training pipelines. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
+          "published_at": "2027-01-01T20:45:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Openai agents use tensor geometry to solve math problems",
+          "what_happened": "Cade metz reported that longtime skeptics say ai creates new ideas like tensor geometry, used by openai agents to solve the riemann hypothesis.",
+          "why_it_matters": "Watch for autonomous agents tackling complex mathematical proofs using self-generated conceptual frameworks.",
+          "source_name": "Techmeme",
+          "lab_prompt": "examine how ai agents generate novel mathematical concepts like tensor geometry to solve problems such as",
+          "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+          "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "wild_card",
+          "editorial_slot_label": "Wild card",
+          "depth_notes": {
+            "curious": "Cade metz reported that longtime skeptics say ai creates new ideas like tensor geometry, used by openai agents to solve the riemann hypothesis. Why care: Watch for autonomous agents tackling complex mathematical proofs using self-generated conceptual frameworks.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+          },
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 92,
+          "source_url": "https://www.techmeme.com/270101/p4#a270101p4",
+          "published_at": "2027-01-01T07:30:01Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Plaud reports data breach affecting private voice recordings",
+          "what_happened": "Plaud announced a data breach indicating a hacker may have accessed private voice recordings, transcripts, and ai summaries.",
+          "why_it_matters": "Watch for tighter security audits and encryption practices around sensitive voice-to-text ai data storage.",
+          "source_name": "The Verge",
+          "lab_prompt": "analyze the security implications of storing sensitive private voice recordings and ai generated transcripts in",
+          "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+          "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "Plaud announced a data breach indicating a hacker may have accessed private voice recordings, transcripts, and ai summaries. Why care: Watch for tighter security audits and encryption practices around sensitive voice-to-text ai data storage. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+            "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 78,
+          "source_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+          "published_at": "2027-01-01T21:08:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Launch local link cli for running portable ai agents",
+          "what_happened": "A developer introduced local link under mit and apache licenses as a cli tool for running portable ai agents locally or in the cloud.",
+          "why_it_matters": "Watch for developers adopting lightweight portable harnesses to manage local agent state without heavy installations.",
+          "source_name": "Show HN",
+          "lab_prompt": "build a lightweight cli harness configuration that allows local ai agents to execute securely without",
+          "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by Launch local link cli for running portable ai agents, marking which step requires a human check before sending any message.",
+          "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "A developer introduced local link under mit and apache licenses as a cli tool for running portable ai agents locally or in the cloud. Why care: Watch for developers adopting lightweight portable harnesses to manage local agent state without heavy installations.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Access: open source. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; open source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+          },
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51150652",
+          "published_at": "2027-01-01T19:03:23Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Propose able dashboard to manage multiple chatgpt companies",
+          "what_happened": "An openai community member proposed the able dashboard to prevent workspace confusion when managing multiple companies in chatgpt.",
+          "why_it_matters": "Watch for user interface updates that better isolate multi-tenant sessions and workspaces inside chat interfaces.",
+          "source_name": "OpenAI Community ChatGPT",
+          "lab_prompt": "design a centralized multi-workspace user interface dashboard for managing distinct user accounts safely by",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "level_up",
+          "editorial_slot_label": "Level up",
+          "depth_notes": {
+            "curious": "An openai community member proposed the able dashboard to prevent workspace confusion when managing multiple companies in chatgpt. Why care: Watch for user interface updates that better isolate multi-tenant sessions and workspaces inside chat interfaces.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://community.openai.com/t/the-able-dashboard-a-better-way-to-manage-multiple-companies-in-chatgpt/1452939",
+          "published_at": "2027-01-01T22:28:16Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-02T01:46:18Z",
       "stories": [
         {
@@ -97,6 +222,14 @@
             "curious": "Plaud announced a data breach indicating a hacker may have accessed private voice recordings, transcripts, and AI summaries. Why care: Review how voice data and AI transcripts are stored and encrypted in third-party tool integrations. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
             "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "media": {
+            "page": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&strip=all&crop=0%2C3.4707365942178%2C100%2C93.058526811564&w=1200"
+              }
+            ]
           },
           "category": "AI Tools",
           "accent": "emerald",
@@ -11175,110 +11308,6 @@
           "impact_score": 65,
           "source_url": "https://news.ycombinator.com/item?id=51049676",
           "published_at": "2026-12-25T14:02:29Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T21:25:49Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Run offline wikipedia search with apple foundation model",
-          "what_happened": "A developer shared Atlas, an offline iOS app storing one million Wikipedia articles alongside local models like Gemma.",
-          "why_it_matters": "Watch for more consumer apps packing retrieval-augmented generation directly into local storage.",
-          "source_name": "Show HN",
-          "lab_prompt": "Build a local python search function that queries a compressed offline sqlite database using",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51054102",
-          "published_at": "2026-12-25T21:23:34Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Control remote coding agents without complex ssh setups",
-          "what_happened": "Mobaide was released as a free application allowing users to run coding agents across multiple computers remotely.",
-          "why_it_matters": "Developers can manage distributed coding workflows from a phone or browser without manual network configuration.",
-          "source_name": "Show HN",
-          "lab_prompt": "Create a secure websocket message handler that routes terminal commands to a local agent process",
-          "media": {
-            "page": "https://github.com/syrax90/mobaide",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/og.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/google-play-badge.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-chat.webp"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-sessions.webp"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=51048820",
-          "published_at": "2026-12-25T12:30:32Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Monitor servers locally using model context protocol",
-          "what_happened": "Lightkeeper was introduced as a Rust-based server monitoring tool featuring built-in MCP support.",
-          "why_it_matters": "Infrastructure management tools are beginning to integrate standard agent context protocols for direct oversight.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a rust configuration struct that parses model context protocol commands for system metrics",
-          "media": {
-            "page": "https://github.com/kalaksi/lightkeeper/",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-overview.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-file-browser.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-charts.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-log-viewer.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51048980",
-          "published_at": "2026-12-25T12:50:20Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Swap clothing in browser using private local ai",
-          "what_happened": "Clothes Swap launched as a browser-based application performing AI-driven clothing alterations completely on-device.",
-          "why_it_matters": "Client-side image manipulation pipelines keep user data private by avoiding cloud round-trips entirely.",
-          "source_name": "Show HN",
-          "lab_prompt": "Initialize an on-device webnn session to process image tensors inside a web worker for",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51051442",
-          "published_at": "2026-12-25T17:09:24Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Compile ruby code to native arm64 binaries",
-          "what_happened": "A creator published Zr, a self-hosting Ruby compiler written in Ruby with AI assistance.",
-          "why_it_matters": "AI-assisted language tool development lowers the barrier to writing complex native compilers from scratch.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a ruby method that generates arm64 assembly instructions directly for a simple arithmetic",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51054032",
-          "published_at": "2026-12-25T21:17:37Z"
         }
       ]
     }
