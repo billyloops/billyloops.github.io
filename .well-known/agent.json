@@ -139,28 +139,68 @@
     }
   ],
   "current_signal": {
-    "loop_number": 428,
-    "updated_at": "2027-01-02T05:30:57Z",
-    "category": "AI Agents",
-    "headline": "Adapting AI agents across different rules without changing weights",
-    "builder_note": "A new correction layer uses two knowledge graphs to help an agent reuse standard workflows while safely keeping context-specific fixes local.",
-    "source_label": "arXiv · cs.AI",
-    "source_url": "https://arxiv.org/abs/2612.51092v1"
+    "loop_number": 429,
+    "updated_at": "2027-01-02T06:30:51Z",
+    "category": "Reasoning",
+    "headline": "Improving AI reasoning without grading intermediate steps",
+    "builder_note": "It helps models reason better using outcome rewards alone, avoiding the hidden traps of grading every step of the chain of thought.",
+    "source_label": "arXiv · cs.LG",
+    "source_url": "https://arxiv.org/abs/2612.51113v1"
   },
   "pulse_24h": {
-    "updated_at": "2027-01-02T05:30:51Z",
-    "next_scan_at": "2027-01-02T06:00:00Z",
-    "edition_theme": "Open-weight large language models debut with massive parameter counts and extensive token training.",
+    "updated_at": "2027-01-02T06:30:45Z",
+    "next_scan_at": "2027-01-02T07:00:00Z",
+    "edition_theme": "Recent disclosures highlight major data handling risks across model training pipelines, hardware integrations, and user privacy.",
     "stories": [
       {
         "rank": 1,
         "category": "AI Models",
-        "headline": "Arcee releases two large open-weight base models",
-        "why_it_matters": "Watch for independent benchmarks comparing these new open-weight architectures against established proprietary systems.",
-        "impact_score": 85,
+        "headline": "Arcee releases two open-weight base models",
+        "why_it_matters": "Watch for how teams utilize these large open-weight base models in their own custom training pipelines.",
+        "impact_score": 82,
         "source_name": "Techmeme",
         "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
         "published_at": "2027-01-01T20:45:45Z"
+      },
+      {
+        "rank": 2,
+        "category": "AI Industry",
+        "headline": "Anthropic discloses unintended user data sharing",
+        "why_it_matters": "Review third-party integrations and data-sharing agreements in your operational software stack.",
+        "impact_score": 75,
+        "source_name": "The Verge",
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+        "published_at": "2027-01-01T16:56:47Z"
+      },
+      {
+        "rank": 3,
+        "category": "AI Tools",
+        "headline": "Plaud announces voice recorder data breach",
+        "why_it_matters": "Consider the privacy implications of storing sensitive spoken conversations on external AI hardware.",
+        "impact_score": 78,
+        "source_name": "The Verge",
+        "source_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+        "published_at": "2027-01-01T21:08:31Z"
+      },
+      {
+        "rank": 4,
+        "category": "AI Tools",
+        "headline": "Show HN introduces wearable sensor tool",
+        "why_it_matters": "Watch for how multimodal hardware feeds real-world environmental context directly into coding assistants.",
+        "impact_score": 68,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51155321",
+        "published_at": "2027-01-02T02:14:25Z"
+      },
+      {
+        "rank": 5,
+        "category": "AI Industry",
+        "headline": "OpenAI acknowledges seven-month private code exposure",
+        "why_it_matters": "Verify local telemetry settings and audit what code data development tools transmit during use.",
+        "impact_score": 88,
+        "source_name": "OpenAI Community ChatGPT",
+        "source_url": "https://community.openai.com/t/openai-exposed-customers-private-code-for-seven-months-stop-treating-a-potential-credential-compromise-as-an-analytics-bug/1453065",
+        "published_at": "2027-01-02T04:51:38Z"
       }
     ]
   }

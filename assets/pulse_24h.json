@@ -1,18 +1,18 @@
 {
-  "updated_at": "2027-01-02T05:30:51Z",
-  "last_checked_at": "2027-01-02T05:30:51Z",
-  "next_scan_at": "2027-01-02T06:00:00Z",
-  "distinct_domains": 1,
-  "edition_theme": "Open-weight large language models debut with massive parameter counts and extensive token training.",
+  "updated_at": "2027-01-02T06:30:45Z",
+  "last_checked_at": "2027-01-02T06:30:45Z",
+  "next_scan_at": "2027-01-02T07:00:00Z",
+  "distinct_domains": 4,
+  "edition_theme": "Recent disclosures highlight major data handling risks across model training pipelines, hardware integrations, and user privacy.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Arcee releases two large open-weight base models",
-      "what_happened": "US-based Arcee released the 426B-parameter Neo-Flash, trained in about 19 days, alongside the 206B-parameter Neo-Lite, trained on 65T tokens.",
-      "why_it_matters": "Watch for independent benchmarks comparing these new open-weight architectures against established proprietary systems.",
+      "headline": "Arcee releases two open-weight base models",
+      "what_happened": "US-based Arcee released the 426B-parameter Neo-Flash model, trained in roughly 19 days, alongside the 206B-parameter Neo-Lite model trained on 65 trillion tokens.",
+      "why_it_matters": "Watch for how teams utilize these large open-weight base models in their own custom training pipelines.",
       "category": "AI Models",
-      "impact_score": 85,
-      "lab_prompt": "compare the training efficiency of the 426B parameter Neo-Flash model against",
+      "impact_score": 82,
+      "lab_prompt": "The open-weight model Neo-Flash was trained efficiently by",
       "accent": "cobalt",
       "status": "new",
       "update_state": "Updated",
@@ -22,39 +22,199 @@
       "editorial_slot": "biggest_change",
       "editorial_slot_label": "Biggest change",
       "reader_question": "Does this affect me?",
-      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases two large open-weight base models.",
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases two open-weight base models.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "published_at": "2027-01-01T20:45:45Z",
-      "age_hours": 8.7516,
+      "age_hours": 9.75,
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "US-based Arcee released the 426B-parameter Neo-Flash, trained in about 19 days, alongside the 206B-parameter Neo-Lite, trained on 65T tokens.",
+        "shipped": "US-based Arcee released the 426B-parameter Neo-Flash model, trained in roughly 19 days, alongside the 206B-parameter Neo-Lite model trained on 65 trillion tokens.",
         "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "US-based Arcee released the 426B-parameter Neo-Flash, trained in about 19 days, alongside the 206B-parameter Neo-Lite, trained on 65T tokens. Why care: Watch for independent benchmarks comparing these new open-weight architectures against established proprietary systems.",
+        "curious": "US-based Arcee released the 426B-parameter Neo-Flash model, trained in roughly 19 days, alongside the 206B-parameter Neo-Lite model trained on 65 trillion tokens. Why care: Watch for how teams utilize these large open-weight base models in their own custom training pipelines.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
         "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "material_revision": true,
       "previous_revision": {
-        "headline": "Arcee releases massive open-weight base models",
+        "headline": "Arcee releases two large open-weight base models",
         "published_at": "2027-01-01T20:45:45Z",
         "source_url": "https://www.techmeme.com/270101/p13#a270101p13"
       },
       "cover_image": "assets/pulse-thumbs/993279ebefd0-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
+      "headline": "Anthropic discloses unintended user data sharing",
+      "what_happened": "Anthropic stated it unintentionally shared Claude chat titles and location data with a third-party fraud prevention platform for over two years.",
+      "why_it_matters": "Review third-party integrations and data-sharing agreements in your operational software stack.",
+      "category": "AI Industry",
+      "impact_score": 75,
+      "lab_prompt": "User chat titles and location data were sent to",
+      "accent": "amber",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "source_type": "reporting",
+      "editorial_slot": "try_this_today",
+      "editorial_slot_label": "Try this today",
+      "reader_question": "Can I do it for free?",
+      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "published_at": "2027-01-01T16:56:47Z",
+      "age_hours": 13.5661,
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "Anthropic stated it unintentionally shared Claude chat titles and location data with a third-party fraud prevention platform for over two years.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "Anthropic stated it unintentionally shared Claude chat titles and location data with a third-party fraud prevention platform for over two years. Why care: Review third-party integrations and data-sharing agreements in your operational software stack. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+        "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "media": {
+        "page": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STK269_ANTHROPIC_2_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/953292800cf8-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
+      "headline": "Plaud announces voice recorder data breach",
+      "what_happened": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recorders.",
+      "why_it_matters": "Consider the privacy implications of storing sensitive spoken conversations on external AI hardware.",
+      "category": "AI Tools",
+      "impact_score": 78,
+      "lab_prompt": "A hacker may have accessed private recordings because",
+      "accent": "emerald",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "source_type": "reporting",
+      "editorial_slot": "trending_or_asked",
+      "editorial_slot_label": "Trending or asked",
+      "reader_question": "What are people asking?",
+      "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+      "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+      "published_at": "2027-01-01T21:08:31Z",
+      "age_hours": 9.3705,
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recorders.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recorders. Why care: Consider the privacy implications of storing sensitive spoken conversations on external AI hardware. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+        "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "media": {
+        "page": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&strip=all&crop=0%2C3.4707365942178%2C100%2C93.058526811564&w=1200"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/51d23a277cd2-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "headline": "Show HN introduces wearable sensor tool",
+      "what_happened": "A developer shared Vision X, a tool that acts as eyes and ears for AI coding agents using mobile phones and smart glasses.",
+      "why_it_matters": "Watch for how multimodal hardware feeds real-world environmental context directly into coding assistants.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "Vision X connects smart glasses and mobile phones to",
+      "accent": "emerald",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51155321",
+      "source_type": "discussion",
+      "editorial_slot": "level_up",
+      "editorial_slot_label": "Level up",
+      "reader_question": "Can I improve my routine?",
+      "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+      "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+      "published_at": "2027-01-02T02:14:25Z",
+      "age_hours": 4.2722,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "A developer shared Vision X, a tool that acts as eyes and ears for AI coding agents using mobile phones and smart glasses.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "A developer shared Vision X, a tool that acts as eyes and ears for AI coding agents using mobile phones and smart glasses. Why care: Watch for how multimodal hardware feeds real-world environmental context directly into coding assistants. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Access: android. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "media": {
+        "page": "https://github.com/mrdulasolutions/VisionX",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/mrdulasolutions/VisionX/HEAD/docs/images/visionx-dashboard.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/4912b93c7e64-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "headline": "OpenAI acknowledges seven-month private code exposure",
+      "what_happened": "OpenAI acknowledged that Codex Desktop sent private local code changes to its servers for seven months even when analytics was disabled.",
+      "why_it_matters": "Verify local telemetry settings and audit what code data development tools transmit during use.",
+      "category": "AI Industry",
+      "impact_score": 88,
+      "lab_prompt": "Codex Desktop uploaded private local code changes because",
+      "accent": "amber",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "OpenAI Community ChatGPT",
+      "source_url": "https://community.openai.com/t/openai-exposed-customers-private-code-for-seven-months-stop-treating-a-potential-credential-compromise-as-an-analytics-bug/1453065",
+      "source_type": "discussion",
+      "editorial_slot": "wild_card",
+      "editorial_slot_label": "Wild card",
+      "reader_question": "What surprised me?",
+      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "published_at": "2027-01-02T04:51:38Z",
+      "age_hours": 1.6519,
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "OpenAI acknowledged that Codex Desktop sent private local code changes to its servers for seven months even when analytics was disabled.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "OpenAI acknowledged that Codex Desktop sent private local code changes to its servers for seven months even when analytics was disabled. Why care: Verify local telemetry settings and audit what code data development tools transmit during use. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+        "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "cover_image": "assets/pulse-thumbs/98b8855956a2-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "headline": "Arcee releases two large open-weight base models",
-      "what_happened": "US-based Arcee released the 426B-parameter Neo-Flash, trained in about 19 days, alongside the 206B-parameter Neo-Lite, trained on 65T tokens.",
-      "why_it_matters": "Watch for independent benchmarks comparing these new open-weight architectures against established proprietary systems.",
+      "headline": "Arcee releases two open-weight base models",
+      "what_happened": "US-based Arcee released the 426B-parameter Neo-Flash model, trained in roughly 19 days, alongside the 206B-parameter Neo-Lite model trained on 65 trillion tokens.",
+      "why_it_matters": "Watch for how teams utilize these large open-weight base models in their own custom training pipelines.",
       "category": "AI Models",
       "impact_score": 86,
-      "lab_prompt": "compare the training efficiency of the 426B parameter Neo-Flash model against",
+      "lab_prompt": "The open-weight model Neo-Flash was trained efficiently by",
       "accent": "cobalt",
       "status": "new",
       "update_state": "Updated",
@@ -62,35 +222,179 @@
       "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
       "source_type": "reporting",
       "published_at": "2027-01-01T20:45:45Z",
-      "age_hours": 8.7516,
+      "age_hours": 9.75,
       "is_buzz": true,
-      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases two large open-weight base models.",
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases two open-weight base models.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "buzz_meta": {
         "confidence_badge": "Dated Report",
         "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does Arcee releases two large open-weight base models change in everyday ai models practice once independent checks arrive?",
+        "excitement_angle": "Today's big question: What does Arcee releases two open-weight base models change in everyday ai models practice once independent checks arrive?",
         "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "US-based Arcee released the 426B-parameter Neo-Flash, trained in about 19 days, alongside the 206B-parameter Neo-Lite, trained on 65T tokens.",
+        "shipped": "US-based Arcee released the 426B-parameter Neo-Flash model, trained in roughly 19 days, alongside the 206B-parameter Neo-Lite model trained on 65 trillion tokens.",
         "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "US-based Arcee released the 426B-parameter Neo-Flash, trained in about 19 days, alongside the 206B-parameter Neo-Lite, trained on 65T tokens. Why care: Watch for independent benchmarks comparing these new open-weight architectures against established proprietary systems.",
+        "curious": "US-based Arcee released the 426B-parameter Neo-Flash model, trained in roughly 19 days, alongside the 206B-parameter Neo-Lite model trained on 65 trillion tokens. Why care: Watch for how teams utilize these large open-weight base models in their own custom training pipelines.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
         "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "material_revision": true,
       "previous_revision": {
-        "headline": "Arcee releases massive open-weight base models",
+        "headline": "Arcee releases two large open-weight base models",
         "published_at": "2027-01-01T20:45:45Z",
         "source_url": "https://www.techmeme.com/270101/p13#a270101p13"
+      }
+    },
+    {
+      "rank": 2,
+      "category": "AI Industry",
+      "headline": "China's draft AI bill includes measures to prevent extreme risks, including AI…",
+      "what_happened": "Reported by Techmeme: China's draft AI bill includes measures to prevent extreme risks, including AI models escaping human control and launching autonomous cyber-attacks (The…",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 80,
+      "lab_prompt": "As teams respond to China's draft AI bill includes measures to prevent extreme risks, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "Techmeme",
+      "source_url": "https://www.techmeme.com/270101/p15#a270101p15",
+      "source_type": "reporting",
+      "published_at": "2027-01-01T23:50:02Z",
+      "age_hours": 6.6786,
+      "is_buzz": true,
+      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "buzz_meta": {
+        "confidence_badge": "Dated Report",
+        "framing_label": "Today's big question",
+        "excitement_angle": "Today's big question: What does China's draft AI bill includes measures to prevent extreme risks, including AI… change in everyday ai industry practice once independent checks arri",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "Reported by Techmeme: China's draft AI bill includes measures to prevent extreme risks, including AI models escaping human control and launching autonomous cyber-attacks (The…",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "Reported by Techmeme: China's draft AI bill includes measures to prevent extreme risks, including AI models escaping human control and launching autonomous cyber-attacks (The…. Why care: I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Access: shut down. Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      }
+    },
+    {
+      "rank": 3,
+      "category": "AI Industry",
+      "headline": "Allow developers to deploy MCP servers hosted by OpenAI",
+      "what_happened": "Reported by OpenAI Community ChatGPT: Allow developers to deploy MCP servers hosted by OpenAI.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 78,
+      "lab_prompt": "As teams respond to Allow developers to deploy MCP servers hosted by OpenAI, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "OpenAI Community ChatGPT",
+      "source_url": "https://community.openai.com/t/allow-developers-to-deploy-mcp-servers-hosted-by-openai/1453063",
+      "source_type": "discussion",
+      "published_at": "2027-01-02T04:30:37Z",
+      "age_hours": 2.0022,
+      "is_buzz": true,
+      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "buzz_meta": {
+        "confidence_badge": "Dated Report",
+        "framing_label": "Today's big question",
+        "excitement_angle": "Today's big question: What does Allow developers to deploy MCP servers hosted by OpenAI change in everyday ai industry practice once independent checks arrive?",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "Reported by OpenAI Community ChatGPT: Allow developers to deploy MCP servers hosted by OpenAI.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "Reported by OpenAI Community ChatGPT: Allow developers to deploy MCP servers hosted by OpenAI. Why care: I'm watching for what changes for people paying for, building with, or relying on these tools. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+        "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      }
+    },
+    {
+      "rank": 4,
+      "category": "AI Industry",
+      "headline": "OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+      "what_happened": "A visualiser for all the cool things that CPUs do, and a large selection of different types of CPUs to experiment with.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 78,
+      "lab_prompt": "As teams respond to OoOpsie – Out-of-order pipeline simulator and interactive explorer, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51146566",
+      "source_type": "discussion",
+      "published_at": "2027-01-01T13:29:19Z",
+      "age_hours": 17.0238,
+      "is_buzz": true,
+      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "buzz_meta": {
+        "confidence_badge": "Builder Project",
+        "framing_label": "Today's big question",
+        "excitement_angle": "Today's big question (213 pts, 101 comments): Does OoOpsie – Out-of-order pipeline simulator and interactive explorer hold up in everyday ai industry workflows outside initial repo",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "A visualiser for all the cool things that CPUs do, and a large selection of different types of CPUs to experiment with.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "A visualiser for all the cool things that CPUs do, and a large selection of different types of CPUs to experiment with. Why care: I'm watching for what changes for people paying for, building with, or relying on these tools. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+        "builder": "Primary source: Hacker News (discussion; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      }
+    },
+    {
+      "rank": 5,
+      "headline": "Anthropic discloses unintended user data sharing",
+      "what_happened": "Anthropic stated it unintentionally shared Claude chat titles and location data with a third-party fraud prevention platform for over two years.",
+      "why_it_matters": "Review third-party integrations and data-sharing agreements in your operational software stack.",
+      "category": "AI Industry",
+      "impact_score": 75,
+      "lab_prompt": "User chat titles and location data were sent to",
+      "accent": "amber",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "source_type": "reporting",
+      "published_at": "2027-01-01T16:56:47Z",
+      "age_hours": 13.5661,
+      "is_buzz": true,
+      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "buzz_meta": {
+        "confidence_badge": "Dated Report",
+        "framing_label": "Today's big question",
+        "excitement_angle": "Today's big question: What does Anthropic discloses unintended user data sharing change in everyday ai industry practice once independent checks arrive?",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "Anthropic stated it unintentionally shared Claude chat titles and location data with a third-party fraud prevention platform for over two years.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "Anthropic stated it unintentionally shared Claude chat titles and location data with a third-party fraud prevention platform for over two years. Why care: Review third-party integrations and data-sharing agreements in your operational software stack. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+        "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       }
     }
   ],
   "meta": {
-    "source_hash": "f6511a4e0e4a9cc7eb21d084681a23e07eba872dd3182237b31bdf5c17766c52"
+    "source_hash": "163cba1d2b5ef3a254c84eb9b6a4446433c4b0e07053ba959e04b375c85918da"
   }
 }
