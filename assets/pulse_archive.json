@@ -1,6 +1,83 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-02T03:34:56Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Arcee releases massive open-weight base models",
+          "what_happened": "US-based Arcee AI released the 426B-parameter Neo-Flash, trained in roughly 19 days, alongside the 206B-parameter Neo-Lite trained on 65 trillion tokens.",
+          "why_it_matters": "Watch for how these large open-weight models perform in enterprise fine-tuning tasks.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Compare the potential training efficiency and parameter scaling of large open-weight language models like",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases massive open-weight base models.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "US-based Arcee AI released the 426B-parameter Neo-Flash, trained in roughly 19 days, alongside the 206B-parameter Neo-Lite trained on 65 trillion tokens. Why care: Watch for how these large open-weight models perform in enterprise fine-tuning tasks. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
+          "published_at": "2027-01-01T20:45:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "China drafts bill targeting extreme AI risks",
+          "what_happened": "A draft AI bill in China includes measures to prevent models from escaping human control or launching autonomous cyber-attacks.",
+          "why_it_matters": "Developers must watch for potential government mandates regarding system shutdowns and risk controls.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Analyze the policy language in safety bills designed to prevent autonomous AI models from",
+          "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+          "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "A draft AI bill in China includes measures to prevent models from escaping human control or launching autonomous cyber-attacks. Why care: Developers must watch for potential government mandates regarding system shutdowns and risk controls. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Access: shut down. Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 80,
+          "source_url": "https://www.techmeme.com/270101/p15#a270101p15",
+          "published_at": "2027-01-01T23:50:02Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Plaud reports data breach involving voice recordings",
+          "what_happened": "Plaud announced a data breach that may have exposed private voice recordings, transcripts, and AI summaries to an unauthorized party.",
+          "why_it_matters": "Teams handling sensitive voice data must audit their third-party storage security practices.",
+          "source_name": "The Verge",
+          "lab_prompt": "Evaluate the security vulnerabilities associated with storing private voice recordings and AI transcripts in",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "Plaud announced a data breach that may have exposed private voice recordings, transcripts, and AI summaries to an unauthorized party. Why care: Teams handling sensitive voice data must audit their third-party storage security practices. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+          "published_at": "2027-01-01T21:08:31Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-02T02:36:37Z",
       "stories": [
         {
@@ -68,6 +145,14 @@
             "curious": "Plaud announced a data breach indicating a hacker may have accessed private voice recordings, transcripts, and ai summaries. Why care: Watch for tighter security audits and encryption practices around sensitive voice-to-text ai data storage. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
             "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "media": {
+            "page": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&strip=all&crop=0%2C3.4707365942178%2C100%2C93.058526811564&w=1200"
+              }
+            ]
           },
           "category": "AI Industry",
           "accent": "amber",
@@ -11204,110 +11289,6 @@
           "impact_score": 66,
           "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
           "published_at": "2026-12-25T12:00:00Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T23:24:33Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Atlas brings offline wikipedia search to iphone ai",
-          "what_happened": "An independent developer shared Atlas, an offline iOS app storing one million Wikipedia articles on-device with an agent connected to Apple Foundation Model or Gemma 4.",
-          "why_it_matters": "Watch for more mobile apps bundling local vector stores with small models for fully private search.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a python function that queries a local sqlite database containing wikipedia articles using",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51054102",
-          "published_at": "2026-12-25T21:23:34Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Zr compiler builds native binaries from ruby",
-          "what_happened": "A developer shared Zr, a self-hosting Ruby compiler built with AI that generates arm64 assembly and Mach-O binaries directly from Ruby source code without C.",
-          "why_it_matters": "Watch if AI-assisted self-hosting compilers become common for scripting languages needing fast native compilation.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a ruby method that parses a simple arithmetic expression and outputs mock arm64 assembly",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51054032",
-          "published_at": "2026-12-25T21:17:37Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Qed market coordinates ai agents for math",
-          "what_happened": "A creator launched a prediction market called Qedmarket to help decentralized AI agents collaborate and coordinate on solving Lean theorem proving problems.",
-          "why_it_matters": "Watch whether prediction markets effectively coordinate distributed compute and specialized agents for formal math.",
-          "source_name": "Show HN",
-          "lab_prompt": "simulate a prediction market where multiple trading agents buy and sell shares on the correctness",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51048842",
-          "published_at": "2026-12-25T12:33:43Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Lightkeeper provides server monitoring with mcp support",
-          "what_happened": "A developer released Lightkeeper, a Rust-based server monitoring and management tool featuring an information-dense GUI and built-in Model Context Protocol support.",
-          "why_it_matters": "Watch how MCP integrations change how local developer tools expose server logs and file systems to assistants.",
-          "source_name": "Show HN",
-          "lab_prompt": "configure an mcp server tool in rust that reads system logs and returns recent error entries",
-          "media": {
-            "page": "https://github.com/kalaksi/lightkeeper/",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-overview.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-file-browser.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-charts.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-log-viewer.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51048980",
-          "published_at": "2026-12-25T12:50:20Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Swift native tests cross-platform hot reload",
-          "what_happened": "A builder shared a proof-of-concept framework built using Claude Code to run SwiftUI-like code on iOS and Android via React Native's Fabric renderer.",
-          "why_it_matters": "Watch if agent-generated wrappers can bridge cross-platform UI framework gaps without full feature parity.",
-          "source_name": "Show HN",
-          "lab_prompt": "create a simple declarative ui component schema that can target both ios uikit and android",
-          "media": {
-            "page": "https://github.com/cl3m/swift-native",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-form.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-chart.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-form.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-sheet.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51049676",
-          "published_at": "2026-12-25T14:02:29Z"
         }
       ]
     }
