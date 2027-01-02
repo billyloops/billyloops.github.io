@@ -6,9 +6,522 @@
     "Kaia"
   ],
   "mode": "daily-r2",
-  "updated_at": "2027-01-01T11:04:06Z",
-  "latest_episode_id": "ep-407-2027-01-01",
+  "updated_at": "2027-01-02T10:26:00Z",
+  "latest_episode_id": "ep-423-2027-01-02",
   "episodes": [
+    {
+      "episode_id": "ep-423-2027-01-02",
+      "edition_id": "2027-01-02",
+      "loop_number": 423,
+      "date": "2027-01-02",
+      "snapshot_revision": "16de02831d9c65a6",
+      "updated_at": "2027-01-02T10:26:00Z",
+      "audio_updated_at": "2027-01-02T10:26:00Z",
+      "audio_ready": true,
+      "audio_url": "https://pub-ed6dcb71649743c58059393157ef3eec.r2.dev/podcast/2027-01-02-loop-423.mp3",
+      "hosts": [
+        "Billy",
+        "Kaia"
+      ],
+      "title": "Loop #423: Plaud data breach exposes private voice recordings and summaries",
+      "tagline": "Billy & Kaia deliver a 30-second verdict, dated receipts, heavy-user trade-offs, and a 1-minute hands-on test.",
+      "duration_sec": 319,
+      "duration_estimated": false,
+      "word_count": 875,
+      "engine": "gemini-chapter-showrunner",
+      "show_notes": {
+        "chapter_timestamps": [
+          {
+            "id": "lead_story",
+            "title": "Plaud Data Breach and Voice Note Security",
+            "start_sec": 2.0,
+            "timestamp": "00:02"
+          },
+          {
+            "id": "frontier_labs",
+            "title": "Bet You Didn't Know: Fresh Frontier Updates",
+            "start_sec": 73.6,
+            "timestamp": "01:14"
+          },
+          {
+            "id": "pulse_and_rsi",
+            "title": "Search and Agent Workflows",
+            "start_sec": 154.3,
+            "timestamp": "02:34"
+          },
+          {
+            "id": "action_and_safety",
+            "title": "Clean Up Your Cloud Audio",
+            "start_sec": 236.3,
+            "timestamp": "03:56"
+          }
+        ],
+        "claim_sources": [
+          {
+            "chapter_id": "lead_story",
+            "source_name": "The Verge",
+            "source_type": "reporting",
+            "label": "Plaud data breach exposes private voice recordings and summaries",
+            "claim": "Plaud reported a data breach where a hacker may have accessed private voice recordings, transcripts, and AI summaries from users.",
+            "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
+          },
+          {
+            "chapter_id": "frontier_labs",
+            "source_name": "OpenAI Developers",
+            "source_type": "reporting",
+            "label": "OpenAI: ChatGPT and Codex add stereo sound generation for 3D scenes",
+            "claim": "Paid ChatGPT and Codex users can now generate and layer stereo sound effects, ambience, dialogue, and music using GPT-6.3 Astra to prompt and refine audio takes.",
+            "url": "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better"
+          },
+          {
+            "chapter_id": "frontier_labs",
+            "source_name": "Anthropic",
+            "source_type": "official",
+            "label": "Anthropic: Claude Opus 5.6 and Sonnet 5.6 launch with sharper vision and coding",
+            "claim": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the same token prices as version 5.5, adding stronger coding, Claude 3D Builds, and Sonnet 5.6 as Free default.",
+            "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          {
+            "chapter_id": "frontier_labs",
+            "source_name": "Google Blog",
+            "source_type": "official",
+            "label": "Google DeepMind: Google launches Gemini Helium for faster, cheaper everyday agents",
+            "claim": "Google released Gemini Helium, matching Hydrogen's intelligence with over 40% fewer output tokens at $1.50/$7.50 per 1M tokens across the Gemini app, Search, and API.",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+          },
+          {
+            "chapter_id": "frontier_labs",
+            "source_name": "SpaceXSI (xAI)",
+            "source_type": "reporting",
+            "label": "xAI: xAI (now SpaceXSI) opens Grok 5 beta for coding and engineering",
+            "claim": "SpaceX Super Intelligence launched Grok 5 in closed beta, jumping from 34 to 60 on Artificial Analysis's index, with beta API pricing 50% off.",
+            "url": "https://spacexsi.com/news/grok-5"
+          },
+          {
+            "chapter_id": "frontier_labs",
+            "source_name": "Meta AI Research",
+            "source_type": "reporting",
+            "label": "Meta AI: Meta releases Muse Glimmer 1.5, a 30B open model for local GPUs",
+            "claim": "Meta's new Muse line (after Llama) adds Glimmer 1.5, a 30B Apache 2.0 model with 1M context that runs offline on one 24GB GPU or 32GB Mac.",
+            "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+          },
+          {
+            "chapter_id": "frontier_labs",
+            "source_name": "Mistral AI",
+            "source_type": "official",
+            "label": "Open Frontier: Mistral 5 Nano and Flash preview open-weight efficiency with NVIDIA",
+            "claim": "Mistral AI released open-weight previews of 95B Nano (7B active) for single-GPU use and 422B Flash (24B active), scoring 40.4 on Artificial Analysis.",
+            "url": "https://mistral.ai/news/mistral-5/"
+          },
+          {
+            "chapter_id": "pulse_and_rsi",
+            "source_name": "Techmeme",
+            "source_type": "reporting",
+            "label": "Arcee releases massive open-weight base models",
+            "claim": "US-based Arcee released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens.",
+            "url": "https://www.techmeme.com/270101/p13#a270101p13"
+          },
+          {
+            "chapter_id": "pulse_and_rsi",
+            "source_name": "Techmeme",
+            "source_type": "reporting",
+            "label": "RedNote consolidates internal teams for AI push",
+            "claim": "Chinese lifestyle app maker RedNote consolidated its internal AI teams and released open-weight models including dots3-note.",
+            "url": "https://www.techmeme.com/270102/p3#a270102p3"
+          },
+          {
+            "chapter_id": "pulse_and_rsi",
+            "source_name": "Show HN",
+            "source_type": "discussion",
+            "label": "Wardori introduces fail-closed security for agents",
+            "claim": "A developer published Wardori, a fail-closed application security brake built in Go and released under the Apache-2.0 license.",
+            "url": "https://news.ycombinator.com/item?id=51156522"
+          },
+          {
+            "chapter_id": "pulse_and_rsi",
+            "source_name": "Show HN",
+            "source_type": "discussion",
+            "label": "Quasnooze launches local-first verified AI assistant",
+            "claim": "A developer launched Quasnooze, described as a local-first AI assistant designed to verify its own actions.",
+            "url": "https://news.ycombinator.com/item?id=51156975"
+          },
+          {
+            "chapter_id": "pulse_and_rsi",
+            "source_name": "METR Horizon Benchmarks",
+            "source_type": "test",
+            "label": "RSI Dial — Autonomous Work Horizon",
+            "claim": "Independent METR horizon suites show ~50% completion on ~4.5-hour expert tasks, dropping near ~55 minutes when 80% reliability is required.",
+            "url": "https://metr.org/"
+          }
+        ],
+        "affected_access": "Plan tier, platform support, and region availability are governed by the linked source.",
+        "starter_prompt": "Review my saved voice notes and list the ones older than thirty days so I can delete them.",
+        "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+        "builder_details": {
+          "version": "Unversioned update",
+          "license": "License not specified in source",
+          "reproducible_check": "Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs."
+        },
+        "benchmark_methods": [
+          {
+            "title": "Autonomous Work Horizon",
+            "metric": "~4.5h @ 50% · ~55m @ 80%",
+            "source_label": "METR Horizon Benchmarks",
+            "method_note": "Independent METR horizon suites show ~50% completion on ~4.5-hour expert tasks, dropping near ~55 minutes when 80% reliability is required.",
+            "url": "https://metr.org/"
+          },
+          {
+            "title": "AI Building AI (RSI Loop)",
+            "metric": "Assisted R&D · Human-Steered",
+            "source_label": "METR RE-Bench",
+            "method_note": "Agents beat human baselines on fixed 2–8 hour ML optimization sprints, but stall on open-ended research design without human hypotheses.",
+            "url": "https://metr.org/"
+          },
+          {
+            "title": "Unseen Fluid Reasoning",
+            "metric": "Test-Time Search Climb",
+            "source_label": "ARC Prize Benchmarks",
+            "method_note": "Reasoning models solve genuinely novel logic and math puzzles by searching multiple paths at test time, yet miss simple visual rules kids spot fast.",
+            "url": "https://arcprize.org/"
+          },
+          {
+            "title": "Intelligence Deflation",
+            "metric": "~9x Cheaper / Yr at Fixed IQ",
+            "source_label": "Epoch AI Trends",
+            "method_note": "The cost to run last year's flagship-level intelligence fell roughly 9x, and 30B open-weight models now run offline on consumer laptops.",
+            "url": "https://epoch.ai/trends"
+          }
+        ]
+      },
+      "chapters": [
+        {
+          "id": "lead_story",
+          "title": "Plaud Data Breach and Voice Note Security",
+          "accent": "cyan",
+          "summary": "Billy and Kaia open Loop 423 discussing the recent Plaud data breach report from The Verge, breaking down Billy's Watch and Wait judgment and defining what a data breach means for everyday voice note users.",
+          "start_sec": 2.0,
+          "end_sec": 71.4,
+          "duration_sec": 69.4,
+          "word_count": 203,
+          "sources": [
+            {
+              "label": "Plaud data breach exposes private voice recordings and summaries",
+              "source_name": "The Verge",
+              "source_type": "reporting",
+              "claim": "Plaud reported a data breach where a hacker may have accessed private voice recordings, transcripts, and AI summaries from users.",
+              "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "Billy",
+              "style": "warm chuckle, curious",
+              "text": "Welcome back to the podcast. Today's big question: What changes in everyday AI tool tasks once independent evaluations are available, especially after recent security news?"
+            },
+            {
+              "speaker": "Kaia",
+              "style": "sharp, pragmatic",
+              "text": "That brings us straight to Billy's Watch and Wait judgment on the Plaud data breach reported by The Verge. If you use AI voice pendants, pay attention. If you don't, you can safely ignore this for now."
+            },
+            {
+              "speaker": "Billy",
+              "style": "thoughtful, grounded",
+              "text": "It is a sobering reminder. Voice notes often contain deeply personal thoughts, stray ideas, or private conversations that we definitely do not want exposed online."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "direct, analytical",
+              "text": "Exactly. The primary receipt here is that Plaud reported a data breach where a hacker may have accessed private voice recordings, transcripts, and AI summaries."
+            },
+            {
+              "speaker": "Billy",
+              "style": "concerned dad vibe",
+              "text": "Which makes me look at my little desktop recorder and wonder how secure those cloud backups really are. Let's make sure our listeners know the exact technical term here."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "helpful, clear",
+              "text": "A data breach is simply an incident where an unauthorized person gains access to private files stored on a company server."
+            },
+            {
+              "speaker": "Billy",
+              "style": "nodding along",
+              "text": "Plain and simple. Before you sync your next rambling voice memo, remember to boundary check your license terms and local hardware needs."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "warm sign-off for segment",
+              "text": "Spot on, Billy. Let's dive deeper into what this means for your personal data workflow after a quick break."
+            }
+          ]
+        },
+        {
+          "id": "frontier_labs",
+          "title": "Bet You Didn't Know: Fresh Frontier Updates",
+          "accent": "violet",
+          "summary": "Billy and Kaia cover recent frontier model updates from OpenAI and Anthropic, sharing practical tips on audio generation and coding access.",
+          "start_sec": 73.6,
+          "end_sec": 152.1,
+          "duration_sec": 78.5,
+          "word_count": 231,
+          "sources": [
+            {
+              "label": "OpenAI: ChatGPT and Codex add stereo sound generation for 3D scenes",
+              "source_name": "OpenAI Developers",
+              "source_type": "reporting",
+              "claim": "Paid ChatGPT and Codex users can now generate and layer stereo sound effects, ambience, dialogue, and music using GPT-6.3 Astra to prompt and refine audio takes.",
+              "url": "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better"
+            },
+            {
+              "label": "Anthropic: Claude Opus 5.6 and Sonnet 5.6 launch with sharper vision and coding",
+              "source_name": "Anthropic",
+              "source_type": "official",
+              "claim": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the same token prices as version 5.5, adding stronger coding, Claude 3D Builds, and Sonnet 5.6 as Free default.",
+              "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+            },
+            {
+              "label": "Google DeepMind: Google launches Gemini Helium for faster, cheaper everyday agents",
+              "source_name": "Google Blog",
+              "source_type": "official",
+              "claim": "Google released Gemini Helium, matching Hydrogen's intelligence with over 40% fewer output tokens at $1.50/$7.50 per 1M tokens across the Gemini app, Search, and API.",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+            },
+            {
+              "label": "xAI: xAI (now SpaceXSI) opens Grok 5 beta for coding and engineering",
+              "source_name": "SpaceXSI (xAI)",
+              "source_type": "reporting",
+              "claim": "SpaceX Super Intelligence launched Grok 5 in closed beta, jumping from 34 to 60 on Artificial Analysis's index, with beta API pricing 50% off.",
+              "url": "https://spacexsi.com/news/grok-5"
+            },
+            {
+              "label": "Meta AI: Meta releases Muse Glimmer 1.5, a 30B open model for local GPUs",
+              "source_name": "Meta AI Research",
+              "source_type": "reporting",
+              "claim": "Meta's new Muse line (after Llama) adds Glimmer 1.5, a 30B Apache 2.0 model with 1M context that runs offline on one 24GB GPU or 32GB Mac.",
+              "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+            },
+            {
+              "label": "Open Frontier: Mistral 5 Nano and Flash preview open-weight efficiency with NVIDIA",
+              "source_name": "Mistral AI",
+              "source_type": "official",
+              "claim": "Mistral AI released open-weight previews of 95B Nano (7B active) for single-GPU use and 422B Flash (24B active), scoring 40.4 on Artificial Analysis.",
+              "url": "https://mistral.ai/news/mistral-5/"
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "Billy",
+              "style": "warm chuckle, curious",
+              "text": "Welcome back from the break! Let's jump straight into what you might have missed in frontier labs recently. OpenAI dropped something neat for paid ChatGPT and Codex users according to OpenAI Developers."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "playful and bright",
+              "text": "Oh, right! They added stereo sound generation for 3D scenes using GPT-6.3 Astra. Creators can now generate and layer custom sound effects, ambience, and music directly inside the chat to prototype synced soundscapes."
+            },
+            {
+              "speaker": "Billy",
+              "style": "friendly raised eyebrow",
+              "text": "Which is super handy if you are sick of digging through stock audio libraries for quick mockups. You just prompt and refine your audio takes right there. Who actually has access to that right now, Kaia?"
+            },
+            {
+              "speaker": "Kaia",
+              "style": "sharp, informative",
+              "text": "It is rolling out specifically for paid ChatGPT and Codex users. Meanwhile, Anthropic also made a splash by launching Claude Opus 5.6 and Sonnet 5.6 at the exact same token prices as version 5.5."
+            },
+            {
+              "speaker": "Billy",
+              "style": "appreciative nod",
+              "text": "Keeping prices flat while boosting coding and vision is always a win. Anthropic noted that Sonnet 5.6 is now the free default tier, giving everyday users a much smarter assistant for routine daily tasks."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "witty grin",
+              "text": "Exactly. And paid builders get better 3D work capabilities plus doubled usage limits through January third. Here is my practical tip: if you use the free tier, test out those upgraded coding chops on your next simple script."
+            },
+            {
+              "speaker": "Billy",
+              "style": "warm concluding tone",
+              "text": "Solid advice. Up next, we are looking at how search and agent workflows are shifting, so stick with us right after this quick pause."
+            }
+          ]
+        },
+        {
+          "id": "pulse_and_rsi",
+          "title": "Search and Agent Workflows",
+          "accent": "amber",
+          "summary": "Kaia and Billy examine agent benchmarks, highlighting independent METR horizon data and a concrete Go security tool release.",
+          "start_sec": 154.3,
+          "end_sec": 234.1,
+          "duration_sec": 79.8,
+          "word_count": 215,
+          "sources": [
+            {
+              "label": "Arcee releases massive open-weight base models",
+              "source_name": "Techmeme",
+              "source_type": "reporting",
+              "claim": "US-based Arcee released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens.",
+              "url": "https://www.techmeme.com/270101/p13#a270101p13"
+            },
+            {
+              "label": "RedNote consolidates internal teams for AI push",
+              "source_name": "Techmeme",
+              "source_type": "reporting",
+              "claim": "Chinese lifestyle app maker RedNote consolidated its internal AI teams and released open-weight models including dots3-note.",
+              "url": "https://www.techmeme.com/270102/p3#a270102p3"
+            },
+            {
+              "label": "Wardori introduces fail-closed security for agents",
+              "source_name": "Show HN",
+              "source_type": "discussion",
+              "claim": "A developer published Wardori, a fail-closed application security brake built in Go and released under the Apache-2.0 license.",
+              "url": "https://news.ycombinator.com/item?id=51156522"
+            },
+            {
+              "label": "Quasnooze launches local-first verified AI assistant",
+              "source_name": "Show HN",
+              "source_type": "discussion",
+              "claim": "A developer launched Quasnooze, described as a local-first AI assistant designed to verify its own actions.",
+              "url": "https://news.ycombinator.com/item?id=51156975"
+            },
+            {
+              "label": "RSI Dial — Autonomous Work Horizon",
+              "source_name": "METR Horizon Benchmarks",
+              "source_type": "test",
+              "claim": "Independent METR horizon suites show ~50% completion on ~4.5-hour expert tasks, dropping near ~55 minutes when 80% reliability is required.",
+              "url": "https://metr.org/"
+            },
+            {
+              "label": "RSI Dial — AI Building AI (RSI Loop)",
+              "source_name": "METR RE-Bench",
+              "source_type": "test",
+              "claim": "Agents beat human baselines on fixed 2–8 hour ML optimization sprints, but stall on open-ended research design without human hypotheses.",
+              "url": "https://metr.org/"
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "Billy",
+              "style": "warm chuckle, curious",
+              "text": "Welcome back from the break. Today's big question is how search and agent workflows actually handle real workloads versus the hype. Let's look at some real receipts."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "sharp, playful grin",
+              "text": "Right into the data. Independent METR horizon suites show about fifty percent completion on roughly four-and-a-half-hour expert tasks, dropping near fifty-five minutes when eighty percent reliability is strictly required."
+            },
+            {
+              "speaker": "Billy",
+              "style": "thoughtful, grounded dad",
+              "text": "That drop makes sense to me. Before Kaia explains the failure mode, let me ask you listeners: what do you think causes that sudden wall when reliability goes up?"
+            },
+            {
+              "speaker": "Kaia",
+              "style": "witty, analytical",
+              "text": "It is error compounding. Little mistakes stack up silently over longer horizons. Interestingly, for quick multi-hour ML optimization sprints, agents can beat human baselines, yet they still stall completely on open-ended research design without human hypotheses."
+            },
+            {
+              "speaker": "Billy",
+              "style": "nodding, conversational",
+              "text": "So human judgment is still the anchor. But when we look at heavy-user comparisons for everyday tasks, older deterministic scripts still win out for sheer speed and zero hallucinations on rigid database migrations."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "intrigued, sharp",
+              "text": "Exactly. You need guardrails for those autonomous loops. On Show HN this week, a developer published Wardori, a fail-closed application security brake built in Go to automatically halt unintended agent actions."
+            },
+            {
+              "speaker": "Billy",
+              "style": "appreciative builder tone",
+              "text": "That is a great concrete builder detail. Wardori is written in Go and released under the Apache-2.0 license. It gives us a proper runtime boundary to keep things locked down."
+            }
+          ]
+        },
+        {
+          "id": "action_and_safety",
+          "title": "Clean Up Your Cloud Audio",
+          "accent": "emerald",
+          "summary": "Billy and Kaia guide listeners through a quick audio cleanup exercise, explain the safety guardrail for cloud voice recordings, and wrap up with show notes and the daily quiz.",
+          "start_sec": 236.3,
+          "end_sec": 316.3,
+          "duration_sec": 80.0,
+          "word_count": 226,
+          "sources": [
+            {
+              "label": "Play the News (60s interactive quiz)",
+              "source_name": "Billy Loops",
+              "source_type": "official",
+              "claim": "Two-round evidence check from today's briefing.",
+              "url": "https://billyloops.com/play-the-news/"
+            },
+            {
+              "label": "Daily AI Briefing & Hype Tuner",
+              "source_name": "Billy Loops",
+              "source_type": "official",
+              "claim": "Full 3-depth notes and copyable starter prompt.",
+              "url": "https://billyloops.com/briefing/"
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "Billy",
+              "style": "warm chuckle, curious",
+              "text": "That Go runtime boundary keeps things locked down nicely. Now it is time for our favorite part of the show, where we roll up our sleeves and try a tiny, low-stakes exercise together."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "playful and bright",
+              "text": "And today we are tackling cloud audio clutter. Our exercise is called Clean Up Your Cloud Audio. Open your voice recording app settings, review stored files, and delete older memos you do not need."
+            },
+            {
+              "speaker": "Billy",
+              "style": "friendly raised eyebrow",
+              "text": "If you want a starter prompt to help sort through them, try asking your assistant to review saved voice notes and list the ones older than thirty days so you can delete them."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "wry and sharp",
+              "text": "Your answer check is simple. You expect two concise sentences preserving twelve pm, one pm, and Pavilion B exactly. Watch out for failure where any time or place drifts."
+            },
+            {
+              "speaker": "Billy",
+              "style": "thoughtful everyday dad",
+              "text": "That leads right into our safety watch for today. Watch where your voice goes. Hardware voice recorders often upload audio clips to cloud servers for AI processing, creating real privacy risks if those servers get breached."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "practical and direct",
+              "text": "The quick fix is super easy. Turn off auto-cloud sync for sensitive conversations and manually delete recordings after you copy out the notes."
+            },
+            {
+              "speaker": "Billy",
+              "style": "upbeat and inviting",
+              "text": "That is it for loop four hundred twenty-three! Go play our sixty-second news quiz and check out the full show notes on our site."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "warm sign-off",
+              "text": "Thanks for hanging out with us today, builders. Catch you tomorrow for another loop."
+            }
+          ]
+        }
+      ],
+      "audio_bytes": 2559939,
+      "voices": {
+        "Billy": "Puck",
+        "Kaia": "Leda"
+      },
+      "chapter_stingers": true,
+      "r2_object_key": "podcast/2027-01-02-loop-423.mp3",
+      "storage": "r2",
+      "video_url": "https://pub-ed6dcb71649743c58059393157ef3eec.r2.dev/podcast/video/2027-01-02-loop-423.mp4",
+      "video_updated_at": "2027-01-02T10:31:02Z",
+      "video_scenes": 12,
+      "video_audio_synced": true,
+      "video_aligned_words": 850,
+      "video_version": "v2.1-audio-synced",
+      "shorts_video_url": "https://pub-ed6dcb71649743c58059393157ef3eec.r2.dev/podcast/video/2027-01-02-loop-423-shorts.mp4"
+    },
     {
       "episode_id": "ep-407-2027-01-01",
       "loop_number": 407,
