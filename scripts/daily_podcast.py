@@ -1773,11 +1773,35 @@ def build_pilot_episode(
         return None
 
     existing = load_json(episodes_path)
+    existing_eps = [e for e in (existing.get("episodes") or []) if isinstance(e, dict)]
+    matched_existing = next(
+        (
+            e for e in existing_eps
+            if e.get("episode_id") == episode["episode_id"]
+            or clean_ws(e.get("edition_id") or e.get("date")) == episode["edition_id"]
+        ),
+        None,
+    )
+    if matched_existing and clean_ws(matched_existing.get("snapshot_revision")) == clean_ws(episode.get("snapshot_revision")):
+        for media_key in (
+            "video_url",
+            "video_updated_at",
+            "video_scenes",
+            "video_audio_synced",
+            "video_aligned_words",
+            "video_version",
+            "video_thumbnail_url",
+            "shorts_video_url",
+            "youtube_url",
+            "youtube_id",
+            "shorts_clips",
+        ):
+            if media_key in matched_existing and media_key not in episode:
+                episode[media_key] = matched_existing[media_key]
     # Deduplicate by BOTH episode_id and edition_id/date so late corrections replace cleanly with 0 duplicates.
     prior = [
-        e for e in (existing.get("episodes") or [])
-        if isinstance(e, dict)
-        and e.get("episode_id") != episode["episode_id"]
+        e for e in existing_eps
+        if e.get("episode_id") != episode["episode_id"]
         and clean_ws(e.get("edition_id") or e.get("date")) != episode["edition_id"]
     ]
     catalog = {

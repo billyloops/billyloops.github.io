@@ -181,6 +181,79 @@ class PodcastVideoTests(unittest.TestCase):
             self.assertEqual(astream_s["codec_name"], "aac")
             self.assertEqual(int(astream_s["sample_rate"]), 48000)
 
+    def test_attach_studio_media_validates_youtube_and_shorts_clips(self):
+        self.assertEqual(podcast_video.extract_youtube_id("https://youtu.be/dQw4w9WgXcQ"), "dQw4w9WgXcQ")
+        self.assertEqual(
+            podcast_video.extract_youtube_id("https://www.youtube.com/shorts/abcdefghijk"),
+            "abcdefghijk",
+        )
+        self.assertEqual(podcast_video.extract_youtube_id("javascript:alert(1)"), "")
+        self.assertEqual(podcast_video.extract_youtube_id("http://youtu.be/dQw4w9WgXcQ"), "")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ep_path = Path(tmp) / "podcast_episodes.json"
+            ep_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": "1.0",
+                        "episodes": [
+                            {
+                                "episode_id": "ep-423-2027-01-02",
+                                "edition_id": "2027-01-02",
+                                "loop_number": 423,
+                                "date": "2027-01-02",
+                                "title": "Loop #423",
+                                "chapters": [],
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            shorts_json = Path(tmp) / "shorts_report.json"
+            shorts_json.write_text(
+                json.dumps(
+                    {
+                        "shorts": [
+                            {
+                                "moment_id": "A",
+                                "title": "Grok 5 Receipt",
+                                "thumbnail_text": "WATCH & WAIT",
+                                "duration_sec": 27.8,
+                                "start_sec": 0.0,
+                                "video_url": "https://media.billyloops.com/shorts/a.mp4",
+                                "youtube_url": "https://youtube.com/shorts/abcdefghijk",
+                            },
+                            {
+                                "moment_id": "BAD",
+                                "title": "Invalid URL",
+                                "video_url": "http://insecure.example/x.mp4",
+                            },
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            rc = podcast_video.main(
+                [
+                    "--episodes-json", str(ep_path),
+                    "--attach-only",
+                    "--loop-number", "423",
+                    "--attach-youtube-url", "https://youtu.be/dQw4w9WgXcQ",
+                    "--attach-thumbnail-url", "/assets/studio/billy-kaia-keyframe.jpg",
+                    "--attach-shorts-json", str(shorts_json),
+                ]
+            )
+            self.assertEqual(rc, 0)
+            saved = json.loads(ep_path.read_text(encoding="utf-8"))["episodes"][0]
+            self.assertEqual(saved["youtube_id"], "dQw4w9WgXcQ")
+            self.assertEqual(saved["youtube_url"], "https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+            self.assertEqual(saved["video_thumbnail_url"], "/assets/studio/billy-kaia-keyframe.jpg")
+            self.assertEqual(len(saved["shorts_clips"]), 1)
+            self.assertEqual(saved["shorts_clips"][0]["id"], "A")
+            self.assertEqual(saved["shorts_clips"][0]["youtube_id"], "abcdefghijk")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -339,7 +339,16 @@ for (const p of PROMPT_PRESETS) {
   });
   promptPresetBox.appendChild(btn);
 }
-$('promptInput').value = PROMPT_PRESETS[0].prompt;
+const initialPromptParam = (params.get('prompt') || '').trim().slice(0, 2000);
+if (initialPromptParam) {
+  activePromptPresetId = '';
+  $('promptInput').value = initialPromptParam;
+  promptPresetBox.querySelectorAll('.px-preset-btn').forEach((b) => {
+    b.setAttribute('aria-pressed', 'false');
+  });
+} else {
+  $('promptInput').value = PROMPT_PRESETS[0].prompt;
+}
 
 const ragPresetBox = $('ragPresets');
 for (const p of RAG_PRESETS) {

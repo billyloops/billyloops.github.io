@@ -91,6 +91,9 @@
     <link rel="stylesheet" href="/ai-news-lab/feature.css?v=3" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="/ai-news-lab/feature.css?v=3" /></noscript>
     <script type="module" src="assets/news-lab-feature.js?v=newslab3"></script>
+    <link rel="stylesheet" href="/assets/podcast-home.css?v=1" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/assets/podcast-home.css?v=1" /></noscript>
+    <script type="module" src="/assets/podcast-home-feature.js?v=1"></script>
     <link rel="stylesheet" href="/assets/daily-first.css?v=pip10-carousel1" />
   </head>
   <body class="el-rebrand df-home">
@@ -462,8 +465,38 @@
               <a href="/labs/">Explore labs</a>
               <a href="/practice/">Practice</a>
               <a href="/showcase/">AI Universe</a>
+              <a href="/podcast/">Video podcast</a>
               <a href="#audioCard">Listen to the briefing</a>
               <a href="/passport/">My passport</a>
+            </div>
+          </section>
+
+          <section id="podcast-feature" class="pod-home-feature" aria-labelledby="podHomeTitle">
+            <div class="pod-home-grid">
+              <a id="podHomePosterLink" class="pod-home-poster-link" href="/podcast/?mode=video" aria-label="Watch the latest Billy and Kaia Daily AI Video Podcast">
+                <img src="/assets/studio/billy-kaia-keyframe.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Billy and Kaia hosting the Billy Loops Daily AI Video Podcast in their studio" />
+                <span id="podHomePlayPill" class="pod-home-play-pill">▶ Watch Studio Video</span>
+                <span id="podHomeDuration" class="pod-home-dur-pill font-mono-tech">~5:30</span>
+              </a>
+              <div class="pod-home-copy">
+                <div class="pod-home-kicker-row">
+                  <span id="podHomeKicker" class="pod-home-kicker">Daily Video Podcast · Billy &amp; Kaia</span>
+                  <span class="pod-home-badge">Video + 9:16 Shorts + Receipts</span>
+                </div>
+                <h2 id="podHomeTitle" class="pod-home-title">Billy &amp; Kaia Daily AI Video Podcast</h2>
+                <p id="podHomeTagline" class="pod-home-tagline">Watch today’s 4-chapter studio video, jump directly to any story receipt, grab 9:16 Shorts clips, or test today’s starter prompt in Prompt X-Ray.</p>
+                <div id="podHomeChapters" class="pod-home-chapters" aria-label="Jump to podcast chapter">
+                  <a class="pod-home-chap-chip" href="/podcast/?mode=video"><span class="pod-home-chap-time font-mono-tech">0:02</span><span class="pod-home-chap-name">Lead Story &amp; Receipt</span></a>
+                  <a class="pod-home-chap-chip" href="/podcast/?chapter=frontier_labs&amp;mode=video"><span class="pod-home-chap-time font-mono-tech">Ch 2</span><span class="pod-home-chap-name">Frontier Labs Rapid-Fire</span></a>
+                  <a class="pod-home-chap-chip" href="/podcast/?chapter=pulse_and_rsi&amp;mode=video"><span class="pod-home-chap-time font-mono-tech">Ch 3</span><span class="pod-home-chap-name">24h Pulse &amp; RSI Dial</span></a>
+                  <a class="pod-home-chap-chip" href="/podcast/?chapter=action_and_safety&amp;mode=video"><span class="pod-home-chap-time font-mono-tech">Ch 4</span><span class="pod-home-chap-name">Try Today &amp; Safety</span></a>
+                </div>
+                <div class="pod-home-actions">
+                  <a id="podHomeWatchBtn" class="el-btn el-btn-cyan" href="/podcast/?mode=video">📺 Watch Full Video →</a>
+                  <a id="podHomeShortsBtn" class="el-btn" href="/podcast/#podShortsSection">📱 9:16 Shorts Clips</a>
+                  <a class="el-btn" href="/podcast.xml">RSS Feed ↗</a>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -751,6 +784,7 @@
         <a href="/passport/vega/">Vega’s room studio</a>
         <a href="/passport/#scam-detective">Kaia’s Scam Detective adventure</a>
         <a href="/ai-news-lab/">AI News Lab</a>
+        <a href="/podcast/">Daily AI podcast</a>
         <a href="/briefing/">AI briefing</a>
         <a href="/briefing/archive/">AI news archive</a>
         <a href="/games/">All AI games</a>
