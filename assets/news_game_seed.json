@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:35:29Z",
-  "edition_theme": "Open-weight models scale up as new regulations and data security risks emerge across the industry.",
+  "updated_at": "2027-01-02T04:37:21Z",
+  "edition_theme": "Today's scan covers new open-weight models, autonomous agent frameworks, math breakthroughs, and data security incidents.",
   "daily_seeds": [
     {
       "rank": 1,
       "story_headline": "Arcee releases massive open-weight base models",
       "story_category": "AI Models",
-      "why_it_matters": "Watch for how these large open-weight models perform in enterprise fine-tuning tasks.",
+      "why_it_matters": "Watch for how developers integrate these large open-weight base models into local and enterprise training pipelines.",
       "impact_score": 85,
       "source_name": "Techmeme",
       "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
       "source_type": "reporting",
       "editorial_slot": "biggest_change",
       "matched_game": {
-        "game_id": "agent-lab",
-        "game_name": "Glass-Box AI Agent Lab",
-        "url": "/agent-lab/",
-        "cta": "Test this agent pattern in Glass-Box Lab ->",
-        "badge": "AI Agents & Tool Use",
-        "why_play": "Flip 5 prompt-surgery switches to see how autonomous agents avoid loops, hallucinations, and hidden injections."
+        "game_id": "wingman",
+        "game_name": "Wingman AI: Overdrive 3D",
+        "url": "/games/wingman/",
+        "cta": "Coach your AI pilot in Wingman AI ->",
+        "badge": "Imitation Learning",
+        "why_play": "Teach a 3D canyon drone by example, coach it through crosswinds, and inspect its 7-sensor X-Ray brain."
       },
       "quick_check": {
         "question": "Based on today's signal (Techmeme), what is the smartest way to test \"Arcee releases massive open-weight base models\"?",
@@ -27,7 +27,7 @@
           {
             "label": "Test it hands-on with clear constraints and verify real outputs",
             "correct": true,
-            "feedback": "Spot on! Watch for how these large open-weight models perform in enterprise fine-tuning tasks."
+            "feedback": "Spot on! Watch for how developers integrate these large open-weight base models into local and enterprise training pipelines."
           },
           {
             "label": "Assume viral benchmarks guarantee zero failures in your workflow",
@@ -39,36 +39,36 @@
       "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases massive open-weight base models.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "depth_notes": {
-        "curious": "US-based Arcee AI released the 426B-parameter Neo-Flash, trained in roughly 19 days, alongside the 206B-parameter Neo-Lite trained on 65 trillion tokens. Why care: Watch for how these large open-weight models perform in enterprise fine-tuning tasks. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "curious": "US-based Arcee released the 426B-parameter Neo-Flash model, trained in roughly 19 days, alongside the 206B-parameter Neo-Lite model trained on 65T tokens. Why care: Watch for how developers integrate these large open-weight base models into local and enterprise training pipelines.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
         "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       }
     },
     {
       "rank": 2,
-      "story_headline": "China drafts bill targeting extreme AI risks",
-      "story_category": "AI Industry",
-      "why_it_matters": "Developers must watch for potential government mandates regarding system shutdowns and risk controls.",
-      "impact_score": 80,
+      "story_headline": "OpenAI agents generate novel tensor geometry",
+      "story_category": "AI Research",
+      "why_it_matters": "Watch for whether automated systems can reliably generate similar novel mathematical concepts in peer-reviewed settings.",
+      "impact_score": 90,
       "source_name": "Techmeme",
-      "source_url": "https://www.techmeme.com/270101/p15#a270101p15",
+      "source_url": "https://www.techmeme.com/270101/p4#a270101p4",
       "source_type": "reporting",
-      "editorial_slot": "try_this_today",
+      "editorial_slot": "wild_card",
       "matched_game": {
-        "game_id": "wingman",
-        "game_name": "Wingman AI: Overdrive 3D",
-        "url": "/games/wingman/",
-        "cta": "Coach your AI pilot in Wingman AI ->",
-        "badge": "Imitation Learning",
-        "why_play": "Teach a 3D canyon drone by example, coach it through crosswinds, and inspect its 7-sensor X-Ray brain."
+        "game_id": "agent-lab",
+        "game_name": "Glass-Box AI Agent Lab",
+        "url": "/agent-lab/",
+        "cta": "Test this agent pattern in Glass-Box Lab ->",
+        "badge": "AI Agents & Tool Use",
+        "why_play": "Flip 5 prompt-surgery switches to see how autonomous agents avoid loops, hallucinations, and hidden injections."
       },
       "quick_check": {
-        "question": "Based on today's signal (Techmeme), what is the smartest way to test \"China drafts bill targeting extreme AI risks\"?",
+        "question": "Based on today's signal (Techmeme), what is the smartest way to test \"OpenAI agents generate novel tensor geometry\"?",
         "options": [
           {
             "label": "Test it hands-on with clear constraints and verify real outputs",
             "correct": true,
-            "feedback": "Spot on! Developers must watch for potential government mandates regarding system shutdowns and risk controls."
+            "feedback": "Spot on! Watch for whether automated systems can reliably generate similar novel mathematical concepts in peer-reviewed settings."
           },
           {
             "label": "Assume viral benchmarks guarantee zero failures in your workflow",
@@ -77,23 +77,23 @@
           }
         ]
       },
-      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
-      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+      "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
       "depth_notes": {
-        "curious": "A draft AI bill in China includes measures to prevent models from escaping human control or launching autonomous cyber-attacks. Why care: Developers must watch for potential government mandates regarding system shutdowns and risk controls. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Access: shut down. Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
-        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "curious": "According to Cade Metz of the New York Times, longtime skeptics report that OpenAI's agents used newly created ideas like tensor geometry to solve the Riemann hypothesis. Why care: Watch for whether automated systems can reliably generate similar novel mathematical concepts in peer-reviewed settings.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       }
     },
     {
       "rank": 3,
-      "story_headline": "Plaud reports data breach involving voice recordings",
-      "story_category": "AI Tools",
-      "why_it_matters": "Teams handling sensitive voice data must audit their third-party storage security practices.",
-      "impact_score": 75,
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
-      "source_type": "reporting",
+      "story_headline": "Tico launches open-source autonomous company framework",
+      "story_category": "AI Agents",
+      "why_it_matters": "Watch for how bringing your own compute and subscriptions changes multi-agent orchestration practice.",
+      "impact_score": 80,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51149719",
+      "source_type": "discussion",
       "editorial_slot": "trending_or_asked",
       "matched_game": {
         "game_id": "agent-lab",
@@ -104,12 +104,12 @@
         "why_play": "Flip 5 prompt-surgery switches to see how autonomous agents avoid loops, hallucinations, and hidden injections."
       },
       "quick_check": {
-        "question": "Based on today's signal (The Verge), what is the smartest way to test \"Plaud reports data breach involving voice recordings\"?",
+        "question": "Based on today's signal (Show HN), what is the smartest way to test \"Tico launches open-source autonomous company framework\"?",
         "options": [
           {
             "label": "Test it hands-on with clear constraints and verify real outputs",
             "correct": true,
-            "feedback": "Spot on! Teams handling sensitive voice data must audit their third-party storage security practices."
+            "feedback": "Spot on! Watch for how bringing your own compute and subscriptions changes multi-agent orchestration practice."
           },
           {
             "label": "Assume viral benchmarks guarantee zero failures in your workflow",
@@ -118,12 +118,12 @@
           }
         ]
       },
-      "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
-      "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+      "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by Tico launches open-source autonomous company framework, marking which step requires a human check before sending any message.",
+      "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
       "depth_notes": {
-        "curious": "Plaud announced a data breach that may have exposed private voice recordings, transcripts, and AI summaries to an unauthorized party. Why care: Teams handling sensitive voice data must audit their third-party storage security practices. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
-        "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "curious": "The creator of Tico released an open-source server, MCP, and frontend designed to align and control multiple AI agents across organizations with over $100M in combined revenue. Why care: Watch for how bringing your own compute and subscriptions changes multi-agent orchestration practice.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Access: open source, open-source; Pricing: $100. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
+        "builder": "Primary source: Show HN (discussion; Unversioned update; open-source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       }
     }
   ],

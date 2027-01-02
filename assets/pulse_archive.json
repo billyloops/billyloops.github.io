@@ -1,6 +1,112 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-02T04:36:46Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Arcee releases massive open-weight base models",
+          "what_happened": "US-based Arcee released the 426B-parameter Neo-Flash model, trained in roughly 19 days, alongside the 206B-parameter Neo-Lite model trained on 65T tokens.",
+          "why_it_matters": "Watch for how developers integrate these large open-weight base models into local and enterprise training pipelines.",
+          "source_name": "Techmeme",
+          "lab_prompt": "compare the training efficiency of the 426 billion parameter neo-flash model against",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases massive open-weight base models.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Updated",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "US-based Arcee released the 426B-parameter Neo-Flash model, trained in roughly 19 days, alongside the 206B-parameter Neo-Lite model trained on 65T tokens. Why care: Watch for how developers integrate these large open-weight base models into local and enterprise training pipelines.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "previous_revision": {
+            "headline": "Arcee releases massive open-weight base models",
+            "published_at": "2027-01-01T20:45:45Z",
+            "source_url": "https://www.techmeme.com/270101/p13#a270101p13"
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
+          "published_at": "2027-01-01T20:45:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "OpenAI agents generate novel tensor geometry",
+          "what_happened": "According to Cade Metz of the New York Times, longtime skeptics report that OpenAI's agents used newly created ideas like tensor geometry to solve the Riemann hypothesis.",
+          "why_it_matters": "Watch for whether automated systems can reliably generate similar novel mathematical concepts in peer-reviewed settings.",
+          "source_name": "Techmeme",
+          "lab_prompt": "explain how tensor geometry was used by ai agents to solve",
+          "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+          "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "wild_card",
+          "editorial_slot_label": "Wild card",
+          "depth_notes": {
+            "curious": "According to Cade Metz of the New York Times, longtime skeptics report that OpenAI's agents used newly created ideas like tensor geometry to solve the Riemann hypothesis. Why care: Watch for whether automated systems can reliably generate similar novel mathematical concepts in peer-reviewed settings.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+          },
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 90,
+          "source_url": "https://www.techmeme.com/270101/p4#a270101p4",
+          "published_at": "2027-01-01T07:30:01Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Tico launches open-source autonomous company framework",
+          "what_happened": "The creator of Tico released an open-source server, MCP, and frontend designed to align and control multiple AI agents across organizations with over $100M in combined revenue.",
+          "why_it_matters": "Watch for how bringing your own compute and subscriptions changes multi-agent orchestration practice.",
+          "source_name": "Show HN",
+          "lab_prompt": "configure the tico server to coordinate multiple autonomous agents using the model",
+          "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by Tico launches open-source autonomous company framework, marking which step requires a human check before sending any message.",
+          "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "The creator of Tico released an open-source server, MCP, and frontend designed to align and control multiple AI agents across organizations with over $100M in combined revenue. Why care: Watch for how bringing your own compute and subscriptions changes multi-agent orchestration practice.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Access: open source, open-source; Pricing: $100. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; open-source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+          },
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51149719",
+          "published_at": "2027-01-01T18:01:23Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Plaud announces voice recording data breach",
+          "what_happened": "Plaud reported a data breach that potentially exposed private voice recordings, transcripts, and AI summaries to an unauthorized party.",
+          "why_it_matters": "Watch for stricter security audits around stored voice transcripts and generated AI summaries in practice.",
+          "source_name": "The Verge",
+          "lab_prompt": "analyze the security vulnerabilities that led to the plaud data breach involving",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "Plaud reported a data breach that potentially exposed private voice recordings, transcripts, and AI summaries to an unauthorized party. Why care: Watch for stricter security audits around stored voice transcripts and generated AI summaries in practice. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+          "published_at": "2027-01-01T21:08:31Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-02T03:34:56Z",
       "stories": [
         {
@@ -68,6 +174,14 @@
             "curious": "Plaud announced a data breach that may have exposed private voice recordings, transcripts, and AI summaries to an unauthorized party. Why care: Teams handling sensitive voice data must audit their third-party storage security practices. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
             "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "media": {
+            "page": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&strip=all&crop=0%2C3.4707365942178%2C100%2C93.058526811564&w=1200"
+              }
+            ]
           },
           "category": "AI Tools",
           "accent": "emerald",
@@ -11203,92 +11317,6 @@
           "impact_score": 60,
           "source_url": "https://news.ycombinator.com/item?id=51051442",
           "published_at": "2026-12-25T17:09:24Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-26T00:31:43Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Edit open-weight language models without using refusal vectors",
-          "what_happened": "A Show HN project called Rogue enables editing open-weight language models without relying on a refusal vector.",
-          "why_it_matters": "Watch whether this approach changes how developers fine-tune model safety boundaries.",
-          "source_name": "Hacker News",
-          "lab_prompt": "To modify an open-weight language model without triggering traditional safety refusal vectors, a developer can",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51051890",
-          "published_at": "2026-12-25T17:48:18Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Run offline Wikipedia search with on-device AI models",
-          "what_happened": "A developer shared Atlas, an offline iOS app pairing one million Wikipedia articles with local models like Gemma 4.",
-          "why_it_matters": "Watch how local retrieval agents perform when running entirely without cloud access or tracking.",
-          "source_name": "Show HN",
-          "lab_prompt": "When building an offline assistant that queries one million local Wikipedia articles using an on-device",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51054102",
-          "published_at": "2026-12-25T21:23:34Z"
-        },
-        {
-          "rank": 3,
-          "headline": "2026 was the year AI pace-quitting became a thing",
-          "what_happened": "2026 was the year AI pace-quitting became a thing.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "As teams respond to 2026 was the year AI pace-quitting became a thing, developers watch",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/nick-fewings-GpplHQ-fyvA-unsplash.jpg?resize=1200,800"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-          "published_at": "2026-12-25T23:25:29Z"
-        },
-        {
-          "rank": 4,
-          "headline": "The Grug Brained AI-Developer: An LLM appendix",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "When a language model handles the Grug Brained AI-Developer: An LLM appendix, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
-          "published_at": "2026-12-25T15:10:08Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Jensen Huang and the dark side of the founder myth",
-          "what_happened": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "The Verge",
-          "lab_prompt": "As teams respond to jensen Huang and the dark side of the founder myth, developers watch",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/JENSEN.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
-          "published_at": "2026-12-25T12:00:00Z"
         }
       ]
     }
