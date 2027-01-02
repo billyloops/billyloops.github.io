@@ -1,6 +1,112 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-02T15:23:27Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "A look at RedNote's quiet AI push, as the Chinese lifestyle app maker…",
+          "what_happened": "Reported by Techmeme: A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and…",
+          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+          "source_name": "Techmeme",
+          "lab_prompt": "When a language model handles a look at RedNote's quiet AI push, as the Chinese lifestyle app maker, the next token depends on",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to A look at RedNote's quiet AI push, as the Chinese lifestyle.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "Reported by Techmeme: A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and…. Why care: I'd check the license and memory needs to see where I can actually run it.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 84,
+          "source_url": "https://www.techmeme.com/270102/p3#a270102p3",
+          "published_at": "2027-01-02T06:35:00Z"
+        },
+        {
+          "rank": 2,
+          "headline": "[Desktop App] Shared Projects missing from left sidebar under \"Projects\" (only…",
+          "what_happened": "Reported by OpenAI Community ChatGPT: [Desktop App] Shared Projects missing from left sidebar under \"Projects\" (only findable via Search as \"Space\").",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "OpenAI Community ChatGPT",
+          "lab_prompt": "As teams respond to [Desktop App] Shared Projects missing from left sidebar under, developers watch",
+          "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+          "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+          "source_type": "discussion",
+          "update_state": "Updated",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "Reported by OpenAI Community ChatGPT: [Desktop App] Shared Projects missing from left sidebar under \"Projects\" (only findable via Search as \"Space\"). Why care: I'm watching for what changes for people paying for, building with, or relying on these tools.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Access: macos, windows. Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "previous_revision": {
+            "headline": "[Desktop App] Shared Projects missing from left sidebar under \"Projects\" (only…",
+            "published_at": "2027-01-02T11:49:56Z",
+            "source_url": "https://community.openai.com/t/desktop-app-shared-projects-missing-from-left-sidebar-under-projects-only-findable-via-search-as-space/1453213"
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 80,
+          "source_url": "https://community.openai.com/t/desktop-app-shared-projects-missing-from-left-sidebar-under-projects-only-findable-via-search-as-space/1453213",
+          "published_at": "2027-01-02T11:49:56Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Arcee AI releases massive open-weight base models",
+          "what_happened": "US-based Arcee AI released two open-weight base models: the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65 trillion tokens.",
+          "why_it_matters": "Developers gain access to large open-weight base models for custom fine-tuning and local deployment experiments.",
+          "source_name": "Techmeme",
+          "lab_prompt": "compare the training efficiency and parameter scaling between the neo-flash and neo-lite base models by analyzing",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee AI releases massive open-weight base models.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "level_up",
+          "editorial_slot_label": "Level up",
+          "depth_notes": {
+            "curious": "US-based Arcee AI released two open-weight base models: the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65 trillion tokens. Why care: Developers gain access to large open-weight base models for custom fine-tuning and local deployment experiments.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
+          "published_at": "2027-01-01T20:45:45Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Quasnooze is a local-first AI assistant that verifies its actions",
+          "what_happened": "Reported by Show HN: Quasnooze is a local-first AI assistant that verifies its actions.",
+          "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
+          "source_name": "Show HN",
+          "lab_prompt": "To put an AI tool to work on Quasnooze is a local-first AI assistant that verifies its actions, a developer checks",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "Still developing",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "Reported by Show HN: Quasnooze is a local-first AI assistant that verifies its actions. Why care: The question for me is where this fits into a real project and how much setup it takes. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 69,
+          "source_url": "https://news.ycombinator.com/item?id=51156975",
+          "published_at": "2027-01-02T06:18:52Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-02T13:37:23Z",
       "stories": [
         {
@@ -97,6 +203,17 @@
             "curious": "Reported by Show HN: Quasnooze is a local-first AI assistant that verifies its actions. Why care: The question for me is where this fits into a real project and how much setup it takes. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
             "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "media": {
+            "page": "https://github.com/RANJITHROSAN17/Quasnooze",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/RANJITHROSAN17/Quasnooze/HEAD/assets/banner.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/RANJITHROSAN17/Quasnooze/HEAD/assets/verify-demo.gif"
+              }
+            ]
           },
           "category": "AI Tools",
           "accent": "emerald",
@@ -11257,95 +11374,6 @@
           "impact_score": 68,
           "source_url": "https://news.ycombinator.com/item?id=51058393",
           "published_at": "2026-12-26T07:25:22Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-26T12:28:54Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Discuss Claude Opus 5.6 topping the intelligence index",
-          "what_happened": "A Hacker News discussion reported that Claude Opus 5.6 claimed the number one spot on the Artificial Analysis Intelligence Index.",
-          "why_it_matters": "Watch for how benchmark shifts influence developer preference when selecting flagship models.",
-          "source_name": "Hacker News",
-          "lab_prompt": "Analyze the benchmark characteristics that help a large language model reach the top spot on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51056347",
-          "published_at": "2026-12-26T01:55:21Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Edit open-weight models without using refusal vectors",
-          "what_happened": "A developer showcased Rogue, a tool designed to edit open-weight language models without utilizing a refusal vector.",
-          "why_it_matters": "This offers a different method for modifying model behavior during local fine-tuning experiments.",
-          "source_name": "Hacker News",
-          "lab_prompt": "Demonstrate how to modify an open-weight language model without relying on a standard refusal",
-          "media": {
-            "page": "https://github.com/italianconcerto/roguelm",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/italianconcerto/roguelm/HEAD/docs/cover.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/italianconcerto/roguelm/HEAD/docs/comparison.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51051890",
-          "published_at": "2026-12-25T17:48:18Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Build Atlas for offline Wikipedia and local AI search",
-          "what_happened": "A Show HN post introduced Atlas, an app featuring one million on-device Wikipedia articles and local AI capabilities via Apple Foundation Models or Gemma 4.",
-          "why_it_matters": "Watch for more mobile apps leveraging local model quants to deliver reliable offline AI experiences.",
-          "source_name": "Show HN",
-          "lab_prompt": "Implement an offline retrieval system that connects an on-device language model to a local database",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51054102",
-          "published_at": "2026-12-25T21:23:34Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Explore handwritten digit recognition on Lobsters",
-          "what_happened": "A post on Lobsters AI highlighted a project focused on handwritten digit recognition.",
-          "why_it_matters": "Classic computer vision tasks remain useful reference points for understanding foundational neural network training.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "Write a basic image classification function to recognize handwritten digits using a simple neural",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 60,
-          "source_url": "https://code.jsoftware.com/wiki/Essays/Handwritten_Digit_Recognition",
-          "published_at": "2026-12-26T04:51:38Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Examine AI pace-quitting among researchers in 2026",
-          "what_happened": "A TechCrunch report stated that 2026 saw AI researchers pace-quitting due to safety concerns, fueling pushes for regulation.",
-          "why_it_matters": "Shifts in researcher talent retention could alter the pace of foundational safety and capability work.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Discuss the primary safety concerns driving researchers to exit fast-paced artificial intelligence development",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/nick-fewings-GpplHQ-fyvA-unsplash.jpg?resize=1200,800"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 80,
-          "source_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-          "published_at": "2026-12-25T23:25:29Z"
         }
       ]
     }
