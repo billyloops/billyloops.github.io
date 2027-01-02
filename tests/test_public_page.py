@@ -56,7 +56,7 @@ class PublicPageTests(unittest.TestCase):
                        "teachers/write-clear-ai-prompts", "teachers/recommendation-algorithms",
                        "teachers/training-data-shortcuts", "teachers/ai-reward-loopholes",
                        "teachers/ai-accuracy-and-errors", "teachers/family-adventures", "teachers/ai-literacy-challenge",
-                       "teachers/ai-games-and-worksheets", "creator-studio", "family", "family/mission", "agent-lab", "game-night/weekly",
+                       "teachers/ai-games-and-worksheets", "creator-studio", "podcast", "family", "family/mission", "agent-lab", "game-night/weekly",
                        "labs", "labs/how-llms-think", "labs/swarm-playground",
                        "labs/lidar-neuroevolution", "labs/lidar-room-mapping", "labs/robotic-arm-ik",
                        "missions", "missions/blind-mountain", "missions/fool-the-hand",
@@ -149,6 +149,9 @@ class PublicPageTests(unittest.TestCase):
         for src in (HOME + "teachers/", packs):
             self.assertIn(week, links[src])
         self.assertEqual(entities[HOME + "creator-studio/"]["@type"], "WebApplication")
+        self.assertEqual(entities[HOME + "podcast/"]["@type"], "PodcastSeries")
+        self.assertTrue(entities[HOME + "podcast/"]["isAccessibleForFree"])
+        self.assertEqual(entities[HOME + "podcast/"]["webFeed"], HOME + "podcast.xml")
         self.assertEqual(entities[HOME + "agent-lab/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "prompt-xray/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "arena/"]["@type"], "WebApplication")

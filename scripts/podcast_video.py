@@ -1428,11 +1428,131 @@ def render_vertical_shorts_teaser(
     }
 
 
+YOUTUBE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
+SAFE_HTTPS_RE = re.compile(r"^https://[a-z0-9.-]+\.[a-z]{2,}(?:/|$)", re.IGNORECASE)
+
+
+def extract_youtube_id(url_or_id: str) -> str:
+    """Validate and extract an 11-character YouTube video ID from a URL or bare ID."""
+    raw = clean_ws(url_or_id)
+    if not raw:
+        return ""
+    if YOUTUBE_ID_RE.match(raw):
+        return raw
+    parsed = urllib.parse.urlsplit(raw)
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    if parsed.scheme != "https":
+        return ""
+    if host == "youtu.be":
+        seg = parsed.path.strip("/").split("/")[0]
+        return seg if YOUTUBE_ID_RE.match(seg) else ""
+    if host in ("youtube.com", "m.youtube.com", "youtube-nocookie.com"):
+        qs = urllib.parse.parse_qs(parsed.query)
+        cand = (qs.get("v") or [""])[0]
+        if YOUTUBE_ID_RE.match(cand):
+            return cand
+        parts = [p for p in parsed.path.split("/") if p]
+        if len(parts) >= 2 and parts[0] in ("embed", "shorts", "live") and YOUTUBE_ID_RE.match(parts[1]):
+            return parts[1]
+    return ""
+
+
+def normalize_shorts_clips_input(raw_clips: list[dict] | None) -> list[dict]:
+    """Validate and normalize studio/Shorts clip metadata for podcast_episodes.json."""
+    if not isinstance(raw_clips, list):
+        return []
+    out: list[dict] = []
+    seen: set[str] = set()
+    for idx, item in enumerate(raw_clips):
+        if not isinstance(item, dict):
+            continue
+        video_url = clean_ws(item.get("video_url"))
+        if video_url and not SAFE_HTTPS_RE.match(video_url):
+            video_url = ""
+        yt_id = extract_youtube_id(item.get("youtube_url") or item.get("youtube_id") or "")
+        youtube_url = f"https://www.youtube.com/shorts/{yt_id}" if yt_id else ""
+        if not video_url and not youtube_url:
+            continue
+        dedupe = video_url or youtube_url
+        if dedupe in seen:
+            continue
+        seen.add(dedupe)
+        thumb = clean_ws(item.get("thumbnail_url"))
+        if thumb and not (SAFE_HTTPS_RE.match(thumb) or thumb.startswith("/")):
+            thumb = ""
+        entry: dict = {
+            "id": clean_ws(item.get("id") or item.get("moment_id") or f"short-{idx + 1}"),
+            "kicker": clean_ws(item.get("kicker") or f"Short {chr(65 + idx)} · 9:16"),
+            "title": clean_ws(item.get("title") or f"Highlight Clip {idx + 1}"),
+            "hook": clean_ws(item.get("hook") or item.get("thumbnail_text") or ""),
+            "duration_sec": max(0, int(round(float(item.get("duration_sec") or 0)))),
+            "start_sec": max(0, int(round(float(item.get("start_sec") or 0)))),
+        }
+        if video_url:
+            entry["video_url"] = video_url
+        if youtube_url:
+            entry["youtube_url"] = youtube_url
+            entry["youtube_id"] = yt_id
+        if thumb:
+            entry["thumbnail_url"] = thumb
+        out.append(entry)
+    return out
+
+
+def attach_studio_media(
+    episodes_path: Path,
+    *,
+    loop_number: int | None = None,
+    edition_id: str | None = None,
+    youtube_url: str = "",
+    video_thumbnail_url: str = "",
+    shorts_clips: list[dict] | None = None,
+) -> dict:
+    """Attach validated YouTube/Shorts studio metadata onto a matching episode in podcast_episodes.json."""
+    catalog = json.loads(Path(episodes_path).read_text(encoding="utf-8"))
+    episodes = [e for e in (catalog.get("episodes") or []) if isinstance(e, dict)]
+    if not episodes:
+        raise LookupError("No episodes found in catalog.")
+    target = None
+    for ep in episodes:
+        if loop_number is not None and int(ep.get("loop_number") or -1) == int(loop_number):
+            target = ep
+            break
+        if edition_id and clean_ws(ep.get("edition_id") or ep.get("date")) == clean_ws(edition_id):
+            target = ep
+            break
+    if target is None:
+        if loop_number is not None or edition_id:
+            raise LookupError(f"Episode not found for loop_number={loop_number!r} edition_id={edition_id!r}.")
+        target = episodes[0]
+
+    if youtube_url:
+        yt_id = extract_youtube_id(youtube_url)
+        if not yt_id:
+            raise ValueError(f"Invalid YouTube URL or ID: {youtube_url!r}")
+        target["youtube_id"] = yt_id
+        target["youtube_url"] = f"https://www.youtube.com/watch?v={yt_id}"
+
+    if video_thumbnail_url:
+        clean_thumb = clean_ws(video_thumbnail_url)
+        if not (SAFE_HTTPS_RE.match(clean_thumb) or clean_thumb.startswith("/")):
+            raise ValueError(f"Invalid thumbnail URL: {video_thumbnail_url!r}")
+        target["video_thumbnail_url"] = clean_thumb
+
+    if shorts_clips is not None:
+        normalized = normalize_shorts_clips_input(shorts_clips)
+        if normalized:
+            target["shorts_clips"] = normalized
+
+    atomic_write_text(Path(episodes_path), json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")
+    return target
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Render v2 Broadcast Hybrid Billy & Kaia podcast MP4 + 9:16 Shorts teaser.")
     parser.add_argument("--episodes-json", type=str, default=str(EPISODES_PATH))
     parser.add_argument("--audio", type=str, default="", help="Optional local audio MP3 override.")
-    parser.add_argument("--out-mp4", type=str, required=True, help="Output 16:9 full episode MP4 path.")
+    parser.add_argument("--out-mp4", type=str, default="", help="Output 16:9 full episode MP4 path.")
     parser.add_argument("--out-shorts", type=str, default="", help="Optional output 9:16 Shorts teaser MP4 path.")
     parser.add_argument("--max-seconds", type=float, default=0.0, help="Optional duration cap for fast local previews.")
     parser.add_argument("--beats-per-chapter", type=int, default=BEATS_PER_CHAPTER, help="Concrete story scenes per chapter (default: 3 -> 12 total).")
@@ -1443,7 +1563,31 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--backfill-date", type=str, default="", help="Explicit historical UTC date (YYYY-MM-DD) for deliberate backfills.")
     parser.add_argument("--daily-json", type=str, default=str(DAILY_LOOP_PATH), help="Path to daily_loop.json for snapshot validation.")
     parser.add_argument("--pulse-json", type=str, default=str(PULSE_PATH), help="Path to pulse_24h.json for snapshot validation.")
+    parser.add_argument("--attach-only", action="store_true", help="Only attach YouTube/Shorts metadata into podcast_episodes.json without rendering.")
+    parser.add_argument("--loop-number", type=int, default=None, help="Target loop number for --attach-only metadata updates.")
+    parser.add_argument("--attach-youtube-url", type=str, default="", help="Optional YouTube watch/shorts URL to attach to the episode.")
+    parser.add_argument("--attach-thumbnail-url", type=str, default="", help="Optional 16:9 thumbnail URL to attach to the episode.")
+    parser.add_argument("--attach-shorts-json", type=str, default="", help="Optional JSON file containing studio Shorts clip metadata (e.g. shorts_report.json).")
     args = parser.parse_args(argv)
+
+    if args.attach_only:
+        clips_payload = None
+        if args.attach_shorts_json:
+            raw_json = json.loads(Path(args.attach_shorts_json).read_text(encoding="utf-8"))
+            clips_payload = raw_json.get("shorts") if isinstance(raw_json, dict) else raw_json
+        ep = attach_studio_media(
+            Path(args.episodes_json),
+            loop_number=args.loop_number,
+            edition_id=args.edition_id.strip() or args.backfill_date.strip() or None,
+            youtube_url=args.attach_youtube_url,
+            video_thumbnail_url=args.attach_thumbnail_url,
+            shorts_clips=clips_payload,
+        )
+        print(f"[ok] Attached studio media metadata to {ep.get('episode_id')} (youtube={ep.get('youtube_id', '')}, shorts={len(ep.get('shorts_clips') or [])})")
+        return 0
+
+    if not args.out_mp4:
+        parser.error("--out-mp4 is required unless --attach-only is set")
 
     now_utc = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     explicit_edition = args.edition_id.strip() or None

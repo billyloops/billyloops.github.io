@@ -10,7 +10,7 @@ const EXCLUDED_PREFIXES = [
   '/play-the-news/dashboard/',
 ];
 
-const NEWS_PREFIXES = ['/briefing/', '/pulse/', '/play-the-news/', '/ai-news-lab/'];
+const NEWS_PREFIXES = ['/briefing/', '/pulse/', '/play-the-news/', '/ai-news-lab/', '/podcast/'];
 const LAB_PREFIXES = [
   '/labs/',
   '/agent-lab/',

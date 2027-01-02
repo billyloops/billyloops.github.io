@@ -1,0 +1,201 @@
+/* Billy Loops Homepage — Daily Video Podcast Spotlight Strip */
+.pod-home-feature {
+  container-type: inline-size;
+  margin: 18px 0 0;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(34, 211, 238, 0.34);
+  background: linear-gradient(148deg, rgba(10, 20, 40, 0.96), rgba(18, 16, 42, 0.92));
+  box-shadow: 0 14px 36px rgba(3, 8, 22, 0.42);
+}
+
+.pod-home-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+@container (min-width: 720px) {
+  .pod-home-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+    gap: 22px;
+  }
+}
+
+.pod-home-poster-link {
+  position: relative;
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #060c1a;
+  border: 1px solid rgba(34, 211, 238, 0.32);
+  text-decoration: none;
+}
+
+.pod-home-poster-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.pod-home-poster-link:hover img,
+.pod-home-poster-link:focus-visible img {
+  transform: scale(1.03);
+}
+
+.pod-home-poster-link:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pod-home-poster-link img {
+    transition: none;
+  }
+  .pod-home-poster-link:hover img,
+  .pod-home-poster-link:focus-visible img {
+    transform: none;
+  }
+}
+
+.pod-home-play-pill {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-start: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(6, 12, 26, 0.88);
+  border: 1px solid rgba(103, 232, 249, 0.65);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.pod-home-dur-pill {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-end: 12px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgba(6, 12, 26, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  color: #78f6d5;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.pod-home-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pod-home-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pod-home-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  color: #67e8f9;
+}
+
+.pod-home-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(251, 113, 133, 0.15);
+  border: 1px solid rgba(251, 113, 133, 0.42);
+  color: #fda4af;
+}
+
+.pod-home-title {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.42rem);
+  line-height: 1.25;
+  color: #f8fafc;
+}
+
+.pod-home-tagline {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: #c5d7ea;
+}
+
+.pod-home-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pod-home-chap-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 36px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: rgba(9, 15, 29, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #d8e7f7;
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-decoration: none;
+  max-width: 100%;
+}
+
+.pod-home-chap-chip:hover,
+.pod-home-chap-chip:focus-visible {
+  border-color: rgba(103, 232, 249, 0.65);
+  background: rgba(14, 34, 62, 0.88);
+  color: #ffffff;
+}
+
+.pod-home-chap-time {
+  color: #67e8f9;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.pod-home-chap-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pod-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.pod-home-actions .el-btn {
+  min-block-size: 44px;
+  font-size: 0.86rem;
+  padding: 8px 14px;
+}
