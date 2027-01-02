@@ -11,7 +11,7 @@
     <meta name="theme-color" content="#070b18" />
     <link rel="canonical" href="https://billyloops.com/games/wingman/" />
     <link rel="icon" type="image/svg+xml" href="../../assets/loop-icon.svg" />
-    <link rel="stylesheet" href="./wingman.css?v=8" />
+    <link rel="stylesheet" href="./wingman.css?v=10" />
     <meta property="og:title" content="Wingman AI | Train a drone in a 3D flying game · Billy Loops">
     <meta property="og:description" content="Pilot a drone through a neon canyon. Teach an AI wingman to fly by watching your moves, coach it through crosswinds and race it head-to-head.">
     <meta property="og:type" content="website">
@@ -30,10 +30,19 @@
       "gamePlatform": "Web browser"
     }
     </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.js"
+        }
+      }
+    </script>
+    <style id="gameHold">body > a[href^="#"], main > :not(header), header button { visibility: hidden }</style>
+    <link rel="modulepreload" href="./main.js?v=flight2">
     <script type="module" src="/assets/page-view.js?v=1"></script>
   <link rel="stylesheet" href="/assets/play-stats.css?v=1">
 </head>
-  <body>
+  <body data-hide-bottom-nav>
     <main class="wm-shell" id="wmShell">
       <canvas id="wmCanvas" class="wm-canvas" aria-label="Wingman AI 3D neon canyon flight view"></canvas>
 
@@ -55,7 +64,7 @@
         <div class="wm-top-right">
           <div class="wm-stat-chip" aria-label="Gates cleared">
             <span class="wm-stat-label">Gates</span>
-            <strong id="hudGates">0 / 8</strong>
+            <strong id="hudGates">0/8</strong>
           </div>
           <div class="wm-stat-chip" aria-label="Flight timer">
             <span class="wm-stat-label">Time</span>
@@ -221,16 +230,43 @@
           </div>
         </div>
       </section>
+      <div id="toast" class="wm-toast" role="status" aria-live="polite"></div>
     </main>
 
-    <div id="toast" class="wm-toast" role="status" aria-live="polite"></div>
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "./vendor/three.module.js"
-        }
-      }
+    <p id="gamePending" role="status" style="position:fixed;inset:44% 1rem auto;text-align:center;color:#84edff">
+      <noscript>This game needs JavaScript. <a href="/games/" style="color:inherit">All games</a></noscript>
+    </p>
+    <template id="gameFallback">
+      <link rel="stylesheet" href="../game-unavailable.css?v=1">
+      <main id="gameRecovery" style="color-scheme:dark">
+        <p>Reload to try again. If your browser can’t run WebGL, Neural Racing works without it.</p>
+        <button type="button">Reload game</button>
+        <a href="/games/neural-racing/">Try Neural Racing</a>
+        <a href="/games/">All games</a>
+      </main>
+    </template>
+    <script type="module">
+      const pending = document.querySelector('#gamePending');
+      pending.textContent = 'Loading 3D game…';
+      const game = document.querySelector('main');
+      const controls = document.querySelectorAll('body > a[href^="#"], main > :not(header), header button');
+      game.setAttribute('aria-busy', 'true');
+      controls.forEach(node => node.inert = true);
+      import('./main.js?v=flight2').then(() => {
+        pending.remove();
+        controls.forEach(node => node.inert = false);
+        game.removeAttribute('aria-busy');
+        document.querySelector('#gameHold').remove();
+      }, () => {
+        document.body.replaceChildren(document.querySelector('#gameFallback').content);
+        document.querySelector('#gameHold').remove();
+        document.querySelector('#gameRecovery button').onclick = () => location.reload();
+        const heading = document.createElement('h1');
+        heading.tabIndex = -1;
+        heading.textContent = 'This 3D game couldn’t start';
+        document.querySelector('#gameRecovery').prepend(heading);
+        heading.focus();
+      });
     </script>
-    <script type="module" src="./main.js?v=flight1"></script>
   </body>
 </html>

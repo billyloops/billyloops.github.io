@@ -72,6 +72,7 @@ test('Private release review uses existing authorization, preserves scope, expor
     await page.waitForSelector('.lr-wrapper[open]');
     assert.equal(await page.locator('.lr-row').count(),Object.keys(games).length);
     assert.match(await page.textContent('.lr-title'),/1 to review/);
+    assert.match(await page.textContent('.lr-method'),/Latest two settled weeks once both weeks fall entirely after the change/);
     assert.match(await page.locator('.lr-row').first().innerText(),/Play the News/);
     assert.equal(await page.locator('#key').inputValue(),'');
     for(const width of [1366,900,760,390,320]) {

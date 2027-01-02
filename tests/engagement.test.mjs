@@ -68,10 +68,11 @@ test('no sharing by default, after revocation, under GPC/DNT or if storage fails
   const env=browser(), c=counter(env,endpoint);
   c.track('start','walk');
   c.setMode('share');
+  assert.deepEqual(env.sent,[]);
   c.track('complete','walk');
   c.track('share','walk','not-an-action');
-  assert.equal(env.sent.length,1);
-  const [url,opts]=env.sent[0];
+  assert.deepEqual(env.sent.map(([,o])=>o.body),['compact/visit/first','compact/complete/walk']);
+  const [url,opts]=env.sent[1];
   assert.equal(url,endpoint);
   assert.equal(opts.referrerPolicy,'no-referrer');
   assert.equal(opts.credentials,'omit');
@@ -89,7 +90,7 @@ test('no sharing by default, after revocation, under GPC/DNT or if storage fails
   env.localStorage=null;
   c.track('start','walk');
   assert.equal(c.snapshot().temporary,true);
-  assert.equal(env.sent.length,1);
+  assert.equal(env.sent.length,2);
   for(const disabled of [undefined,'http://x.com/event','https://x.com/event?q=foo','https://x.com/other']) {
     const b=browser(), counts=counter(b,disabled);
     counts.setMode('share');
@@ -182,7 +183,7 @@ test('Loophole activity uses existing consent, never uploads past actions and ex
   assert.equal(env.sent.length,0);
   stats.setMode('share');
   stats.track('lesson','loophole','download');
-  assert.deepEqual(env.sent.map(([,req])=>req.body),['compact/lesson/loophole/download']);
+  assert.deepEqual(env.sent.map(([,req])=>req.body),['compact/visit/first','compact/lesson/loophole/download']);
   stats.setMode('off');
   stats.track('lesson','loophole','game');
   const result=loopholeTotals(summarize(stats.snapshot().days));
@@ -229,7 +230,7 @@ test('the featured card counts one actual prediction per referral, separate from
     counter(env,endpoint).track('lesson','loophole','begin');
     const layout=width<760?'compact':'wide';
     const emitted=env.sent.map(([,options])=>options.body);
-    assert.deepEqual(emitted,['lesson/loophole/begin','launch/loophole','lesson/loophole/finish',
+    assert.deepEqual(emitted,['visit/first','lesson/loophole/begin','launch/loophole','lesson/loophole/finish',
       'lesson/loophole/begin','lesson/loophole/begin'].map(code=>layout+'/'+code));
     assert.equal(summarize(c.snapshot().days)('launch/loophole'),1);
     assert.match(renderStats(c.snapshot().days),/From the featured challenge/);
@@ -273,7 +274,7 @@ test('each game credits one featured start, never a page load or replay',()=>{
     assert.equal(sum('arcade/'+game+'/home'),1);
     assert.equal(sum('bottrial'),0);
     assert.deepEqual(env.sent.map(([,o])=>o.body),
-      ['start','home','retry','finish','start','replay','start'].map(a=>'compact/arcade/'+game+'/'+a));
+      ['compact/visit/first', ...['start','home','retry','finish','start','replay','start'].map(a=>'compact/arcade/'+game+'/'+a)]);
   }
 });
 
@@ -295,7 +296,7 @@ test('game starts from unrelated links, changed consent or disabled tracking can
       env.navigator={};
       c.setMode('share');
       c.track('arcade',game,'start');
-      assert.deepEqual(env.sent.map(([,o])=>o.body),['compact/arcade/'+game+'/start']);
+      assert.deepEqual(env.sent.map(([,o])=>o.body),['compact/visit/first','compact/arcade/'+game+'/start']);
       assert.equal(summarize(c.snapshot().days)('arcade/'+game+'/home'),mode==='local'?1:0);
     }
   }
@@ -349,4 +350,70 @@ test('Agent Safety Scores require distinct revocable permission and cannot enter
   stats.clear();
   assert.equal(stats.scoresEnabled(),false);
   assert.equal(env.sent.length,1);
+});
+
+test('a private homepage visit cannot replace or classify a shared game visit', t=>{
+  const minute = 60_000;
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2027-01-01T12:00:00Z')});
+  const env=browser();
+  env.document={visibilityState:'visible'};
+  const home=counter(env,endpoint);
+  home.track('start','walk');
+  t.mock.timers.tick(2*minute);
+  env.innerWidth=1000;
+  const game=counter(env,endpoint,{autoVisit:false});
+  game.setMode('share');
+  game.track('lesson','loophole','choicestart'); // This comparison stays local.
+  assert.deepEqual(env.sent,[]);
+  game.noteGame('xray','start');
+  game.noteGame('xray','finish');
+  const again=counter(env,endpoint);
+  again.noteGame('xray','start');
+  assert.deepEqual(env.sent.map(([,o])=>o.body),[
+    'wide/visit/first','wide/games/xray/view','wide/games/xray/seenstart','wide/games/xray/seenfinish',
+  ]);
+  assert.equal(summarize(again.snapshot().days)('visit'),1);
+  t.mock.timers.tick(29*minute);
+  env.innerWidth=390;
+  again.track('lesson','loophole','choicefinish');
+  assert.equal(env.sent.length,4);
+  t.mock.timers.tick(minute);
+  again.gameView('alignment');
+  assert.deepEqual(env.sent.slice(4).map(([,o])=>o.body),['compact/visit/return','compact/games/alignment/view']);
+  assert.equal(summarize(again.snapshot().days)('visit'),1);
+  t.mock.timers.tick(29*minute);
+  again.gameView('scam');
+  t.mock.timers.tick(minute);
+  again.gameView('weekly');
+  assert.equal(env.sent.filter(([,o])=>o.body.includes('/visit/')).length,2);
+});
+
+test('revocation, clearing, expiry and write failures do not revive visit history', t=>{
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2027-01-01T12:00:00Z')});
+  const env=browser(), stats=counter(env,endpoint,{autoVisit:false});
+  const action=()=>stats.track('start','hand');
+  const visits=()=>env.sent.map(([,o])=>o.body).filter(c=>c.includes('/visit/'));
+  stats.setMode('share');
+  action();
+  for (const mode of ['local','off']) {
+    stats.setMode(mode);
+    assert.equal(JSON.parse(env.data.get(storageKey)).lastShared,undefined);
+    t.mock.timers.tick(31*60_000);
+    action();
+    const count=env.sent.length;
+    stats.setMode('share');
+    assert.equal(env.sent.length,count);
+    action();
+  }
+  stats.clear();
+  assert.equal(env.data.has(storageKey),false);
+  action();
+  t.mock.timers.tick(30*86_400_000);
+  action();
+  assert.deepEqual(visits(),Array(5).fill('compact/visit/first'));
+  t.mock.timers.tick(31*60_000);
+  env.localStorage.setItem=()=>{throw Error('storage unavailable')};
+  action();
+  assert.equal(env.sent.length,10);
+  assert.equal(stats.snapshot().temporary,true);
 });

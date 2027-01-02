@@ -115,7 +115,11 @@
 #cmdList .cmd-option[aria-selected=true] {background:#1a3048;border-color:#41688c;box-shadow:inset 3px 0 #83dccd}
 #cmdList [aria-selected=true] .cmd-kind {color:#8debd8}
 @media(max-width:650px),(max-height:560px) {
-  #cmdPalette {max-height:calc(var(--search-height,100dvh) - 24px);margin-top:max(8px,env(safe-area-inset-top))}
+  /* A layout resize can precede the keyboard resize event. Respect both limits. */
+  #cmdPalette {
+    max-height:calc(min(100dvh, var(--search-height, 100dvh)) - 24px);
+    margin-top:max(8px,env(safe-area-inset-top));
+  }
   #cmdPalette .cmd-head {padding-block:5px}
   #cmdList .cmd-option {gap:10px;padding-inline:8px}
   #cmdList .cmd-kind {font-size:11px}

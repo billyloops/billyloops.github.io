@@ -57,6 +57,15 @@ test('one include and privacy link per eligible document, excludes sensitive sur
     assert.doesNotMatch(read('/'+p+'/index.html'),/page-view\.js/);
   }
 });
+test('Import maps precede the first module on every counted game page',()=>{
+  for (const path of paths.keys()) {
+    const html=read(path+'index.html');
+    const map=html.indexOf('<script type="importmap">');
+    if (map<0) continue;
+    const first=html.search(/<(?:script\b[^>]*type=["']module["']|link\b[^>]*rel=["']modulepreload["'])/i);
+    assert.ok(map<first, path+' must resolve imports before the page counter starts loading');
+  }
+});
 test('staging uses atomic, separate page and source totals and fails closed',async()=>{
   const sql=new DatabaseSync(':memory:');
   sql.exec(read('/analytics/schema.sql'));

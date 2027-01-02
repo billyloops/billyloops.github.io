@@ -9,7 +9,7 @@ import {
 } from './diffusion-engine.js?v=feel1';
 import { DiffusionForge3D } from './forge3d.js?v=feel1';
 import { DiffusionAudioSynth } from './audio.js';
-import { missionFeedback } from '../arcade-feedback.js?v=feel1';
+import { missionFeedback } from '../arcade-feedback.js?v=tune1';
 
 const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const $ = (id) => document.getElementById(id);
@@ -37,7 +37,7 @@ let xrayActive = false;
 let denoiseAnim = null;
 let currentState = null;
 let damaged = null;
-let repaired = false;
+let repairedFrom = null;
 let toastTimer = 0;
 
 const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
@@ -117,19 +117,26 @@ function recomputeState() {
 
   // Compare only complete images from the same prompt and seed.
   if (timestep === 0 && currentState.cfgRegime !== 'optimal') {
-    if (!damaged || currentState.fidelityPct < damaged.fidelityPct) damaged = currentState;
-    repaired = false;
+    if (!damaged || currentState.fidelityPct < damaged.fidelityPct) {
+      damaged = {cfgScale, fidelityPct: currentState.fidelityPct};
+    }
+    repairedFrom = null;
     feedback.update(currentState.cfgRegime === 'burn' ? 'Edges burned' : 'Shape drifting',
       `Seed #${seed} · ${currentState.fidelityPct}% fidelity. Tune guidance toward 7.5 without changing the seed.`, 'warn');
-  } else if (timestep === 0 && damaged && currentState.locked && !repaired) {
-    repaired = true;
-    const detail = `Seed #${seed} · CFG ${damaged.cfgScale} → ${cfgScale} · fidelity ${damaged.fidelityPct}% → ${currentState.fidelityPct}%.`;
-    feedback.finish('Shape restored', detail);
-    damaged = null;
-  } else if (timestep === 0 && !repaired) {
+  } else if (timestep === 0 && (repairedFrom || (damaged && currentState.locked))) {
+    const from = repairedFrom || damaged;
+    const detail = `Seed #${seed} · CFG ${from.cfgScale} → ${cfgScale} · fidelity ${from.fidelityPct}% → ${currentState.fidelityPct}%.`;
+    if (repairedFrom) {
+      feedback.setDetail(detail);
+    } else {
+      repairedFrom = damaged;
+      damaged = null;
+      feedback.finish('Shape restored', detail);
+    }
+  } else if (timestep === 0) {
     feedback.update('Try breaking the shape', 'Push guidance to either end, then find the cleanest setting with this seed.');
   } else if (timestep !== 0) {
-    repaired = false;
+    repairedFrom = null;
     if (!denoiseAnim || timestep === MAX_TIMESTEP) {
       feedback.update('Find the silhouette', 'Run a pass or drag time to zero. When do the first recognizable details appear?');
     }
@@ -140,7 +147,7 @@ function recomputeState() {
 function selectPrompt(id) {
   currentPromptId = id;
   damaged = null;
-  repaired = false;
+  repairedFrom = null;
   denoiseAnim = null;
   document.querySelectorAll('.df-tab').forEach((tab) => {
     const active = tab.dataset.prompt === id;
@@ -229,7 +236,7 @@ function init() {
     btn.addEventListener('click', () => {
       seed = Number(btn.dataset.seed);
       damaged = null;
-      repaired = false;
+      repairedFrom = null;
       recomputeState();
     });
   });
@@ -237,7 +244,7 @@ function init() {
   $('randomSeedBtn').addEventListener('click', () => {
     seed = Math.floor(100 + Math.random() * 899);
     damaged = null;
-    repaired = false;
+    repairedFrom = null;
     recomputeState();
     showToast(`🎲 New Gaussian Seed #${seed} sampled!`);
   });

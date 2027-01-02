@@ -153,8 +153,9 @@ export function privacyOptions({setting, collector, temporary}, learning = false
     : !saving ? 'Saving is off. Turn on local stats to make sharing available.' : '';
   const pitch = canShare ?
     `<label><input type="checkbox" data-out ${sharing ? 'checked' : ''}>Share future play activity</label>
-    <p>Optional across Billy Loops. Help us improve the games by sharing counts of views, starts, finishes and returns. Play either way. Earlier activity stays on this device.</p>
+    <p>Optional across Billy Loops. Help us improve the games by sharing counts of visits, game views, starts, finishes and returns. Play either way. Earlier activity stays on this device.</p>
     <details><summary>What gets shared?</summary>
+      <p>Your first shared activity starts a visit. Come back after 30 minutes away and we count a return visit. Visit times stay on this browser.</p>
       <p>We send an activity, an action and a screen size group to <span data-host></span>. Counts include views of game controls and launch cards, featured starts, retries, replays, next-day returns and which sample prompt was copied. AI News Lab counts episode opens, resumes, simulation runs, stops, revisions and badge actions. Your prompt text, votes and Agent Lab settings stay here.</p>
       <p>Your browser keeps today and yesterday’s game activity for daily counts. For daily challenges it can also share the number of days since your first finish within a week. Loophole Bot includes the coaching version and progress through the first round.</p>
       <p>For family picks, we count when a recommendation appears, when it’s clicked and whether the suggested game starts and finishes. This tab remembers the selected card for up to 30 minutes. No player ID or tracking code is added to links.</p>
@@ -167,7 +168,7 @@ export function privacyOptions({setting, collector, temporary}, learning = false
     <p>Optional. Counts final scores from AI Agent Gone Rogue by screen width group, including retries. Your nickname, budget, choices and scorecard stay here.</p>` : '';
   const local = setting === 'blocked' ? '' :
     `<label><input type="checkbox" data-local ${saving ? 'checked' : ''}>Save play stats on this browser</label>
-    <p>${temporary ? 'Session only.' : 'Keep activity totals, the last active minute, daily progress and your Loophole Bot version and start day here for up to 30 days. Weekly follow-up results stay here for seven days.'}</p>`;
+    <p>${temporary ? 'Session only.' : 'Keep activity totals, visit timing, daily progress and your Loophole Bot version and start day here for up to 30 days. Weekly follow-up results stay here for seven days.'}</p>`;
   return `<section class="privacy-card" aria-label="Play preferences">
     <div class="line"><b>Game activity</b><span data-sharing="${sharing ? 'on' : 'off'}">Sharing ${sharing ? 'on' : 'off'}</span></div>
     ${pitch}${extra}${local}

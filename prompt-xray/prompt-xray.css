@@ -606,6 +606,32 @@ input[type="checkbox"].px-switch {
   background: #050a16;
 }
 
+.px-rag-preview {
+  min-height: 310px;
+  padding: 18px 16px 50px;
+  font-size: 0.85rem;
+}
+
+.px-rag-preview p {
+  color: var(--px-muted);
+  margin: 6px 0 14px;
+}
+
+.px-rag-preview .px-chunk-fill {
+  background: var(--px-emerald);
+}
+
+/* Preserve a measurable canvas while the live ranking takes its place. */
+.px-rag-preview:not([hidden]) ~ .px-rag-canvas {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.px-rag-preview:not([hidden]) ~ .px-rag-overlay-hud .px-rag-pill {
+  display: none;
+}
+
 .px-rag-canvas {
   display: block;
   width: 100%;

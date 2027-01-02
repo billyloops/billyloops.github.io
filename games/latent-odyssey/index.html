@@ -35,6 +35,15 @@
     "gamePlatform": "Web browser"
   }
   </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../wingman/vendor/three.module.js"
+    }
+  }
+  </script>
+  <style id="gameHold">body > a[href^="#"], main > :not(header), header button { visibility: hidden }</style>
+  <link rel="modulepreload" href="./main.js?v=ready1">
   <script type="module" src="/assets/page-view.js?v=1"></script>
   <link rel="stylesheet" href="/assets/play-stats.css?v=1">
 </head>
@@ -173,13 +182,40 @@
   </main>
 
   <div id="loToast" class="lo-toast" role="status" aria-live="polite" hidden></div>
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "../wingman/vendor/three.module.js"
-    }
-  }
+  <p id="gamePending" role="status" style="position:fixed;inset:44% 1rem auto;text-align:center;color:#84edff">
+    <noscript>This game needs JavaScript. <a href="/games/" style="color:inherit">All games</a></noscript>
+  </p>
+  <template id="gameFallback">
+    <link rel="stylesheet" href="../game-unavailable.css?v=1">
+    <main id="gameRecovery" style="color-scheme:dark">
+      <p>Reload to try again. If your browser can’t run WebGL, Vector Compass works without it.</p>
+      <button type="button">Reload game</button>
+      <a href="/missions/vector-compass/">Try Vector Compass</a>
+      <a href="/games/">All games</a>
+    </main>
+  </template>
+  <script type="module">
+    const pending = document.querySelector('#gamePending');
+    pending.textContent = 'Loading 3D game…';
+    const game = document.querySelector('main');
+    const controls = document.querySelectorAll('body > a[href^="#"], main > :not(header), header button');
+    game.setAttribute('aria-busy', 'true');
+    controls.forEach(node => node.inert = true);
+    import('./main.js?v=ready1').then(() => {
+      pending.remove();
+      controls.forEach(node => node.inert = false);
+      game.removeAttribute('aria-busy');
+      document.querySelector('#gameHold').remove();
+    }, () => {
+      document.body.replaceChildren(document.querySelector('#gameFallback').content);
+      document.querySelector('#gameHold').remove();
+      document.querySelector('#gameRecovery button').onclick = () => location.reload();
+      const heading = document.createElement('h1');
+      heading.tabIndex = -1;
+      heading.textContent = 'This 3D game couldn’t start';
+      document.querySelector('#gameRecovery').prepend(heading);
+      heading.focus();
+    });
   </script>
-  <script type="module" src="./main.js?v=feel1"></script>
 </body>
 </html>

@@ -2538,8 +2538,11 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
   }
   // A loaded pack contains both games. Count only playable choices that actually
   // enter the viewport. The answer handler also covers keyboard and fast taps.
+  const modalSelector = window.CSS?.supports?.('selector(dialog:modal)') ? 'dialog:modal' : 'dialog[open]';
   function noteVisible() {
     if (!dailyMode || practice || document.hidden || !stats) return;
+    // The daily choices can intersect the viewport while the page is inert.
+    if (document.querySelector(modalSelector)) return;
     const photo = !engineReal.hidden;
     if (photo ? !activeRealChallenge || pickPhotoA.disabled : engineHall.hidden || !activeHallChallenge || hallSolved) return;
     const choices = photo ? by('challengePhotos') : hallListEl;
@@ -2874,6 +2877,10 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
     }
     window.addEventListener('pageshow', resume);
     document.addEventListener('visibilitychange', resume);
+    // Closing a modal can expose the same rectangle without an observer update.
+    document.addEventListener('close', event => {
+      if (event.target.tagName === 'DIALOG') requestAnimationFrame(noteVisible);
+    }, true);
     window.addEventListener('hashchange', () => {
       if (!pageMode && location.hash === '#real-or-ai' && activeRealChallenge) setChallengeMode('real_or_ai');
     });

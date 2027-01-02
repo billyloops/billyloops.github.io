@@ -1,0 +1,27 @@
+/* Loaded only when the 3D controller fails to start. */
+#gameRecovery {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  color: #f3f6ff;
+  background: #0b1324;
+  padding: max(2rem, env(safe-area-inset-top)) 1.25rem max(2rem, env(safe-area-inset-bottom));
+  font: 1rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+#gameRecovery > * { display:block; margin: 0 auto 1rem; max-width: 25rem; }
+#gameRecovery h1 { font-size: 1.65rem; line-height: 1.15; }
+#gameRecovery :is(a, button) {
+  font: inherit;
+  font-weight: 650;
+  width: 100%;
+  box-sizing: border-box;
+  padding: .75rem;
+  border: 1px solid;
+  border-radius: .8rem;
+  color: #84edff;
+  text-align: center;
+  cursor: pointer;
+}
+#gameRecovery button { color: #06162a; background: #84edff; }
+#gameRecovery :is(a, button):focus-visible { outline: 3px solid #ffd775; outline-offset: 3px; }

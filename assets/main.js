@@ -1,5 +1,5 @@
-import { initEngagement } from './engagement.js?v=newslab3';
-import { initMissions, readMission, watchMissionLinks } from './missions.js?v=feel1';
+import { initEngagement } from './engagement.js?v=visits1';
+import { initMissions, readMission, watchMissionLinks } from './missions.js?v=playready1';
 import { initStudio } from './studio.js?v=feel1';
 import { initEverydayLoop } from './everyday-loop.js?v=playready1';
 import { initTrustTrail } from './trust-trail.js?v=feel1';
@@ -183,7 +183,7 @@ function ensurePalette() {
   if (palette) return Promise.resolve(palette);
   if (!palettePromise) {
     palettePromise = Promise.all([
-      ensureStyles(['assets/cmd-palette.css?v=search1', '/teachers/family-faces.css?v=1', 'assets/panel-finish.css']),
+      ensureStyles(['assets/cmd-palette.css?v=search2', '/teachers/family-faces.css?v=1', 'assets/panel-finish.css']),
       import('./cmd-palette.js?v=newslab3'),
     ])
       .then(([, { initPalette }]) => {

@@ -85,6 +85,14 @@ body {
   min-width: 0;
 }
 
+/* Reserve the buttons and counters first. Stage labels use the space left
+   after text enlargement and timer changes, even on a wide screen. */
+.wm-top-left {
+  flex: 1;
+  container-type: inline-size;
+}
+.wm-top-right, .wm-back-btn, .wm-stat-chip { flex: none; }
+
 .wm-back-btn,
 .wm-icon-btn {
   display: inline-flex;
@@ -133,7 +141,9 @@ body {
   color: #a5f3fc;
   font-size: 11px;
   font-weight: 800;
-  white-space: nowrap;
+  min-width: 0;
+  line-height: 1.05;
+  text-align: center;
   backdrop-filter: blur(10px);
 }
 
@@ -148,7 +158,11 @@ body {
   backdrop-filter: blur(12px);
 }
 
-@media (min-width: 720px) {
+@container (max-width: 380px) {
+  .wm-back-btn span:last-child { display: none; }
+  .wm-back-btn { padding: 0; }
+}
+@container (min-width: 600px) {
   .wm-mobile-stage {
     display: none;
   }
@@ -216,9 +230,9 @@ body {
     padding: 5px 7px;
     font-size: 11px;
   }
-  .wm-stat-label {
-    display: none;
-  }
+}
+@media (max-width: 860px) {
+  .wm-stat-label { display: none; }
 }
 
 @media (max-width: 520px) {
@@ -229,7 +243,7 @@ body {
     padding: 0;
   }
   .wm-mobile-stage {
-    padding: 4px 7px;
+    padding: 2px 3px;
     font-size: 10.5px;
   }
   .wm-icon-btn,
@@ -241,6 +255,35 @@ body {
     min-block-size: 34px;
     font-size: 13.5px;
   }
+}
+
+/* On narrow phones stack the two counters and keep all actions tappable. */
+@media (max-width: 412px) {
+  .wm-top-right {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: auto auto;
+    row-gap: 0;
+    align-items: stretch;
+  }
+  .wm-top-right button { grid-row: 1 / -1; align-self: center; }
+  .wm-stat-chip {
+    padding: 0 3px;
+    justify-content: center;
+    align-items: center;
+    line-height: 1.05;
+  }
+  .wm-stat-chip:first-child { border-radius: 10px 10px 0 0; }
+  .wm-stat-chip:nth-child(2) { border-radius: 0 0 10px 10px; }
+}
+@media (max-width: 360px) {
+  .wm-topbar {
+    gap: 3px;
+    padding-left: max(4px, env(safe-area-inset-left, 0px));
+    padding-right: max(4px, env(safe-area-inset-right, 0px));
+  }
+  .wm-top-left, .wm-top-right { column-gap: 2px; }
+  .wm-mobile-stage { padding-inline: 2px; }
 }
 
 /* ---------------- WIND ALERT ---------------- */
@@ -309,6 +352,7 @@ body {
 
 .wm-brain-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
@@ -347,6 +391,7 @@ body {
 
 .wm-brain-meter {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   margin-top: 6px;
@@ -576,7 +621,9 @@ body {
 }
 
 .wm-boost-btn {
-  width: 76px;
+  min-width: 76px;
+  width: max-content;
+  padding-inline: 9px;
   height: 76px;
   border-radius: 9999px;
   border: 2px solid rgba(165, 243, 252, 0.65);
@@ -608,12 +655,13 @@ body {
 /* ---------------- CENTER / SPLIT MODAL OVERLAY ---------------- */
 .wm-overlay {
   position: fixed;
-  inset: 0;
+  /* Keep Back and audio tappable above the scrolling title and results. */
+  inset: calc(64px + env(safe-area-inset-top, 0px)) 0 0;
   z-index: 30;
   display: grid;
   place-items: center;
   padding:
-    max(64px, env(safe-area-inset-top, 0px))
+    0
     max(16px, env(safe-area-inset-right, 0px))
     max(18px, env(safe-area-inset-bottom, 0px))
     max(16px, env(safe-area-inset-left, 0px));
@@ -878,22 +926,21 @@ body {
   border-color: rgba(3, 17, 32, 0.35);
 }
 
-@media (max-width: 640px) {
-  .wm-xray-kbd {
-    display: none;
-  }
-  .wm-xray-btn {
-    padding: 0 9px;
-  }
+@media (max-width: 860px) {
+  .wm-xray-kbd { display: none; }
 }
-
-@media (max-width: 400px) {
+@media (max-width: 680px) {
   .wm-xray-label {
     display: none;
   }
   .wm-xray-btn {
     padding: 0;
   }
+}
+
+@media (max-width: 520px) {
+  .wm-xray-btn { min-inline-size: 34px; min-block-size: 34px; }
+  .wm-brain-title { display: none; }
 }
 
 .wm-brain-hud.xray-open {
@@ -949,7 +996,7 @@ body {
 
 .wm-attr-row {
   display: grid;
-  grid-template-columns: 54px 1fr 30px;
+  grid-template-columns: minmax(54px, max-content) minmax(12px, 1fr) minmax(30px, max-content);
   align-items: center;
   gap: 6px;
   font-size: 10px;
@@ -1105,8 +1152,20 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
+/* On short phones keep the launch button and title together without reducing type or tap targets. */
+@media (max-width: 600px) and (max-height: 700px) {
+  .wm-overlay.title-mode .wm-modal { padding: 14px 16px; }
+  .wm-overlay.title-mode .wm-desc { margin: 9px 0 10px; }
+  .wm-overlay.title-mode .wm-depth-box { margin-bottom: 9px; }
+  .wm-overlay.title-mode .wm-tips { padding: 8px 10px; margin-bottom: 9px; }
+  .wm-overlay.title-mode .wm-depth-card { padding: 8px 10px; }
+}
+
 /* Give the flight path priority on phones. Keep the strongest signal in view. */
 @media (max-width: 520px), (max-height: 600px) {
+  /* Speed and X-Ray stay visible in the panel. Keep the live announcement
+     accessible without putting a second message over the flight controls. */
+  .wm-controls:not([hidden]) ~ .wm-toast { clip-path: inset(50%); }
   .wm-brain-hud.xray-open #brainCanvas,
   .wm-brain-hud.xray-open .wm-attr-row:not(.strongest),
   .wm-brain-hud.xray-open .wm-decision-note { display: none; }
@@ -1118,5 +1177,10 @@ body {
 }
 @media (max-height: 600px) {
   .wm-brain-hud #brainCanvas, .wm-radio-name, .wm-radio-avatar { display:none; }
-  .wm-radio { top: 58px; bottom: auto; width: calc(100vw - 230px); padding: 7px; }
+  .wm-radio { top: 64px; bottom: auto; width: calc(100vw - 246px); padding: 7px; }
+  .wm-radio-body { min-width: 0; overflow-wrap: anywhere; }
+  .wm-brain-hud.xray-open ~ .wm-radio, .wm-wind-alert:not([hidden]) ~ .wm-radio { display: none; }
+}
+@media (max-height: 600px) and (max-width: 520px) {
+  .wm-radio { width: calc(100vw - 196px); }
 }

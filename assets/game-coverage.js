@@ -53,15 +53,25 @@ const otherPages = new Set([
   '/creator-studio/trailer.html', '/creator-studio/studio.html', '/play-the-news/dashboard/',
 ]);
 
-export function reviewPaths(paths, ids) {
+// Data-only snapshot for readers outside this site. Keep the unreviewed
+// route check and registered ID check independent in each consumer.
+export function coverageManifest() {
+  return {
+    version: 1,
+    games: Object.fromEntries(Object.keys(gamePaths).sort().map(id => [id, gamePaths[id]])),
+    exceptions: [...otherPages].sort(),
+  };
+}
+
+export function reviewPaths(paths, ids, {games = gamePaths, exceptions = otherPages} = {}) {
   const registered = new Set(ids);
-  const known = new Set(Object.values(gamePaths));
+  const known = new Set(Object.values(games));
   const review = new Set();
-  for (const [id, path] of Object.entries(gamePaths)) {
+  for (const [id, path] of Object.entries(games)) {
     if (!registered.has(id)) review.add(path);
   }
   for (const path of paths) {
-    if (known.has(path) || otherPages.has(path)) continue;
+    if (known.has(path) || exceptions.has(path)) continue;
     if (/^\/(briefing|teachers|pulse|assets)\//.test(path)) continue;
     review.add(path);
   }
@@ -88,23 +98,59 @@ export function listedPaths(source, page) {
 
 export const listings = ['/', '/games/', '/sitemap.xml'];
 
-export async function checkPublishedGames(ids, request = fetch) {
+// A reader can outlive many site releases. Only the explicitly reviewed paths
+// may be skipped. A new mode sharing an old route still needs its own reader ID.
+// A moved or removed game needs a coordinated reader update.
+const manifestPath = '/assets/game-coverage.json';
+function validatedRules(source) {
+  if (source.length > 65536) throw Error();
+  const data = JSON.parse(source);
+  if (data?.version !== 1 || !data.games || typeof data.games !== 'object' ||
+      Array.isArray(data.games) || !Array.isArray(data.exceptions)) throw Error();
+  const {games, exceptions} = data;
+  const validPath = path => typeof path === 'string' && path.length <= 256 &&
+    /^\/(?:[\w-]+\/)*(?:[\w-]+\.html)?$/.test(path);
+  const registered = new Set(Object.values(games));
+  const reviewed = new Set(exceptions);
+  if (!Object.entries(gamePaths).every(([id, path]) => Object.hasOwn(games,id) && games[id] === path) ||
+      !Object.keys(games).every(id => /^[a-zA-Z][a-zA-Z0-9]{0,39}$/.test(id)) ||
+      ![...registered].every(validPath) || reviewed.size !== exceptions.length ||
+      exceptions.some(path => !validPath(path) || registered.has(path))) throw Error();
+  return {games, exceptions:reviewed};
+}
+
+async function checkListings(ids, request, pages) {
   const paths = new Set();
   const unavailable = [];
-  await Promise.all(listings.map(async page => {
+  let rules;
+  await Promise.all(pages.map(async page => {
     try {
       const response = await request(ORIGIN + page, {
         credentials:'omit', redirect:'error', referrerPolicy:'no-referrer', cache:'no-store',
         signal:AbortSignal.timeout(3000),
       });
       if (!response.ok) throw Error();
-      const found = listedPaths(await response.text(), page);
+      const source = await response.text();
+      if (page === manifestPath) {
+        rules = validatedRules(source);
+        return;
+      }
+      const found = listedPaths(source, page);
       if (!found.size) throw Error();
       for (const path of found) paths.add(path);
     } catch {
-      // A temporary site outage must not suppress an otherwise valid report.
+      // An unavailable manifest falls back to this build's reviewed routes.
+      // No coverage failure can suppress an otherwise valid game report.
       unavailable.push(page);
     }
   }));
-  return {review:reviewPaths(paths, ids), unavailable:unavailable.sort()};
+  return {review:reviewPaths(paths, ids, rules), unavailable:unavailable.sort()};
+}
+
+export function checkPublishedGames(ids, request = fetch) {
+  return checkListings(ids, request, listings);
+}
+
+export function checkWeeklyGames(ids, request = fetch) {
+  return checkListings(ids, request, [...listings, manifestPath]);
 }

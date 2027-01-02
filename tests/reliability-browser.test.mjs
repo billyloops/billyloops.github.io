@@ -176,9 +176,32 @@ test('Verify, Temperature, Memory Palace and Fold Lab keep completion, retry a b
   assert.deepEqual(Object.keys(earned).sort(), ['context-lab','protein-lab','temp-lab','verify-lab']);
 });
 
+test('Robo-Kitchen keeps keyboard focus on a usable path during the first download', options, async t => {
+  const p = await sandbox(t);
+  const download = Promise.withResolvers();
+  await p.route('**/robo-kitchen/main.js*', route => download.resolve(route), { times: 1 });
+  await p.goto(origin + '/games/robo-kitchen/', { waitUntil: 'commit' });
+  await p.locator('main[aria-busy=true]').waitFor({ state: 'attached' });
+  await p.keyboard.press('Tab');
+  assert.equal(await p.evaluate(() => document.activeElement.className), 'rk-back');
+  await (await download.promise).fallback();
+  await p.locator('#tab-coffee-mug').waitFor({ state: 'visible' });
+  assert.equal(await p.evaluate(() => document.activeElement.className), 'rk-back');
+  await p.keyboard.press('Tab');
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'tab-coffee-mug');
+  await p.keyboard.press('Shift+Tab');
+  await p.keyboard.press('Shift+Tab');
+  assert.equal(await p.evaluate(() => document.activeElement.className), 'rk-skip');
+  assert.equal(await p.getAttribute('#xrayBtn','aria-pressed'), 'false');
+});
+
 test('Robo-Kitchen accepts forward and reverse Tab on fresh visits, and requires activation to toggle X-Ray', options, async t => {
   const p = await sandbox(t);
-  const visit = async () => p.goto(origin + '/games/robo-kitchen/');
+  const visit = async () => {
+    await p.goto(origin + '/games/robo-kitchen/');
+    // Navigation can finish while the graphics module is still loading.
+    await p.locator('#tab-coffee-mug').waitFor({ state: 'visible' });
+  };
   const active = () => p.evaluate(() => document.activeElement.id || document.activeElement.className);
   await visit();
   const path = ['rk-skip','rk-back','tab-coffee-mug','xrayBtn','audioBtn','toggleRunBtn'];

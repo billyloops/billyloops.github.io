@@ -174,3 +174,46 @@ test('late opt-in, revoked consent, storage errors and pending locks cannot back
   assert.deepEqual(events(),[]);
   assert.equal(gameFlow([{games:{}}],'all'),null);
 });
+
+test('a privacy change in another tab cancels queued counts even after sharing resumes', t=>{
+  t.mock.timers.enable({apis:['Date'], now:new Date(2027,0,1,12).getTime()});
+  for (const action of ['clear','clear empty stats','withdraw then enable']) {
+    const {stats:other,env,events,store}=client();
+    const queue=[];
+    let receive;
+    env.navigator.locks={async request(_,apply){queue.push(apply)}};
+    env.addEventListener=(type,fn)=>{if(type==='storage')receive=fn};
+    const tab=counter(env,url+'/event',{autoVisit:false});
+    other.setMode('share');
+    const play=()=>{
+      tab.noteGame('xray','start');
+      tab.noteNews('start');
+      tab.noteDaily('claim','view','2027-01-01');
+    };
+    if(action!=='clear empty stats') tab.track('start','hand');
+    const initial=events();
+    play();
+    assert.equal(queue.length,3);
+    if(action.startsWith('clear')){
+      // Browsers omit storage events for keys that didn't exist.
+      const removed=[];
+      env.localStorage.removeItem=key=>{if(store.delete(key)) removed.push(key)};
+      other.clear();
+      for(const key of removed) receive({key,newValue:null});
+    } else {
+      other.setMode('local');
+      other.setMode('share');
+      receive({key:'billyloops.activity.preference.v1',newValue:''});
+    }
+    const reset=[...store];
+    for(const apply of queue.splice(0))apply();
+    assert.deepEqual(events(),initial,action);
+    assert.deepEqual([...store],reset,action);
+    play();
+    for(const apply of queue)apply();
+    assert.deepEqual(events().slice(initial.length),[
+      'compact/games/xray/view','compact/games/xray/seenstart',
+      'compact/news/view','compact/news/seenstart','compact/daily/claim/view',
+    ],action);
+  }
+});
