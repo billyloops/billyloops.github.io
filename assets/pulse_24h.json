@@ -1,9 +1,9 @@
 {
-  "updated_at": "2027-01-02T07:46:03Z",
-  "last_checked_at": "2027-01-02T07:46:03Z",
-  "next_scan_at": "2027-01-02T08:00:00Z",
+  "updated_at": "2027-01-02T08:31:36Z",
+  "last_checked_at": "2027-01-02T08:31:36Z",
+  "next_scan_at": "2027-01-02T09:00:00Z",
   "distinct_domains": 2,
-  "edition_theme": "Open-weight models debut alongside hardware security concerns and app maker AI pushes.",
+  "edition_theme": "Today's scan covers new open-weight models from Arcee and RedNote alongside a major Plaud security breach.",
   "stories": [
     {
       "rank": 1,
@@ -14,8 +14,8 @@
       "impact_score": 85,
       "lab_prompt": "Compare the training efficiency and parameter scaling differences between Neo-Flash and Neo-Lite by analyzing",
       "accent": "cobalt",
-      "status": "new",
-      "update_state": "Updated",
+      "status": "holding",
+      "update_state": "Still developing",
       "source_name": "Techmeme",
       "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
       "source_type": "reporting",
@@ -25,7 +25,7 @@
       "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases massive open-weight base models.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "published_at": "2027-01-01T20:45:45Z",
-      "age_hours": 11.005,
+      "age_hours": 11.7641,
       "zero_hype": {
         "evidence_tag": "Dated Report",
         "shipped": "US-based Arcee AI released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens.",
@@ -36,45 +36,45 @@
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
         "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "Arcee releases two open-weight base models",
-        "published_at": "2027-01-01T20:45:45Z",
-        "source_url": "https://www.techmeme.com/270101/p13#a270101p13"
-      },
       "cover_image": "assets/pulse-thumbs/993279ebefd0-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "headline": "Rednote consolidates teams for quiet AI push",
-      "what_happened": "Lifestyle app maker Rednote consolidated its internal AI teams and released open-weight models including dots3-note.",
-      "why_it_matters": "Track whether consumer lifestyle applications successfully transition into open-weight model providers.",
-      "category": "AI Industry",
-      "impact_score": 72,
-      "lab_prompt": "Examine how consumer-focused applications like Rednote integrate open-weight models such as dots3-note into",
-      "accent": "amber",
+      "category": "AI Models",
+      "headline": "A look at RedNote's quiet AI push, as the Chinese lifestyle app maker…",
+      "what_happened": "Reported by Techmeme: A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and…",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 84,
+      "lab_prompt": "When a language model handles a look at RedNote's quiet AI push, as the Chinese lifestyle app maker, the next token depends on",
+      "accent": "cobalt",
       "status": "new",
-      "update_state": "New",
+      "update_state": "Updated",
       "source_name": "Techmeme",
       "source_url": "https://www.techmeme.com/270102/p3#a270102p3",
       "source_type": "reporting",
       "editorial_slot": "try_this_today",
       "editorial_slot_label": "Try this today",
       "reader_question": "Can I do it for free?",
-      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
-      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to A look at RedNote's quiet AI push, as the Chinese lifestyle.",
+      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "published_at": "2027-01-02T06:35:00Z",
-      "age_hours": 1.1841,
+      "age_hours": 1.9433,
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "Lifestyle app maker Rednote consolidated its internal AI teams and released open-weight models including dots3-note.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "shipped": "Reported by Techmeme: A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and…",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "Lifestyle app maker Rednote consolidated its internal AI teams and released open-weight models including dots3-note. Why care: Track whether consumer lifestyle applications successfully transition into open-weight model providers. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Access: open-weight. Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
-        "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "curious": "Reported by Techmeme: A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and…. Why care: I'd check the license and memory needs to see where I can actually run it.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "material_revision": true,
+      "previous_revision": {
+        "headline": "Rednote consolidates teams for quiet AI push",
+        "published_at": "2027-01-02T06:35:00Z",
+        "source_url": "https://www.techmeme.com/270102/p3#a270102p3"
       },
       "cover_image": "assets/pulse-thumbs/9ccff562efc9-ai.webp",
       "cover_kind": "editorial"
@@ -82,11 +82,11 @@
     {
       "rank": 3,
       "headline": "Plaud announces voice recorder data breach",
-      "what_happened": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recorders.",
-      "why_it_matters": "Check privacy policies and data retention settings when deploying hardware-based AI transcription tools.",
+      "what_happened": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recording devices.",
+      "why_it_matters": "This incident highlights the urgent need to secure sensitive voice data and AI-generated transcripts against unauthorized access.",
       "category": "AI Tools",
-      "impact_score": 78,
-      "lab_prompt": "Analyze the security vulnerabilities associated with cloud-connected AI voice recorders and summaries by evaluating",
+      "impact_score": 90,
+      "lab_prompt": "Examine the security vulnerabilities that allow unauthorized access to sensitive audio transcriptions and AI summaries in",
       "accent": "emerald",
       "status": "holding",
       "update_state": "Still developing",
@@ -99,14 +99,14 @@
       "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
       "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
       "published_at": "2027-01-01T21:08:31Z",
-      "age_hours": 10.6255,
+      "age_hours": 11.3847,
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recorders.",
+        "shipped": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recording devices.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recorders. Why care: Check privacy policies and data retention settings when deploying hardware-based AI transcription tools.",
+        "curious": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recording devices. Why care: This incident highlights the urgent need to secure sensitive voice data and AI-generated transcripts against unauthorized access.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
         "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
@@ -125,38 +125,44 @@
   "buzz_stories": [
     {
       "rank": 1,
-      "headline": "Rednote consolidates teams for quiet AI push",
-      "what_happened": "Lifestyle app maker Rednote consolidated its internal AI teams and released open-weight models including dots3-note.",
-      "why_it_matters": "Track whether consumer lifestyle applications successfully transition into open-weight model providers.",
-      "category": "AI Industry",
+      "category": "AI Models",
+      "headline": "A look at RedNote's quiet AI push, as the Chinese lifestyle app maker…",
+      "what_happened": "Reported by Techmeme: A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and…",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
       "impact_score": 86,
-      "lab_prompt": "Examine how consumer-focused applications like Rednote integrate open-weight models such as dots3-note into",
-      "accent": "amber",
+      "lab_prompt": "When a language model handles a look at RedNote's quiet AI push, as the Chinese lifestyle app maker, the next token depends on",
+      "accent": "cobalt",
       "status": "new",
-      "update_state": "New",
+      "update_state": "Updated",
       "source_name": "Techmeme",
       "source_url": "https://www.techmeme.com/270102/p3#a270102p3",
       "source_type": "reporting",
       "published_at": "2027-01-02T06:35:00Z",
-      "age_hours": 1.1841,
+      "age_hours": 1.9433,
       "is_buzz": true,
-      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
-      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to A look at RedNote's quiet AI push, as the Chinese lifestyle.",
+      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "buzz_meta": {
         "confidence_badge": "Dated Report",
         "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does Rednote consolidates teams for quiet AI push change in everyday ai industry practice once independent checks arrive?",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "excitement_angle": "Today's big question: What does A look at RedNote's quiet AI push, as the Chinese lifestyle app maker… change in everyday ai models practice once independent checks arrive?",
+        "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "Lifestyle app maker Rednote consolidated its internal AI teams and released open-weight models including dots3-note.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "shipped": "Reported by Techmeme: A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and…",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "Lifestyle app maker Rednote consolidated its internal AI teams and released open-weight models including dots3-note. Why care: Track whether consumer lifestyle applications successfully transition into open-weight model providers. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Access: open-weight. Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
-        "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "curious": "Reported by Techmeme: A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and…. Why care: I'd check the license and memory needs to see where I can actually run it.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "material_revision": true,
+      "previous_revision": {
+        "headline": "Rednote consolidates teams for quiet AI push",
+        "published_at": "2027-01-02T06:35:00Z",
+        "source_url": "https://www.techmeme.com/270102/p3#a270102p3"
       }
     },
     {
@@ -168,13 +174,13 @@
       "impact_score": 86,
       "lab_prompt": "Compare the training efficiency and parameter scaling differences between Neo-Flash and Neo-Lite by analyzing",
       "accent": "cobalt",
-      "status": "new",
-      "update_state": "Updated",
+      "status": "holding",
+      "update_state": "Still developing",
       "source_name": "Techmeme",
       "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
       "source_type": "reporting",
       "published_at": "2027-01-01T20:45:45Z",
-      "age_hours": 11.005,
+      "age_hours": 11.7641,
       "is_buzz": true,
       "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases massive open-weight base models.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
@@ -193,22 +199,16 @@
         "curious": "US-based Arcee AI released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens. Why care: Watch for how these large open-weight base models perform in custom enterprise fine-tuning. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
         "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
-      },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "Arcee releases two open-weight base models",
-        "published_at": "2027-01-01T20:45:45Z",
-        "source_url": "https://www.techmeme.com/270101/p13#a270101p13"
       }
     },
     {
       "rank": 3,
       "headline": "Plaud announces voice recorder data breach",
-      "what_happened": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recorders.",
-      "why_it_matters": "Check privacy policies and data retention settings when deploying hardware-based AI transcription tools.",
+      "what_happened": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recording devices.",
+      "why_it_matters": "This incident highlights the urgent need to secure sensitive voice data and AI-generated transcripts against unauthorized access.",
       "category": "AI Tools",
-      "impact_score": 80,
-      "lab_prompt": "Analyze the security vulnerabilities associated with cloud-connected AI voice recorders and summaries by evaluating",
+      "impact_score": 90,
+      "lab_prompt": "Examine the security vulnerabilities that allow unauthorized access to sensitive audio transcriptions and AI summaries in",
       "accent": "emerald",
       "status": "holding",
       "update_state": "Still developing",
@@ -216,7 +216,7 @@
       "source_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
       "source_type": "reporting",
       "published_at": "2027-01-01T21:08:31Z",
-      "age_hours": 10.6255,
+      "age_hours": 11.3847,
       "is_buzz": true,
       "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
       "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
@@ -228,17 +228,17 @@
       },
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recorders.",
+        "shipped": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recording devices.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recorders. Why care: Check privacy policies and data retention settings when deploying hardware-based AI transcription tools.",
+        "curious": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recording devices. Why care: This incident highlights the urgent need to secure sensitive voice data and AI-generated transcripts against unauthorized access.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
         "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
       }
     }
   ],
   "meta": {
-    "source_hash": "8fa229a6fd507d56f0cf5d03494cb1dcd3b39bdc6ca5eb37ec9098fac209ccf3"
+    "source_hash": "e5f0f0f26a494585c4926c0d65fcbc8efde346adf615c73471f586b2b482619d"
   }
 }
