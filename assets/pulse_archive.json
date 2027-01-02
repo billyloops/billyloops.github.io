@@ -1,6 +1,112 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-02T01:46:18Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Arcee releases two new open-weight base models",
+          "what_happened": "US-based Arcee released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens.",
+          "why_it_matters": "Watch for how these large open-weight base models perform in local fine-tuning experiments.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Compare the pre-training efficiency of open-weight base models like Neo-Flash and Neo-Lite by analyzing",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases two new open-weight base models.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Updated",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "US-based Arcee released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens. Why care: Watch for how these large open-weight base models perform in local fine-tuning experiments. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "previous_revision": {
+            "headline": "Arcee releases two large open-weight base models",
+            "published_at": "2027-01-01T20:45:45Z",
+            "source_url": "https://www.techmeme.com/270101/p13#a270101p13"
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 82,
+          "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
+          "published_at": "2027-01-01T20:45:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Grok 5 takes top spot on FrontierRSI",
+          "what_happened": "According to Latent Space reporting, Grok 5 ranks #3 overall and #1 in knowledge work and AI research on FrontierRSI.",
+          "why_it_matters": "Watch for how benchmark rankings shift as new models compete for the frontier position.",
+          "source_name": "Latent Space",
+          "lab_prompt": "Evaluate the capabilities of Grok 5 in knowledge work and AI research tasks by testing",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Grok 5 takes top spot on FrontierRSI.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "wild_card",
+          "editorial_slot_label": "Wild card",
+          "depth_notes": {
+            "curious": "According to Latent Space reporting, Grok 5 ranks #3 overall and #1 in knowledge work and AI research on FrontierRSI. Why care: Watch for how benchmark rankings shift as new models compete for the frontier position. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+            "builder": "Primary source: Latent Space (reporting; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://latent.space/p/ainews-grok-5/",
+          "published_at": "2027-01-01T02:03:22Z"
+        },
+        {
+          "rank": 3,
+          "headline": "China drafts AI bill to prevent extreme risks",
+          "what_happened": "Draft legislation would give Beijing powers to shut down AI systems to prevent extreme risks like models escaping human control.",
+          "why_it_matters": "Watch for how regulatory compliance requirements affect deployment timelines for high-risk models.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Analyze the potential regulatory impact of draft legislation designed to prevent extreme AI risks by exploring",
+          "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+          "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "Draft legislation would give Beijing powers to shut down AI systems to prevent extreme risks like models escaping human control. Why care: Watch for how regulatory compliance requirements affect deployment timelines for high-risk models. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Access: shut down. Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 78,
+          "source_url": "https://www.techmeme.com/270101/p15#a270101p15",
+          "published_at": "2027-01-01T23:50:02Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Plaud reports data breach affecting private recordings",
+          "what_happened": "Plaud announced a data breach indicating a hacker may have accessed private voice recordings, transcripts, and AI summaries.",
+          "why_it_matters": "Review how voice data and AI transcripts are stored and encrypted in third-party tool integrations.",
+          "source_name": "The Verge",
+          "lab_prompt": "Examine the security vulnerabilities involved in storing private voice recordings and AI summaries by outlining",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "Plaud announced a data breach indicating a hacker may have accessed private voice recordings, transcripts, and AI summaries. Why care: Review how voice data and AI transcripts are stored and encrypted in third-party tool integrations. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+          "published_at": "2027-01-01T21:08:31Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-02T00:30:17Z",
       "stories": [
         {
@@ -78,6 +184,14 @@
             "curious": "Plaud announced a data breach reporting that a hacker may have accessed private recordings, transcripts, and AI summaries from users. Why care: Watch for increased security audits and encryption updates in hardware AI voice recording devices. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
             "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "media": {
+            "page": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&strip=all&crop=0%2C3.4707365942178%2C100%2C93.058526811564&w=1200"
+              }
+            ]
           },
           "category": "AI Tools",
           "accent": "emerald",
@@ -11165,118 +11279,6 @@
           "impact_score": 70,
           "source_url": "https://news.ycombinator.com/item?id=51054032",
           "published_at": "2026-12-25T21:17:37Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T20:27:04Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Monitor Windows AI agents with a Rust panic switch",
-          "what_happened": "A developer shared Ephem, a Windows AI agent monitor and panic switch written in Rust utilizing ETW and WFP.",
-          "why_it_matters": "Watch for improved safety controls when executing autonomous local code or system-level automation.",
-          "source_name": "Show HN",
-          "lab_prompt": "To build an emergency stop mechanism for autonomous Windows background processes using Rust, you should",
-          "media": {
-            "page": "https://github.com/ZainYoussef/Ephem",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/ZainYoussef/Ephem/HEAD/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 64,
-          "source_url": "https://news.ycombinator.com/item?id=51048426",
-          "published_at": "2026-12-25T11:30:14Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Manage coding agents remotely without setting up SSH",
-          "what_happened": "A maker released Mobaide, a free open-source app allowing users to run AI coding agents across multiple machines.",
-          "why_it_matters": "Developers can now trigger and manage multiple remote programming assistants directly from a phone or browser.",
-          "source_name": "Show HN",
-          "lab_prompt": "To execute coding models across remote desktop environments without relying on secure shell tunnels, first configure",
-          "media": {
-            "page": "https://github.com/syrax90/mobaide",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/og.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/google-play-badge.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-chat.webp"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-sessions.webp"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51048820",
-          "published_at": "2026-12-25T12:30:32Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Swap clothing in browser using private on-device AI",
-          "what_happened": "An independent developer showcased Clothes Swap, a browser-based application for private, on-device AI clothing alteration.",
-          "why_it_matters": "This highlights the growing feasibility of running image-manipulation machine learning models locally in browsers.",
-          "source_name": "Show HN",
-          "lab_prompt": "To process user images and swap garments locally inside a standard web browser without sending data to servers,",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=51051442",
-          "published_at": "2026-12-25T17:09:24Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Monitor servers using a tool with MCP support",
-          "what_happened": "A Rust-based server monitoring and management tool named Lightkeeper was published with built-in MCP support.",
-          "why_it_matters": "Infrastructure management tools are beginning to adopt model context protocols for agentic oversight.",
-          "source_name": "Show HN",
-          "lab_prompt": "To integrate system logs and certificate monitoring metrics into an agent context protocol server, developers must",
-          "media": {
-            "page": "https://github.com/kalaksi/lightkeeper/",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-overview.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-file-browser.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-charts.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-log-viewer.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51048980",
-          "published_at": "2026-12-25T12:50:20Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Harness open-source pixel art games with AI filtering",
-          "what_happened": "A creator shared an open-source pixel art game harness featuring a rust engine, lua logic, and AI clone detection.",
-          "why_it_matters": "Automated content moderation helps maintain platform uniqueness by hiding duplicate community submissions.",
-          "source_name": "Show HN",
-          "lab_prompt": "To implement automated visual checks that identify and filter out duplicate user-submitted games using AI, you",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51048456",
-          "published_at": "2026-12-25T11:34:31Z"
         }
       ]
     }
