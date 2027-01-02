@@ -1,6 +1,88 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-02T07:46:03Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Arcee releases massive open-weight base models",
+          "what_happened": "US-based Arcee AI released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens.",
+          "why_it_matters": "Watch for how these large open-weight base models perform in custom enterprise fine-tuning.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Compare the training efficiency and parameter scaling differences between Neo-Flash and Neo-Lite by analyzing",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases massive open-weight base models.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Updated",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "US-based Arcee AI released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens. Why care: Watch for how these large open-weight base models perform in custom enterprise fine-tuning. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "previous_revision": {
+            "headline": "Arcee releases two open-weight base models",
+            "published_at": "2027-01-01T20:45:45Z",
+            "source_url": "https://www.techmeme.com/270101/p13#a270101p13"
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
+          "published_at": "2027-01-01T20:45:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Rednote consolidates teams for quiet AI push",
+          "what_happened": "Lifestyle app maker Rednote consolidated its internal AI teams and released open-weight models including dots3-note.",
+          "why_it_matters": "Track whether consumer lifestyle applications successfully transition into open-weight model providers.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Examine how consumer-focused applications like Rednote integrate open-weight models such as dots3-note into",
+          "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+          "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "Lifestyle app maker Rednote consolidated its internal AI teams and released open-weight models including dots3-note. Why care: Track whether consumer lifestyle applications successfully transition into open-weight model providers. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Access: open-weight. Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 72,
+          "source_url": "https://www.techmeme.com/270102/p3#a270102p3",
+          "published_at": "2027-01-02T06:35:00Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Plaud announces voice recorder data breach",
+          "what_happened": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recorders.",
+          "why_it_matters": "Check privacy policies and data retention settings when deploying hardware-based AI transcription tools.",
+          "source_name": "The Verge",
+          "lab_prompt": "Analyze the security vulnerabilities associated with cloud-connected AI voice recorders and summaries by evaluating",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "Plaud announced that a hacker may have accessed private voice recordings, transcriptions, and AI summaries from its popular voice recorders. Why care: Check privacy policies and data retention settings when deploying hardware-based AI transcription tools.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 78,
+          "source_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+          "published_at": "2027-01-01T21:08:31Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-02T06:30:45Z",
       "stories": [
         {
@@ -50,6 +132,14 @@
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
             "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
           },
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STK269_ANTHROPIC_2_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 75,
@@ -74,6 +164,14 @@
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
             "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
           },
+          "media": {
+            "page": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&strip=all&crop=0%2C3.4707365942178%2C100%2C93.058526811564&w=1200"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 78,
@@ -97,6 +195,14 @@
             "curious": "A developer shared Vision X, a tool that acts as eyes and ears for AI coding agents using mobile phones and smart glasses. Why care: Watch for how multimodal hardware feeds real-world environmental context directly into coding assistants. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Access: android. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
             "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "media": {
+            "page": "https://github.com/mrdulasolutions/VisionX",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/mrdulasolutions/VisionX/HEAD/docs/images/visionx-dashboard.png"
+              }
+            ]
           },
           "category": "AI Tools",
           "accent": "emerald",
@@ -11211,93 +11317,6 @@
           "impact_score": 75,
           "source_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
           "published_at": "2026-12-25T23:25:29Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-26T05:30:12Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Build offline iPhone apps using local Wikipedia and models",
-          "what_happened": "A developer shared Atlas, an offline iOS app storing one million Wikipedia articles alongside on-device Apple Foundation Models or Gemma 4.",
-          "why_it_matters": "Watch for how local RAG architectures handle offline retrieval on mobile hardware.",
-          "source_name": "Show HN",
-          "lab_prompt": "Build an offline iOS app that queries local Wikipedia articles using an on-device language model",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51054102",
-          "published_at": "2026-12-25T21:23:34Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Run private clothes swapping locally in the browser",
-          "what_happened": "A Show HN post introduced a browser-based tool for AI clothes swapping that operates entirely on-device for privacy.",
-          "why_it_matters": "Expect more client-side media manipulation tools running directly in web browsers without cloud calls.",
-          "source_name": "Show HN",
-          "lab_prompt": "Create a browser-based image processing tool that performs private clothes swapping locally using",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51051442",
-          "published_at": "2026-12-25T17:09:24Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Test cross-platform Swift native apps with hot reload",
-          "what_happened": "A developer shared a proof-of-concept Swift-native framework for iOS and Android built using Claude Code and React Native's renderer.",
-          "why_it_matters": "Watch whether AI-generated cross-platform frameworks can achieve true feature parity with native tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "Develop a cross-platform mobile app framework supporting hot reload and written entirely in",
-          "media": {
-            "page": "https://github.com/cl3m/swift-native",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-form.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-chart.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-form.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-sheet.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51049676",
-          "published_at": "2026-12-25T14:02:29Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Compile Ruby to native binaries using a Ruby compiler",
-          "what_happened": "A developer shared Zr, a self-hosting Ruby compiler built with AI that compiles Ruby code directly to native arm64 binaries.",
-          "why_it_matters": "Watch how developers use AI to build niche, self-hosting compilers without relying on C toolchains.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a self-hosting compiler in Ruby that translates source code directly into native arm64",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51054032",
-          "published_at": "2026-12-25T21:17:37Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Scan Bun codebase for priority bugs using codeverify.dev",
-          "what_happened": "A developer reported that codeverify.dev detected multiple priority bugs in Bun after an AI-built code audit costing seven dollars.",
-          "why_it_matters": "Watch how automated verification tools scale down the cost of finding critical software bugs.",
-          "source_name": "Show HN",
-          "lab_prompt": "Analyze a software repository for high priority bugs using an automated code verification tool that",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51052289",
-          "published_at": "2026-12-25T18:25:21Z"
         }
       ]
     }
