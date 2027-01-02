@@ -1,12 +1,84 @@
 {
-  "updated_at": "2027-01-02T11:21:26Z",
-  "last_checked_at": "2027-01-02T11:21:26Z",
-  "next_scan_at": "2027-01-02T12:00:00Z",
-  "distinct_domains": 1,
-  "edition_theme": "Open-weight large language models and consolidated AI teams lead the latest development cycle.",
+  "updated_at": "2027-01-02T13:37:23Z",
+  "last_checked_at": "2027-01-02T13:37:23Z",
+  "next_scan_at": "2027-01-02T14:00:00Z",
+  "distinct_domains": 3,
+  "edition_theme": "Tracking ai models, ai industry, ai tools across 3 verified sources.",
   "stories": [
     {
       "rank": 1,
+      "category": "AI Models",
+      "headline": "A look at RedNote's quiet AI push, as the Chinese lifestyle app maker…",
+      "what_happened": "Reported by Techmeme: A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and…",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 84,
+      "lab_prompt": "When a language model handles a look at RedNote's quiet AI push, as the Chinese lifestyle app maker, the next token depends on",
+      "accent": "cobalt",
+      "status": "new",
+      "update_state": "Updated",
+      "source_name": "Techmeme",
+      "source_url": "https://www.techmeme.com/270102/p3#a270102p3",
+      "source_type": "reporting",
+      "editorial_slot": "biggest_change",
+      "editorial_slot_label": "Biggest change",
+      "reader_question": "Does this affect me?",
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to A look at RedNote's quiet AI push, as the Chinese lifestyle.",
+      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+      "published_at": "2027-01-02T06:35:00Z",
+      "age_hours": 7.0397,
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "Reported by Techmeme: A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and…",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "depth_notes": {
+        "curious": "Reported by Techmeme: A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and…. Why care: I'd check the license and memory needs to see where I can actually run it.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "material_revision": true,
+      "previous_revision": {
+        "headline": "RedNote consolidates internal teams for AI push",
+        "published_at": "2027-01-02T06:35:00Z",
+        "source_url": "https://www.techmeme.com/270102/p3#a270102p3"
+      },
+      "cover_image": "assets/pulse-thumbs/9ccff562efc9-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
+      "category": "AI Industry",
+      "headline": "[Desktop App] Shared Projects missing from left sidebar under \"Projects\" (only…",
+      "what_happened": "Reported by OpenAI Community ChatGPT: [Desktop App] Shared Projects missing from left sidebar under \"Projects\" (only findable via Search as \"Space\").",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 80,
+      "lab_prompt": "As teams respond to [Desktop App] Shared Projects missing from left sidebar under, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "OpenAI Community ChatGPT",
+      "source_url": "https://community.openai.com/t/desktop-app-shared-projects-missing-from-left-sidebar-under-projects-only-findable-via-search-as-space/1453213",
+      "source_type": "discussion",
+      "editorial_slot": "trending_or_asked",
+      "editorial_slot_label": "Trending or asked",
+      "reader_question": "What are people asking?",
+      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "published_at": "2027-01-02T11:49:56Z",
+      "age_hours": 1.7908,
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "Reported by OpenAI Community ChatGPT: [Desktop App] Shared Projects missing from left sidebar under \"Projects\" (only findable via Search as \"Space\").",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "Reported by OpenAI Community ChatGPT: [Desktop App] Shared Projects missing from left sidebar under \"Projects\" (only findable via Search as \"Space\"). Why care: I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Access: macos, windows. Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      }
+    },
+    {
+      "rank": 3,
       "headline": "Arcee AI releases massive open-weight base models",
       "what_happened": "US-based Arcee AI released two open-weight base models: the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65 trillion tokens.",
       "why_it_matters": "Developers gain access to large open-weight base models for custom fine-tuning and local deployment experiments.",
@@ -19,13 +91,13 @@
       "source_name": "Techmeme",
       "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
       "source_type": "reporting",
-      "editorial_slot": "biggest_change",
-      "editorial_slot_label": "Biggest change",
-      "reader_question": "Does this affect me?",
+      "editorial_slot": "level_up",
+      "editorial_slot_label": "Level up",
+      "reader_question": "Can I improve my routine?",
       "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee AI releases massive open-weight base models.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "published_at": "2027-01-01T20:45:45Z",
-      "age_hours": 14.5947,
+      "age_hours": 16.8605,
       "zero_hype": {
         "evidence_tag": "Dated Report",
         "shipped": "US-based Arcee AI released two open-weight base models: the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65 trillion tokens.",
@@ -40,81 +112,84 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 2,
-      "headline": "RedNote consolidates internal teams for AI push",
-      "what_happened": "Chinese lifestyle app maker RedNote consolidated its internal AI teams and released open-weight models including dots3-note as part of a quiet push into artificial intelligence.",
-      "why_it_matters": "Watch for lifestyle and consumer apps to increasingly release specialized open-weight models tailored for regional markets.",
-      "category": "AI Industry",
-      "impact_score": 72,
-      "lab_prompt": "examine how lifestyle applications integrate open-weight models like dots3-note into user-facing features by evaluating",
-      "accent": "amber",
+      "rank": 4,
+      "category": "AI Tools",
+      "headline": "Quasnooze is a local-first AI assistant that verifies its actions",
+      "what_happened": "Reported by Show HN: Quasnooze is a local-first AI assistant that verifies its actions.",
+      "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
+      "impact_score": 69,
+      "lab_prompt": "To put an AI tool to work on Quasnooze is a local-first AI assistant that verifies its actions, a developer checks",
+      "accent": "emerald",
       "status": "new",
-      "update_state": "Updated",
-      "source_name": "Techmeme",
-      "source_url": "https://www.techmeme.com/270102/p3#a270102p3",
-      "source_type": "reporting",
+      "update_state": "New",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51156975",
+      "source_type": "discussion",
       "editorial_slot": "try_this_today",
       "editorial_slot_label": "Try this today",
       "reader_question": "Can I do it for free?",
-      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
-      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
-      "published_at": "2027-01-02T06:35:00Z",
-      "age_hours": 4.7738,
+      "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+      "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+      "published_at": "2027-01-02T06:18:52Z",
+      "age_hours": 7.3086,
       "zero_hype": {
-        "evidence_tag": "Dated Report",
-        "shipped": "Chinese lifestyle app maker RedNote consolidated its internal AI teams and released open-weight models including dots3-note as part of a quiet push into artificial intelligence.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "evidence_tag": "Builder Project",
+        "shipped": "Reported by Show HN: Quasnooze is a local-first AI assistant that verifies its actions.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Chinese lifestyle app maker RedNote consolidated its internal AI teams and released open-weight models including dots3-note as part of a quiet push into artificial intelligence. Why care: Watch for lifestyle and consumer apps to increasingly release specialized open-weight models tailored for regional markets.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Access: open-weight. Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
-        "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "curious": "Reported by Show HN: Quasnooze is a local-first AI assistant that verifies its actions. Why care: The question for me is where this fits into a real project and how much setup it takes. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+        "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "RedNote consolidates internal teams for AI push",
-        "published_at": "2027-01-02T06:35:00Z",
-        "source_url": "https://www.techmeme.com/270102/p3#a270102p3"
-      },
-      "cover_image": "assets/pulse-thumbs/9ccff562efc9-ai.webp",
-      "cover_kind": "editorial"
+      "media": {
+        "page": "https://github.com/RANJITHROSAN17/Quasnooze",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/RANJITHROSAN17/Quasnooze/HEAD/assets/banner.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/RANJITHROSAN17/Quasnooze/HEAD/assets/verify-demo.gif"
+          }
+        ]
+      }
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "headline": "RedNote consolidates internal teams for AI push",
-      "what_happened": "Chinese lifestyle app maker RedNote consolidated its internal AI teams and released open-weight models including dots3-note as part of a quiet push into artificial intelligence.",
-      "why_it_matters": "Watch for lifestyle and consumer apps to increasingly release specialized open-weight models tailored for regional markets.",
-      "category": "AI Industry",
+      "category": "AI Models",
+      "headline": "A look at RedNote's quiet AI push, as the Chinese lifestyle app maker…",
+      "what_happened": "Reported by Techmeme: A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and…",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
       "impact_score": 86,
-      "lab_prompt": "examine how lifestyle applications integrate open-weight models like dots3-note into user-facing features by evaluating",
-      "accent": "amber",
+      "lab_prompt": "When a language model handles a look at RedNote's quiet AI push, as the Chinese lifestyle app maker, the next token depends on",
+      "accent": "cobalt",
       "status": "new",
       "update_state": "Updated",
       "source_name": "Techmeme",
       "source_url": "https://www.techmeme.com/270102/p3#a270102p3",
       "source_type": "reporting",
       "published_at": "2027-01-02T06:35:00Z",
-      "age_hours": 4.7738,
+      "age_hours": 7.0397,
       "is_buzz": true,
-      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
-      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to A look at RedNote's quiet AI push, as the Chinese lifestyle.",
+      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "buzz_meta": {
         "confidence_badge": "Dated Report",
         "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does RedNote consolidates internal teams for AI push change in everyday ai industry practice once independent checks arrive?",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "excitement_angle": "Today's big question: What does A look at RedNote's quiet AI push, as the Chinese lifestyle app maker… change in everyday ai models practice once independent checks arrive?",
+        "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "Chinese lifestyle app maker RedNote consolidated its internal AI teams and released open-weight models including dots3-note as part of a quiet push into artificial intelligence.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "shipped": "Reported by Techmeme: A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and…",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "Chinese lifestyle app maker RedNote consolidated its internal AI teams and released open-weight models including dots3-note as part of a quiet push into artificial intelligence. Why care: Watch for lifestyle and consumer apps to increasingly release specialized open-weight models tailored for regional markets.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Access: open-weight. Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
-        "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "curious": "Reported by Techmeme: A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and…. Why care: I'd check the license and memory needs to see where I can actually run it.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "material_revision": true,
       "previous_revision": {
@@ -138,7 +213,7 @@
       "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
       "source_type": "reporting",
       "published_at": "2027-01-01T20:45:45Z",
-      "age_hours": 14.5947,
+      "age_hours": 16.8605,
       "is_buzz": true,
       "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee AI releases massive open-weight base models.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
@@ -158,9 +233,81 @@
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
         "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       }
+    },
+    {
+      "rank": 3,
+      "category": "AI Industry",
+      "headline": "[Desktop App] Shared Projects missing from left sidebar under \"Projects\" (only…",
+      "what_happened": "Reported by OpenAI Community ChatGPT: [Desktop App] Shared Projects missing from left sidebar under \"Projects\" (only findable via Search as \"Space\").",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 80,
+      "lab_prompt": "As teams respond to [Desktop App] Shared Projects missing from left sidebar under, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "OpenAI Community ChatGPT",
+      "source_url": "https://community.openai.com/t/desktop-app-shared-projects-missing-from-left-sidebar-under-projects-only-findable-via-search-as-space/1453213",
+      "source_type": "discussion",
+      "published_at": "2027-01-02T11:49:56Z",
+      "age_hours": 1.7908,
+      "is_buzz": true,
+      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "buzz_meta": {
+        "confidence_badge": "Dated Report",
+        "framing_label": "Today's big question",
+        "excitement_angle": "Today's big question: What does [Desktop App] Shared Projects missing from left sidebar under \"Projects\" (only… change in everyday ai industry practice once independent checks arri",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "Reported by OpenAI Community ChatGPT: [Desktop App] Shared Projects missing from left sidebar under \"Projects\" (only findable via Search as \"Space\").",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "Reported by OpenAI Community ChatGPT: [Desktop App] Shared Projects missing from left sidebar under \"Projects\" (only findable via Search as \"Space\"). Why care: I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Access: macos, windows. Failure case: rollout announcements frequently trail actual regional or account-tier availability. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      }
+    },
+    {
+      "rank": 4,
+      "category": "AI Industry",
+      "headline": "Support user-approved repository creation and deletion in the ChatGPT/Dot GitHub…",
+      "what_happened": "The connector can create branches, commits, issues and pull requests, but it cannot create or delete repositories.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 78,
+      "lab_prompt": "As teams respond to Support user-approved repository creation and deletion in the, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "OpenAI Community ChatGPT",
+      "source_url": "https://community.openai.com/t/support-user-approved-repository-creation-and-deletion-in-the-chatgpt-dot-github-connector/1453178",
+      "source_type": "discussion",
+      "published_at": "2027-01-02T10:37:46Z",
+      "age_hours": 2.9936,
+      "is_buzz": true,
+      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "buzz_meta": {
+        "confidence_badge": "Dated Report",
+        "framing_label": "Today's big question",
+        "excitement_angle": "Today's big question: What does Support user-approved repository creation and deletion in the ChatGPT/Dot GitHub… change in everyday ai industry practice once independent checks ar",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "The connector can create branches, commits, issues and pull requests, but it cannot create or delete repositories.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "The connector can create branches, commits, issues and pull requests, but it cannot create or delete repositories. Why care: I'm watching for what changes for people paying for, building with, or relying on these tools. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+        "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      }
     }
   ],
   "meta": {
-    "source_hash": "1d30fcc90f7b32c393c32ed7230a7ac749efabf6d29774da33568bc9b5dfd88f"
+    "source_hash": "badf744afe2e14cc32fd9e78cb63c60616a7641315f933ce461c227f94a1f0b6"
   }
 }
